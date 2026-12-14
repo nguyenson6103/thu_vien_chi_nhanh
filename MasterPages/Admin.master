@@ -1,0 +1,82 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.master.cs" Inherits="WebApp.MasterPages.Admin" %>
+
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><asp:ContentPlaceHolder ID="TieuDeTrang" runat="server">Khu nghiệp vụ</asp:ContentPlaceHolder></title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Static/css/site.css") %>" />
+    <asp:ContentPlaceHolder ID="DauTrang" runat="server" />
+</head>
+<body>
+<form id="frmChinh" runat="server">
+
+<header class="dau-trang">
+    <div class="dau-trong">
+        <a class="hieu" href="<%= ResolveUrl("~/Admin/Default.aspx") %>">
+            <span class="hieu-bieu">TV</span>
+            <span>
+                Khu nghiệp vụ
+                <span class="hieu-phu">Thư viện phân tán</span>
+            </span>
+        </a>
+
+        <nav class="menu">
+            <%-- ======================================================
+                 MENU CHIA HAI NHOM THEO AI DUOC LAM, va do khong phai
+                 chuyen trinh bay:
+
+                 phThuThu  - viec tai quay: lap phieu, nhan tra, luan
+                             chuyen, the doc gia, kho ban sao. Thu thu lam
+                             duoc, NHUNG CHI TAI CHI NHANH CUA MINH -
+                             phep chan do nam trong tang BLL.
+                 phAdmin   - danh muc va cau hinh toan he thong: chi
+                             nhanh, tai khoan, loai tai lieu, chu de,
+                             tham so. Chi quan tri vien.
+                 ====================================================== --%>
+            <asp:PlaceHolder ID="phThuThu" runat="server" Visible="false">
+                <a href="<%= ResolveUrl("~/Admin/LapPhieu.aspx") %>">Lập phiếu</a>
+                <a href="<%= ResolveUrl("~/Admin/NhanTra.aspx") %>">Nhận trả</a>
+                <a href="<%= ResolveUrl("~/Admin/QLPhieuMuon.aspx") %>">Phiếu mượn</a>
+                <a href="<%= ResolveUrl("~/Admin/QLLuanChuyen.aspx") %>">Luân chuyển</a>
+                <a href="<%= ResolveUrl("~/Admin/QLDatTruoc.aspx") %>">Đặt trước</a>
+                <a href="<%= ResolveUrl("~/Admin/QLTheDocGia.aspx") %>">Thẻ đọc giả</a>
+                <a href="<%= ResolveUrl("~/Admin/QLTaiLieu.aspx") %>">Tài liệu</a>
+                <a href="<%= ResolveUrl("~/Admin/QLBanSao.aspx") %>">Kho bản sao</a>
+            </asp:PlaceHolder>
+
+            <asp:PlaceHolder ID="phAdmin" runat="server" Visible="false">
+                <a href="<%= ResolveUrl("~/Admin/QLChiNhanh.aspx") %>">Chi nhánh</a>
+                <a href="<%= ResolveUrl("~/Admin/QLNguoiDung.aspx") %>">Tài khoản</a>
+                <a href="<%= ResolveUrl("~/Admin/QLDanhMuc.aspx") %>">Danh mục</a>
+                <a href="<%= ResolveUrl("~/Admin/QLQuyDinh.aspx") %>">Tham số</a>
+                <a href="<%= ResolveUrl("~/Admin/BaoCao.aspx") %>">Báo cáo</a>
+            </asp:PlaceHolder>
+
+            <span class="menu-nguoi">
+                <asp:Literal ID="ltNhanChiNhanh" runat="server" />
+                <span class="chu-cai"><asp:Literal ID="ltChuCai" runat="server" /></span>
+                <a href="<%= ResolveUrl("~/Default.aspx") %>">Trang công khai</a>
+                <a href="<%= ResolveUrl("~/Logout.aspx") %>">Thoát</a>
+            </span>
+        </nav>
+    </div>
+</header>
+
+<main class="than">
+    <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+</main>
+
+<footer class="chan-trang">
+    <div class="chan-trong">
+        <div>Khu nghiệp vụ · Đề 6 – Thư viện phân tán trực tuyến · Nhóm 06 lớp IT15.055</div>
+        <div><asp:Literal ID="ltVaiTro" runat="server" /></div>
+    </div>
+</footer>
+
+<script src="<%= ResolveUrl("~/Static/js/site.js") %>"></script>
+</form>
+</body>
+</html>
