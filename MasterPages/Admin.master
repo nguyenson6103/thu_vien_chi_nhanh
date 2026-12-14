@@ -1,4 +1,4 @@
-<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.master.cs" Inherits="WebApp.MasterPages.Admin" %>
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.master.cs" Inherits="WebApp.MasterPages.Admin" %>
 
 <!DOCTYPE html>
 <html lang="vi">
@@ -7,76 +7,137 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title><asp:ContentPlaceHolder ID="TieuDeTrang" runat="server">Khu nghiệp vụ</asp:ContentPlaceHolder></title>
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="stylesheet" href="<%= ResolveUrl("~/Static/css/site.css") %>" />
+    <meta name="theme-color" content="#17594F" />
+    <link rel="icon" type="image/png" href="<%= ResolveUrl("~/Static/images/logo.png") %>" />
+
+    <%-- Khu nghiep vu KHONG nap CSS cua khu cong khai (public-*.css,
+         library-*.css...) de hai khu khong de len nhau. --%>
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Static/lib/fonts/fonts.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Static/lib/bulma/bulma-no-dark-mode.min.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Static/lib/phosphor/phosphor.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Static/lib/toastify/toastify.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Static/lib/sweetalert2/sweetalert2.min.css") %>" />
+    <link rel="stylesheet" href="<%= Css("tokens") %>" />
+    <link rel="stylesheet" href="<%= Css("base") %>" />
+    <link rel="stylesheet" href="<%= Css("typography") %>" />
+    <link rel="stylesheet" href="<%= Css("admin-layout") %>" />
+    <link rel="stylesheet" href="<%= Css("admin-components") %>" />
+    <link rel="stylesheet" href="<%= Css("circulation") %>" />
+    <link rel="stylesheet" href="<%= Css("transfer") %>" />
+    <link rel="stylesheet" href="<%= Css("inventory") %>" />
+    <link rel="stylesheet" href="<%= Css("reports") %>" />
+    <link rel="stylesheet" href="<%= Css("responsive") %>" />
+    <%-- Doc trang thai thu gon sidebar TRUOC khi ve de khong bi nhay. --%>
+    <script>try { if (localStorage.getItem('tv-sb-thu') === '1') document.documentElement.className += ' sb-thu'; } catch (e) { }</script>
     <asp:ContentPlaceHolder ID="DauTrang" runat="server" />
 </head>
-<body>
+<body class="khu-quan-tri">
 <form id="frmChinh" runat="server">
 
-<header class="dau-trang">
-    <div class="dau-trong">
-        <a class="hieu" href="<%= ResolveUrl("~/Admin/Default.aspx") %>">
-            <span class="hieu-bieu">TV</span>
-            <span>
-                Khu nghiệp vụ
-                <span class="hieu-phu">Thư viện phân tán</span>
-            </span>
-        </a>
+<a class="skip-link" href="#noi-dung">Bỏ qua thanh điều hướng</a>
 
-        <nav class="menu">
-            <%-- ======================================================
-                 MENU CHIA HAI NHOM THEO AI DUOC LAM, va do khong phai
-                 chuyen trinh bay:
+<div class="adm">
+    <%-- ======================================================
+         SIDEBAR. Menu chia nhom theo AI duoc lam, va do khong phai
+         chuyen trinh bay:
 
-                 phThuThu  - viec tai quay: lap phieu, nhan tra, luan
-                             chuyen, the doc gia, kho ban sao. Thu thu lam
-                             duoc, NHUNG CHI TAI CHI NHANH CUA MINH -
-                             phep chan do nam trong tang BLL.
-                 phAdmin   - danh muc va cau hinh toan he thong: chi
-                             nhanh, tai khoan, loai tai lieu, chu de,
-                             tham so. Chi quan tri vien.
-                 ====================================================== --%>
+         phThuThu  - viec tai quay: lap phieu, nhan tra, luan
+                     chuyen, the doc gia, kho ban sao. Thu thu lam
+                     duoc, NHUNG CHI TAI CHI NHANH CUA MINH -
+                     phep chan do nam trong tang BLL.
+         phAdmin / phAdminCN - danh muc va cau hinh toan he thong:
+                     chi nhanh, tai khoan, loai tai lieu, chu de,
+                     tham so, bao cao. Chi quan tri vien.
+         An menu KHONG phai phep chan: moi trang tu goi
+         AuthGuard.RequireRole o dau Page_Load.
+         ====================================================== --%>
+    <aside class="adm-side" id="admSide" aria-label="Menu khu nghiệp vụ">
+        <div class="adm-brand">
+            <a href="<%= ResolveUrl("~/Admin/Default.aspx") %>">
+                <span class="brand-logo"><img src="<%= ResolveUrl("~/Static/images/logo.png") %>" alt="" width="34" height="34" /></span>
+                <span class="adm-brand-text"><strong>Thư viện phân tán</strong><small>Khu nghiệp vụ</small></span>
+            </a>
+            <button type="button" class="adm-side-close" aria-label="Đóng menu"><i class="ph ph-x" aria-hidden="true"></i></button>
+        </div>
+
+        <nav class="adm-nav">
+            <div class="adm-nav-group">
+                <p class="adm-nav-title">Tổng quan</p>
+                <a href="<%= ResolveUrl("~/Admin/Default.aspx") %>" data-match="/admin/default.aspx|/admin/$" title="Bảng điều khiển"><i class="ph ph-squares-four" aria-hidden="true"></i><span>Bảng điều khiển</span></a>
+            </div>
+
             <asp:PlaceHolder ID="phThuThu" runat="server" Visible="false">
-                <a href="<%= ResolveUrl("~/Admin/LapPhieu.aspx") %>">Lập phiếu</a>
-                <a href="<%= ResolveUrl("~/Admin/NhanTra.aspx") %>">Nhận trả</a>
-                <a href="<%= ResolveUrl("~/Admin/QLPhieuMuon.aspx") %>">Phiếu mượn</a>
-                <a href="<%= ResolveUrl("~/Admin/QLLuanChuyen.aspx") %>">Luân chuyển</a>
-                <a href="<%= ResolveUrl("~/Admin/QLDatTruoc.aspx") %>">Đặt trước</a>
-                <a href="<%= ResolveUrl("~/Admin/QLTheDocGia.aspx") %>">Thẻ đọc giả</a>
-                <a href="<%= ResolveUrl("~/Admin/QLTaiLieu.aspx") %>">Tài liệu</a>
-                <a href="<%= ResolveUrl("~/Admin/QLBanSao.aspx") %>">Kho bản sao</a>
+            <div class="adm-nav-group">
+                <p class="adm-nav-title">Lưu thông tài liệu</p>
+                <a href="<%= ResolveUrl("~/Admin/LapPhieu.aspx") %>" data-match="/admin/lapphieu.aspx" title="Lập phiếu mượn"><i class="ph ph-plus-circle" aria-hidden="true"></i><span>Lập phiếu mượn</span></a>
+                <a href="<%= ResolveUrl("~/Admin/NhanTra.aspx") %>" data-match="/admin/nhantra.aspx" title="Nhận trả"><i class="ph ph-arrow-u-up-left" aria-hidden="true"></i><span>Nhận trả</span></a>
+                <a href="<%= ResolveUrl("~/Admin/QLPhieuMuon.aspx") %>" data-match="/admin/qlphieumuon.aspx|/admin/chitietphieu.aspx" title="Phiếu mượn"><i class="ph ph-file-text" aria-hidden="true"></i><span>Phiếu mượn</span></a>
+                <a href="<%= ResolveUrl("~/Admin/QLLuanChuyen.aspx") %>" data-match="/admin/qlluanchuyen.aspx" title="Luân chuyển"><i class="ph ph-arrows-left-right" aria-hidden="true"></i><span>Luân chuyển</span></a>
+                <a href="<%= ResolveUrl("~/Admin/QLDatTruoc.aspx") %>" data-match="/admin/qldattruoc.aspx" title="Đặt trước"><i class="ph ph-calendar-check" aria-hidden="true"></i><span>Đặt trước</span></a>
+            </div>
+            <div class="adm-nav-group">
+                <p class="adm-nav-title">Quản lý thư viện</p>
+                <a href="<%= ResolveUrl("~/Admin/QLTheDocGia.aspx") %>" data-match="/admin/qlthedocgia.aspx" title="Thẻ độc giả"><i class="ph ph-identification-card" aria-hidden="true"></i><span>Thẻ độc giả</span></a>
+                <a href="<%= ResolveUrl("~/Admin/QLTaiLieu.aspx") %>" data-match="/admin/qltailieu.aspx" title="Tài liệu"><i class="ph ph-book-open" aria-hidden="true"></i><span>Tài liệu</span></a>
+                <a href="<%= ResolveUrl("~/Admin/QLBanSao.aspx") %>" data-match="/admin/qlbansao.aspx|/admin/nhatkybansao.aspx" title="Kho bản sao"><i class="ph ph-barcode" aria-hidden="true"></i><span>Kho bản sao</span></a>
+                <asp:PlaceHolder ID="phAdminCN" runat="server" Visible="false">
+                <a href="<%= ResolveUrl("~/Admin/QLChiNhanh.aspx") %>" data-match="/admin/qlchinhanh.aspx" title="Chi nhánh"><i class="ph ph-buildings" aria-hidden="true"></i><span>Chi nhánh</span></a>
+                </asp:PlaceHolder>
+            </div>
             </asp:PlaceHolder>
 
             <asp:PlaceHolder ID="phAdmin" runat="server" Visible="false">
-                <a href="<%= ResolveUrl("~/Admin/QLChiNhanh.aspx") %>">Chi nhánh</a>
-                <a href="<%= ResolveUrl("~/Admin/QLNguoiDung.aspx") %>">Tài khoản</a>
-                <a href="<%= ResolveUrl("~/Admin/QLDanhMuc.aspx") %>">Danh mục</a>
-                <a href="<%= ResolveUrl("~/Admin/QLQuyDinh.aspx") %>">Tham số</a>
-                <a href="<%= ResolveUrl("~/Admin/BaoCao.aspx") %>">Báo cáo</a>
+            <div class="adm-nav-group">
+                <p class="adm-nav-title">Hệ thống</p>
+                <a href="<%= ResolveUrl("~/Admin/QLNguoiDung.aspx") %>" data-match="/admin/qlnguoidung.aspx" title="Tài khoản"><i class="ph ph-users-three" aria-hidden="true"></i><span>Tài khoản</span></a>
+                <a href="<%= ResolveUrl("~/Admin/QLDanhMuc.aspx") %>" data-match="/admin/qldanhmuc.aspx" title="Danh mục"><i class="ph ph-tag" aria-hidden="true"></i><span>Danh mục</span></a>
+                <a href="<%= ResolveUrl("~/Admin/QLQuyDinh.aspx") %>" data-match="/admin/qlquydinh.aspx" title="Tham số"><i class="ph ph-gear" aria-hidden="true"></i><span>Tham số</span></a>
+                <a href="<%= ResolveUrl("~/Admin/BaoCao.aspx") %>" data-match="/admin/baocao.aspx" title="Báo cáo"><i class="ph ph-chart-bar" aria-hidden="true"></i><span>Báo cáo</span></a>
+            </div>
             </asp:PlaceHolder>
-
-            <span class="menu-nguoi">
-                <asp:Literal ID="ltNhanChiNhanh" runat="server" />
-                <span class="chu-cai"><asp:Literal ID="ltChuCai" runat="server" /></span>
-                <a href="<%= ResolveUrl("~/Default.aspx") %>">Trang công khai</a>
-                <a href="<%= ResolveUrl("~/Logout.aspx") %>">Thoát</a>
-            </span>
         </nav>
+
+        <div class="adm-side-foot">
+            <a href="<%= ResolveUrl("~/Default.aspx") %>" title="Trang công khai"><i class="ph ph-arrow-square-out" aria-hidden="true"></i><span>Trang công khai</span></a>
+        </div>
+    </aside>
+    <div class="adm-overlay" hidden></div>
+
+    <div class="adm-main">
+        <header class="adm-top">
+            <button type="button" class="adm-toggle" aria-controls="admSide" aria-expanded="true" aria-label="Thu gọn / mở rộng menu">
+                <i class="ph ph-sidebar-simple" aria-hidden="true"></i>
+            </button>
+            <nav class="adm-crumb" aria-label="Vị trí trang">
+                <span class="adm-crumb-root">Khu nghiệp vụ</span>
+                <i class="ph ph-caret-right" aria-hidden="true"></i>
+                <span class="adm-crumb-group" hidden></span>
+                <i class="ph ph-caret-right adm-crumb-sep2" aria-hidden="true" hidden></i>
+                <strong aria-current="page"><asp:Literal ID="ltTrangHienTai" runat="server" /></strong>
+            </nav>
+
+            <div class="adm-top-right">
+                <span class="adm-scope" title="Phạm vi dữ liệu bạn đang làm việc"><asp:Literal ID="ltNhanChiNhanh" runat="server" /></span>
+                <div class="adm-user">
+                    <span class="chu-cai" aria-hidden="true"><asp:Literal ID="ltChuCai" runat="server" /></span>
+                    <span class="adm-user-text"><asp:Literal ID="ltVaiTro" runat="server" /></span>
+                </div>
+                <a class="btn btn-nho btn-ghost adm-pub" href="<%= ResolveUrl("~/Default.aspx") %>"><i class="ph ph-globe-simple" aria-hidden="true"></i><span>Trang công khai</span></a>
+                <a class="btn btn-nho" href="<%= ResolveUrl("~/Logout.aspx") %>"><i class="ph ph-sign-out" aria-hidden="true"></i><span>Thoát</span></a>
+            </div>
+        </header>
+
+        <main class="adm-content" id="noi-dung" tabindex="-1">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
     </div>
-</header>
+</div>
 
-<main class="than">
-    <asp:ContentPlaceHolder ID="MainContent" runat="server" />
-</main>
-
-<footer class="chan-trang">
-    <div class="chan-trong">
-        <div>Khu nghiệp vụ · Đề 6 – Thư viện phân tán trực tuyến · Nhóm 06 lớp IT15.055</div>
-        <div><asp:Literal ID="ltVaiTro" runat="server" /></div>
-    </div>
-</footer>
-
-<script src="<%= ResolveUrl("~/Static/js/site.js") %>"></script>
+<script src="<%= ResolveUrl("~/Static/lib/toastify/toastify.js") %>"></script>
+<script src="<%= ResolveUrl("~/Static/lib/sweetalert2/sweetalert2.min.js") %>"></script>
+<script src="<%= ResolveUrl("~/Static/js/site.js") %>?v=<%= WebApp.Helpers.VersionHelper.Ver("~/Static/js/site.js") %>"></script>
+<script src="<%= ResolveUrl("~/Static/js/ui.js") %>?v=<%= WebApp.Helpers.VersionHelper.Ver("~/Static/js/ui.js") %>"></script>
+<asp:ContentPlaceHolder ID="CuoiTrang" runat="server" />
 </form>
 </body>
 </html>

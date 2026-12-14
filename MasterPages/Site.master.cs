@@ -102,5 +102,12 @@ namespace WebApp.MasterPages
             if (ten.Length == 0) return "?";
             return ten.Substring(0, 1).ToUpperInvariant();
         }
+
+        /// <summary>Duong dan mot tep CSS cua du an kem so phien ban (chong cache cu).</summary>
+        protected string Css(string ten)
+        {
+            string ao = "~/Static/css/" + ten + ".css";
+            return ResolveUrl(ao) + "?v=" + VersionHelper.Ver(ao);
+        }
     }
 }

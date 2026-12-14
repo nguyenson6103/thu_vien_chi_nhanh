@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Web.UI.WebControls;
 using WebApp.BLL;
@@ -85,6 +85,9 @@ namespace WebApp.Pages
             rptDangMuon.DataBind();
 
             pnlKhongGiu.Visible = dangGiu.Count == 0;
+            // Trinh bay: HeaderTemplate (dau bang) van sinh ra khi danh sach
+            // rong - an ca Repeater de chi con trang thai trong.
+            rptDangMuon.Visible = dangGiu.Count > 0;
 
             int hanMuc = QuyDinhBLL.Lay(QuyDinhBLL.MuonToiDa, 5);
             ltDangGiu.Text = dangGiu.Count + " / " + hanMuc + " quyển";

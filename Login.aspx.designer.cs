@@ -14,6 +14,9 @@ namespace WebApp
         /// <summary>Control cMain.</summary>
         protected global::System.Web.UI.WebControls.Content cMain;
 
+        /// <summary>Control pnlFormVao.</summary>
+        protected global::System.Web.UI.WebControls.Panel pnlFormVao;
+
         /// <summary>Control pnlLoi.</summary>
         protected global::System.Web.UI.WebControls.Panel pnlLoi;
 

@@ -109,7 +109,7 @@ namespace WebApp.BLL
         {
             if (maThe <= 0 || maThe != AuthGuard.CurrentMaThe)
             {
-                thongBao = "Bạn cần đăng nhập bằng tài khoản có thẻ đọc giả.";
+                thongBao = "Bạn cần đăng nhập bằng tài khoản có thẻ độc giả.";
                 return 0;
             }
 

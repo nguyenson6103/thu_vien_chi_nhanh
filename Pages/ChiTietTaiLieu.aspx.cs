@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Web;
 using System.Web.UI.WebControls;
@@ -55,8 +55,9 @@ namespace WebApp.Pages
             }
 
             ltTieuDeTrang.Text = Server.HtmlEncode(tl.TieuDe);
-            ltDuongDanTen.Text = Server.HtmlEncode(
-                HienThi.TomTat(tl.TieuDe, 60));
+            // HienThi.TomTat da HtmlEncode san - khong encode lan nua
+            // (truoc day hien "L&#226;p tr&#236;nh..." tren duong dan).
+            ltDuongDanTen.Text = HienThi.TomTat(tl.TieuDe, 60);
             ltTieuDe.Text = Server.HtmlEncode(tl.TieuDe);
             ltTacGia.Text = HienThi.HoacGach(tl.TacGia);
             ltNhaXuatBan.Text = HienThi.HoacGach(tl.NhaXuatBan);
@@ -73,9 +74,10 @@ namespace WebApp.Pages
                                     + tl.SoLanGiaHan + " lần")
                 : "<span class=\"nhan nhan-tim\">Chỉ đọc tại chỗ</span>";
 
-            ltBia.Text = tl.AnhBia.Length > 0
-                ? "<img src=\"" + HienThi.Duong(tl.AnhBia) + "\" alt=\"\" />"
-                : "&#128214;";
+            // Bia: dung HienThi.Bia nhu moi noi khac (anh that neu co, bia chu
+            // neu khong). Chi la trinh bay.
+            ltBia.Text = HienThi.Bia(tl.AnhBia, tl.TieuDe, tl.TacGia, tl.TenLoai,
+                                     tl.MaTaiLieu);
 
             if (tl.TomTat.Length > 0)
             {
@@ -83,11 +85,29 @@ namespace WebApp.Pages
                 ltTomTat.Text = Server.HtmlEncode(tl.TomTat);
             }
 
-            gvTonKho.DataSource = TaiLieuBLL.TonKhoTheoChiNhanh(_maTaiLieu);
+            List<TonKhoChiNhanhModel> tonKho = TaiLieuBLL.TonKhoTheoChiNhanh(_maTaiLieu);
+            gvTonKho.DataSource = tonKho;
             gvTonKho.DataBind();
 
-            rptBanSao.DataSource = BanSaoBLL.GetTheoTaiLieu(_maTaiLieu);
+            List<BanSaoModel> banSao = BanSaoBLL.GetTheoTaiLieu(_maTaiLieu);
+            rptBanSao.DataSource = banSao;
             rptBanSao.DataBind();
+            pnlChuaCoBanSao.Visible = banSao.Count == 0;
+
+            // Dai so lieu tom tat: CHI cong lai dung hai danh sach vua nap o
+            // tren (khong goi them thu tuc nao), de con so o dau trang luon
+            // khop voi bang ton kho va danh sach ban sao ben duoi.
+            int trenKe = 0, dangMuon = 0, luanChuyen = 0;
+            foreach (TonKhoChiNhanhModel k in tonKho)
+            {
+                trenKe += k.SoTrenKe;
+                dangMuon += k.SoDangMuon;
+                luanChuyen += k.SoDangLuanChuyen;
+            }
+            ltSoBanSao.Text = HienThi.So(banSao.Count);
+            ltSoTrenKe.Text = HienThi.So(trenKe);
+            ltSoDangMuon.Text = HienThi.So(dangMuon);
+            ltSoLuanChuyen.Text = HienThi.So(luanChuyen);
 
             // Giu lai dieu kien tra cuu de nut "Tra cuu" o duong dan quay ve
             // dung ket qua nguoi doc vua xem.

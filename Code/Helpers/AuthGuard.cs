@@ -69,7 +69,8 @@ namespace WebApp.Helpers
                 HttpContext ctx = HttpContext.Current;
                 if (ctx == null || ctx.Session == null) return 0;
                 object o = ctx.Session["UserID"];
-                return o == null ? 0 : Convert.ToInt32(o);
+                if (o == null || !TheXacThucHopLe()) return 0;
+                return Convert.ToInt32(o);
             }
         }
 
@@ -192,6 +193,7 @@ namespace WebApp.Helpers
                                   int maThe, string soThe, bool ghiNho)
         {
             HttpContext ctx = HttpContext.Current;
+            PhatTheXacThuc(ctx);
             ctx.Session["UserID"] = userId;
             ctx.Session["Username"] = username;
             ctx.Session["HoTen"] = hoTen;
@@ -216,11 +218,85 @@ namespace WebApp.Helpers
             }
         }
 
+        /* ------------------------------------------------------------------
+           CHONG SESSION FIXATION
+           ------------------------------------------------------------------
+           ASP.NET khong doi SessionID khi dang nhap. Ke tan cong dat san mot
+           SessionID cho nan nhan (qua lien ket/cookie), cho nan nhan dang
+           nhap, roi dung chinh SessionID do de vao tai khoan.
+
+           Thay vi doi SessionID (khong lam on dinh duoc voi Session InProc),
+           moi lan dang nhap phat mot TOKEN NGAU NHIEN, cat vao Session va
+           vao mot cookie HttpOnly rieng. Phien chi duoc coi la da dang nhap
+           khi cookie khop voi token trong Session. Ke tan cong biet SessionID
+           nhung khong co cookie token (chi noi nan nhan nhan sau khi dang
+           nhap) nen khong dung duoc phien do.
+           ------------------------------------------------------------------ */
+
+        private const string TenCookieXacThuc = "auth_tok";
+        private const string KhoaSessionXacThuc = "__AuthTok";
+        private const string KhoaItemTokenMoi = "__AuthTokMoi";
+
+        private static void PhatTheXacThuc(HttpContext ctx)
+        {
+            var raw = new byte[32];
+            using (var rng = new System.Security.Cryptography.RNGCryptoServiceProvider())
+            {
+                rng.GetBytes(raw);
+            }
+            string tok = BitConverter.ToString(raw).Replace("-", string.Empty);
+
+            ctx.Session[KhoaSessionXacThuc] = tok;
+            ctx.Items[KhoaItemTokenMoi] = tok;   // chinh yeu cau nay chua doc duoc cookie vua phat
+
+            var ck = new HttpCookie(TenCookieXacThuc, tok);
+            ck.HttpOnly = true;
+            ck.Path = "/";
+            ck.Secure = ctx.Request.IsSecureConnection;
+            ctx.Response.Cookies.Add(ck);
+        }
+
+        private static bool TheXacThucHopLe()
+        {
+            HttpContext ctx = HttpContext.Current;
+            if (ctx == null || ctx.Session == null) return false;
+
+            string tokSession = ctx.Session[KhoaSessionXacThuc] as string;
+            if (string.IsNullOrEmpty(tokSession)) return false;
+
+            string moi = ctx.Items[KhoaItemTokenMoi] as string;
+            if (moi != null) return moi == tokSession;
+
+            HttpCookie ck = ctx.Request.Cookies[TenCookieXacThuc];
+            if (ck == null || string.IsNullOrEmpty(ck.Value)) return false;
+
+            return SoSanhHangSo(ck.Value, tokSession);
+        }
+
+        /// <summary>So sanh khong ro ri thoi gian (khong thoat som o ky tu khac dau tien).</summary>
+        private static bool SoSanhHangSo(string a, string b)
+        {
+            if (a == null || b == null || a.Length != b.Length) return false;
+            int khac = 0;
+            for (int i = 0; i < a.Length; i++) khac |= a[i] ^ b[i];
+            return khac == 0;
+        }
+
+        private static void XoaCookieXacThuc(HttpContext ctx)
+        {
+            var ck = new HttpCookie(TenCookieXacThuc, string.Empty);
+            ck.Expires = DateTime.Now.AddYears(-1);
+            ck.HttpOnly = true;
+            ck.Path = "/";
+            ctx.Response.Cookies.Add(ck);
+        }
+
         public static void SignOut()
         {
             FormsAuthentication.SignOut();
             HttpContext.Current.Session.Clear();
             HttpContext.Current.Session.Abandon();
+            XoaCookieXacThuc(HttpContext.Current);
         }
 
         /// <summary>
@@ -355,10 +431,160 @@ namespace WebApp.Helpers
         {
             HttpContext ctx = HttpContext.Current;
 
+            // Danh dau "yeu cau nay da bi chan va chuyen huong". CompleteRequest
+            // KHONG dung vong doi trang: sau khi Page_Load return, ASP.NET van
+            // chay tiep cac su kien postback (Button.Click, RowCommand...).
+            // Neu khong co co nay, mot POST tu tay toi trang quan tri se chay
+            // duoc handler ghi du lieu du nguoi gui khong co quyen.
+            // BasePage doc co nay va bo qua toan bo su kien postback.
+            ctx.Items[CoDaChuyenHuong] = true;
+
             ctx.Response.Clear();
             ctx.Response.Redirect(url, false);
             ctx.Response.SuppressContent = true;
             ctx.ApplicationInstance.CompleteRequest();
+        }
+
+        private const string CoDaChuyenHuong = "__AuthGuard_DaChuyenHuong";
+
+        /// <summary>
+        /// true khi yeu cau hien tai da bi AuthGuard chan va chuyen huong.
+        /// Moi handler ghi du lieu phai coi day la "khong duoc lam gi nua".
+        /// </summary>
+        public static bool DaChuyenHuong
+        {
+            get
+            {
+                HttpContext ctx = HttpContext.Current;
+                return ctx != null && ctx.Items[CoDaChuyenHuong] != null;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gioi han so lan dang nhap sai - chong do mat khau (brute force).
+    ///
+    /// Dem theo hai khoa:
+    ///   - (dia chi IP, ten dang nhap): sai 5 lan trong 15 phut thi khoa cap
+    ///     nay 15 phut. Gan IP vao khoa de ke tan cong khong khoa duoc tai
+    ///     khoan cua nguoi khac chi bang cach co tinh go sai ten ho.
+    ///   - rieng dia chi IP: sai 30 lan trong 15 phut thi khoa IP do 15 phut,
+    ///     chan kieu thu nhieu ten dang nhap tu mot may.
+    /// Dang nhap dung thi xoa bo dem cua cap (IP, ten dang nhap).
+    ///
+    /// Luu trong bo nho tien trinh: khong can doi CSDL, nhung se mat khi
+    /// ung dung khoi dong lai va khong chia se giua nhieu may chu. Du cho
+    /// muc bai tap; he thong that nen dat bo dem o CSDL hoac Redis.
+    /// Chi dung UserHostAddress, KHONG tin X-Forwarded-For (nguoi gui tu
+    /// dat duoc tieu de nay nen se tranh duoc khoa).
+    /// </summary>
+    public static class DangNhapThrottle
+    {
+        private const int SoLanToiDaMoiTaiKhoan = 5;
+        private const int SoLanToiDaMoiIP = 30;
+        private static readonly TimeSpan CuaSo = TimeSpan.FromMinutes(15);
+
+        private sealed class Dem
+        {
+            public int SoLan;
+            public DateTime Dau;
+            public DateTime KhoaDen;
+        }
+
+        private static readonly object khoa = new object();
+        private static readonly System.Collections.Generic.Dictionary<string, Dem> ds =
+            new System.Collections.Generic.Dictionary<string, Dem>();
+
+        private static string Ip()
+        {
+            HttpContext ctx = HttpContext.Current;
+            string ip = (ctx != null && ctx.Request != null) ? ctx.Request.UserHostAddress : null;
+            return string.IsNullOrEmpty(ip) ? "?" : ip;
+        }
+
+        private static string KeyTaiKhoan(string ip, string username)
+        {
+            string u = (username ?? string.Empty).Trim().ToLowerInvariant();
+            if (u.Length > 100) u = u.Substring(0, 100);
+            return "tk|" + ip + "|" + u;
+        }
+
+        private static string KeyIp(string ip)
+        {
+            return "ip|" + ip;
+        }
+
+        /// <summary>true neu (IP, ten dang nhap) hoac IP nay dang bi khoa.</summary>
+        public static bool BiKhoa(string username, out string thongBao)
+        {
+            thongBao = string.Empty;
+            string ip = Ip();
+            DateTime now = DateTime.UtcNow;
+
+            lock (khoa)
+            {
+                DonRac(now);
+
+                foreach (string k in new[] { KeyTaiKhoan(ip, username), KeyIp(ip) })
+                {
+                    Dem d;
+                    if (ds.TryGetValue(k, out d) && d.KhoaDen > now)
+                    {
+                        int phut = (int)Math.Ceiling((d.KhoaDen - now).TotalMinutes);
+                        thongBao = "Bạn đã nhập sai quá nhiều lần. Vui lòng thử lại sau "
+                                   + phut + " phút.";
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        public static void GhiThatBai(string username)
+        {
+            string ip = Ip();
+            DateTime now = DateTime.UtcNow;
+
+            lock (khoa)
+            {
+                Tang(KeyTaiKhoan(ip, username), SoLanToiDaMoiTaiKhoan, now);
+                Tang(KeyIp(ip), SoLanToiDaMoiIP, now);
+            }
+        }
+
+        public static void GhiThanhCong(string username)
+        {
+            lock (khoa)
+            {
+                ds.Remove(KeyTaiKhoan(Ip(), username));
+            }
+        }
+
+        private static void Tang(string key, int toiDa, DateTime now)
+        {
+            Dem d;
+            if (!ds.TryGetValue(key, out d) || now - d.Dau > CuaSo)
+            {
+                d = new Dem { Dau = now };
+                ds[key] = d;
+            }
+
+            d.SoLan++;
+            if (d.SoLan >= toiDa) d.KhoaDen = now + CuaSo;
+        }
+
+        /// <summary>Xoa muc da het han khi bang qua lon, tranh phinh bo nho.</summary>
+        private static void DonRac(DateTime now)
+        {
+            if (ds.Count < 5000) return;
+
+            var het = new System.Collections.Generic.List<string>();
+            foreach (var kv in ds)
+            {
+                if (now - kv.Value.Dau > CuaSo && kv.Value.KhoaDen <= now) het.Add(kv.Key);
+            }
+            foreach (string k in het) ds.Remove(k);
         }
     }
 }

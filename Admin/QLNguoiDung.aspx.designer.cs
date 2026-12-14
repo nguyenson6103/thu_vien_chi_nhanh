@@ -17,6 +17,9 @@ namespace WebApp.Admin
         /// <summary>Control ltTongSo.</summary>
         protected global::System.Web.UI.WebControls.Literal ltTongSo;
 
+        /// <summary>Control pnlLoc.</summary>
+        protected global::System.Web.UI.WebControls.Panel pnlLoc;
+
         /// <summary>Control lblTuKhoa.</summary>
         protected global::System.Web.UI.WebControls.Label lblTuKhoa;
 

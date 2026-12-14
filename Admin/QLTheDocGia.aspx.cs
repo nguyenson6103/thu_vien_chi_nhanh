@@ -82,6 +82,15 @@ namespace WebApp.Admin
                 txtTuKhoa.Text, cn > 0 ? (int?)cn : null, tt, trang,
                 CO_TRANG, out tongSo);
 
+            // sp_TheDocGia_GetPaged khong tra cot TaiKhoanMo (u.KichHoat), nen
+            // TaiKhoanMo luon = false va moi dong deu hien "Tai khoan bi khoa".
+            // Doc trang thai tai khoan qua UserBLL (chi doc, khong doi DB).
+            foreach (TheDocGiaModel t in ds)
+            {
+                UserModel u = UserBLL.GetById(t.UserID);
+                t.TaiKhoanMo = u != null && u.KichHoat;
+            }
+
             gvThe.DataSource = ds;
             gvThe.DataBind();
 

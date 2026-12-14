@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Web.UI.WebControls;
 using WebApp.BLL;
@@ -183,9 +183,11 @@ namespace WebApp.Admin
             // anh cu duoc giu, chu khong bi xoa.
             string duong = AnhHelper.Duong(t.AnhBia);
             if (duong.Length > 0)
-                ltBiaHienTai.Text = "<div class=\"nho mo\">Ảnh hiện tại: <a href=\""
+                ltBiaHienTai.Text = "<div class=\"tl-anh-cu\">"
+                    + HienThi.Bia(t.AnhBia, t.TieuDe, t.TacGia, t.TenLoai, t.MaTaiLieu)
+                    + "<div class=\"nho mo\">Ảnh hiện tại: <a href=\""
                     + Server.HtmlEncode(duong) + "\" target=\"_blank\">xem</a>"
-                    + " — không chọn tệp mới thì ảnh này được giữ nguyên.</div>";
+                    + " — không chọn tệp mới thì ảnh này được giữ nguyên.</div></div>";
         }
 
         protected void btnBoQua_Click(object sender, EventArgs e)

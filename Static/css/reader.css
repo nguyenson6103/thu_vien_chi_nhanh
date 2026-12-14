@@ -1,0 +1,222 @@
+/* =====================================================================
+   reader.css - khu "Thu vien cua toi" cua doc gia:
+   The cua toi (.pg-the), Phieu muon (.pg-phieu), Dat truoc
+   (.pg-dattruoc), Ho so (.pg-hoso) + dieu huong chung .my-nav
+   (cung dung o Doi mat khau). Responsive o cuoi tep.
+   ===================================================================== */
+
+/* ---------------- Dieu huong "Thu vien cua toi" ---------------- */
+.pg-reader .page-head { margin-bottom: var(--s-5); }
+.pg-reader .page-head h1 { font-size: 30px; }
+.pg-reader .my-nav {
+    display: flex; gap: 4px;
+    margin: 0 0 var(--s-5);
+    padding: 4px;
+    background: var(--tv-surface);
+    border: 1px solid var(--tv-border);
+    border-radius: 12px;
+    overflow-x: auto; scrollbar-width: none;
+}
+.pg-reader .my-nav::-webkit-scrollbar { display: none; }
+.pg-reader .my-nav a {
+    display: inline-flex; align-items: center; gap: 8px; flex: none;
+    height: 40px; padding: 0 14px; border-radius: 8px;
+    font-size: 14px; font-weight: 600; color: var(--tv-text-2); white-space: nowrap;
+}
+.pg-reader .my-nav a .ph { font-size: 18px; }
+.pg-reader .my-nav a:hover { background: var(--tv-surface-2); color: var(--tv-text); text-decoration: none; }
+.pg-reader .my-nav a.dang { background: var(--tv-secondary); color: var(--tv-primary-700); }
+
+/* Khoi chung: muc co dau the + bang dinh lien */
+.pg-reader .rd-section { padding: var(--s-5); }
+.pg-reader .the-dau h2 { font-size: 18px; }
+.pg-reader .rd-dem {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: var(--r-pill);
+    font-size: 13px; font-weight: 600;
+    background: var(--tv-surface-2); color: var(--tv-text-2);
+}
+.pg-reader .rd-dem .ph { color: var(--tv-primary); }
+.pg-reader .rd-section > .bang-cuon {
+    margin: 0 calc(-1 * var(--s-5));
+    width: auto;
+    border-top: 1px solid var(--tv-border);
+    border-bottom: 1px solid var(--tv-border);
+}
+.pg-reader .rd-section .bang th:first-child, .pg-reader .rd-section .bang td:first-child { padding-left: var(--s-5); }
+.pg-reader .rd-section .bang th:last-child, .pg-reader .rd-section .bang td:last-child { padding-right: var(--s-5); }
+.pg-reader .rd-tl { display: flex; align-items: center; gap: var(--s-3); min-width: 220px; }
+.pg-reader .rd-tl > span:last-child { min-width: 0; }
+.pg-reader .rd-tl a { display: block; line-height: 1.35; }
+.pg-reader .rd-loai { display: block; margin-top: 2px; }
+.pg-reader .rd-han { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; white-space: nowrap; }
+.pg-reader .rd-nhan { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.pg-reader .rd-tt { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.pg-reader .rd-goiy:empty { display: none; }
+/* Bang nam ngay dau khoi (khong co the-dau): dinh sat mep tren */
+.pg-reader .rd-section { overflow: hidden; }
+.pg-reader .rd-section > .bang-cuon:first-child { margin-top: calc(-1 * var(--s-5)); border-top: 0; }
+.pg-reader .rd-ghichu {
+    display: flex; gap: var(--s-2); align-items: flex-start;
+    margin: var(--s-4) 0 0;
+    font-size: 13.5px; color: var(--tv-text-2);
+}
+.pg-reader .rd-ghichu .ph { margin-top: 2px; font-size: 17px; color: var(--tv-primary); }
+.pg-reader .rd-section .trong { border-style: dashed; }
+.pg-reader .phan-trang:empty { display: none; }
+/* Bang la phan cuoi cua khoi (khong co day so trang): bo le duoi thua */
+.pg-reader .rd-section:has(> .bang-cuon:last-child),
+.pg-reader .rd-section:has(> .bang-cuon + .phan-trang:empty) { padding-bottom: 0; }
+.pg-reader .rd-section > .bang-cuon:last-child,
+.pg-reader .rd-section > .bang-cuon:has(+ .phan-trang:empty) { border-bottom: 0; }
+.pg-reader .rd-section > .phan-trang { margin-top: var(--s-4); }
+.pg-phieu .bang-ls td { white-space: nowrap; }
+.pg-phieu .bang-ls .rd-nhan { flex-wrap: nowrap; }
+
+/* Dong qua han: vien trai do + nen rat nhat (nhan "Tre N ngay" mang chu) */
+.pg-phieu .bang tr.qua-han td { background: #FDF5F5; }
+.pg-phieu .bang tr.qua-han td:first-child { box-shadow: inset 3px 0 0 var(--tv-danger); }
+.pg-phieu .bang tbody tr.qua-han:hover td { background: #FBEDED; }
+
+/* ---------------- The cua toi: the thu vien dien tu ---------------- */
+.pg-the .the-layout { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: var(--s-6); align-items: start; }
+.pg-the .member-card {
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column; gap: var(--s-4);
+    min-height: 300px;
+    padding: var(--s-5) var(--s-6) var(--s-5);
+    color: #fff;
+    background: var(--tv-primary);
+    border-radius: 18px;
+    box-shadow: var(--tv-shadow-md);
+}
+/* Hoa van trang tri: hai vong tron net manh, khong mang thong tin */
+.pg-the .member-card::before, .pg-the .member-card::after {
+    content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+    border: 1px solid rgba(255, 255, 255, .14);
+}
+.pg-the .member-card::before { width: 280px; height: 280px; right: -90px; top: -120px; }
+.pg-the .member-card::after { width: 180px; height: 180px; right: -40px; top: -70px; border-color: rgba(233, 149, 120, .45); }
+.pg-the .member-card > * { position: relative; }
+.pg-the .mc-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.pg-the .mc-brand { display: inline-flex; align-items: center; gap: var(--s-2); font-family: var(--tv-font-head); font-weight: 800; font-size: 15px; }
+.pg-the .mc-brand img { width: 28px; height: 28px; padding: 3px; border-radius: 8px; background: #fff; }
+.pg-the .mc-loai {
+    font-family: var(--tv-font-mono); font-size: 11px; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase; color: #CDE4D9;
+}
+.pg-the .mc-so { display: flex; flex-direction: column; gap: 2px; margin-top: var(--s-2); }
+.pg-the .mc-nhan, .pg-the .mc-grid dt {
+    font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #A9CDBF;
+}
+.pg-the .mc-ma { font-size: 28px; font-weight: 600; letter-spacing: .06em; line-height: 1.2; color: #fff; overflow-wrap: anywhere; }
+.pg-the .mc-ten { font-family: var(--tv-font-head); font-size: 20px; font-weight: 700; line-height: 1.25; }
+.pg-the .mc-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-4);
+    margin: auto 0 0; padding-top: var(--s-4);
+    border-top: 1px solid rgba(255, 255, 255, .18);
+}
+.pg-the .mc-o-rong { grid-column: 1 / -1; }
+.pg-the .mc-grid dd { margin: 2px 0 0; font-size: 15px; font-weight: 600; color: #fff; }
+
+.pg-the .tt-card { margin-bottom: 0; }
+.pg-the .kv-doc { margin: 0; }
+.pg-the .kv-doc > div {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);
+    padding: var(--s-3) 0;
+    border-bottom: 1px solid var(--tv-border);
+}
+.pg-the .kv-doc > div:first-child { padding-top: 0; }
+.pg-the .kv-doc dt { font-size: 14px; color: var(--tv-text-2); }
+.pg-the .kv-doc dd { margin: 0; text-align: right; }
+.pg-the .kv-so { font-family: var(--tv-font-head); font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--tv-primary-900); }
+.pg-the .tt-nhanh { display: flex; flex-direction: column; margin-top: var(--s-4); }
+.pg-the .tt-link {
+    display: flex; align-items: center; gap: var(--s-3);
+    padding: 12px var(--s-2); border-radius: 10px;
+    font-weight: 600; font-size: 14.5px; color: var(--tv-text);
+}
+.pg-the .tt-link + .tt-link { border-top: 1px solid var(--tv-border); border-radius: 0; }
+.pg-the .tt-link > .ph:first-child {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--tv-secondary-2); color: var(--tv-primary); font-size: 19px;
+}
+.pg-the .tt-link span { flex: 1; }
+.pg-the .tt-link .ph-caret-right { color: var(--tv-text-3); }
+.pg-the .tt-link:hover { background: var(--tv-surface-2); text-decoration: none; color: var(--tv-primary); }
+
+/* ---------------- Ho so ---------------- */
+.pg-hoso .hoso-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--s-5); align-items: start; }
+.pg-hoso .hoso-tk { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); margin: 0; }
+.pg-hoso .hoso-ico {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 56px; height: 56px; margin-bottom: var(--s-2); border-radius: 50%;
+    background: var(--tv-secondary); color: var(--tv-primary); font-size: 30px;
+}
+.pg-hoso .hoso-user { margin: 0; overflow-wrap: anywhere; }
+.pg-hoso .hoso-user strong { font-size: 16px; }
+.pg-hoso .hoso-the {
+    display: flex; flex-direction: column; gap: 2px; align-self: stretch;
+    margin-top: var(--s-3); padding-top: var(--s-4);
+    border-top: 1px solid var(--tv-border);
+}
+.pg-hoso .hoso-the-nhan { font-size: 13px; color: var(--tv-text-2); }
+.pg-hoso .hoso-the strong { font-size: 17px; }
+.pg-hoso .hoso-the a { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 14px; font-weight: 600; }
+.pg-hoso .hoso-tk .tb { margin-top: var(--s-3); align-self: stretch; }
+.pg-hoso .hoso-form { margin: 0; padding: var(--s-6); }
+.pg-hoso .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-5); align-items: start; }
+.pg-hoso .hoso-nut { margin-top: var(--s-2); padding-top: var(--s-5); border-top: 1px solid var(--tv-border); }
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 1024px) {
+    .pg-the .the-layout { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+    /* Mot cot: the -> tinh trang the -> ghi chu "the dung o dau" */
+    .pg-the .the-col { display: contents; }
+    .pg-the .member-card { order: 1; max-width: 560px; width: 100%; }
+    .pg-the .tt-card { order: 2; }
+    .pg-the .the-col .one-card { order: 3; margin-top: 0; }
+    .pg-hoso .hoso-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 768px) {
+    .pg-reader .page-head h1 { font-size: 26px; }
+    .pg-reader .my-nav { margin-left: calc(-1 * var(--s-4)); margin-right: calc(-1 * var(--s-4)); border-radius: 0; border-left: 0; border-right: 0; }
+    .pg-reader .my-nav a { height: 38px; padding: 0 12px; font-size: 13.5px; }
+    .pg-reader .rd-section { padding: var(--s-4); }
+    .pg-reader .rd-section > .bang-cuon { margin: 0 calc(-1 * var(--s-4)); }
+    .pg-reader .rd-section > .bang-cuon:first-child { margin-top: calc(-1 * var(--s-4)); }
+    .pg-reader .bang-the .rd-tt { align-items: flex-end; text-align: right; }
+
+    /* Bang -> the xep doc: moi dong mot khoi, nhan cot tu data-label */
+    .pg-reader .bang-the thead { display: none; }
+    .pg-reader .bang-the, .pg-reader .bang-the tbody, .pg-reader .bang-the tr, .pg-reader .bang-the td { display: block; width: 100%; }
+    .pg-reader .bang-the tr { padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--tv-border); }
+    .pg-reader .bang-the tr:last-child { border-bottom: 0; }
+    .pg-reader .rd-section .bang-the td,
+    .pg-reader .rd-section .bang-the td:first-child,
+    .pg-reader .rd-section .bang-the td:last-child {
+        display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3);
+        padding: 5px 0; border: 0; text-align: right;
+    }
+    .pg-reader .bang-the td[data-label]::before {
+        content: attr(data-label); flex: none;
+        font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--tv-text-2);
+        text-align: left;
+    }
+    .pg-reader .rd-section .bang-the td:first-child { padding-bottom: var(--s-2); text-align: left; }
+    .pg-reader .bang-the td:first-child::before { display: none; }
+    .pg-reader .bang-the .rd-tl { min-width: 0; }
+    .pg-reader .bang-the .rd-han { align-items: flex-end; }
+    .pg-reader .rd-section .bang-the td.rd-tac { justify-content: flex-end; padding-top: var(--s-2); }
+    .pg-reader .rd-section .bang-the td.rd-tac:empty, .pg-reader .bang-the td.rd-tac:not(:has(a)) { display: none; }
+    .pg-reader .bang-the tbody tr:hover td { background: transparent; }
+    .pg-phieu .bang-the tr.qua-han { background: #FDF5F5; box-shadow: inset 3px 0 0 var(--tv-danger); }
+    .pg-phieu .bang-the tr.qua-han td, .pg-phieu .bang-the tbody tr.qua-han:hover td { background: transparent; box-shadow: none; }
+
+    .pg-the .member-card { min-height: 0; padding: var(--s-5) var(--s-4) var(--s-4); }
+    .pg-the .mc-ma { font-size: 22px; }
+    .pg-the .mc-ten { font-size: 18px; }
+    .pg-hoso .hoso-form { padding: var(--s-4); }
+    .pg-hoso .form-grid { grid-template-columns: minmax(0, 1fr); }
+}

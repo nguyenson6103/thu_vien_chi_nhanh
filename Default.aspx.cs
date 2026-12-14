@@ -41,6 +41,7 @@ namespace WebApp
             ThongKeModel tk = ThongKeBLL.TongQuan();
             if (tk == null) return;
 
+            ltSoTaiLieu.Text = HienThi.So(tk.SoTaiLieu);
             ltSoTrenKe.Text = HienThi.So(tk.SoTrenKe);
             ltSoDangMuon.Text = HienThi.So(tk.SoDangMuon);
             ltSoLuanChuyen.Text = HienThi.So(tk.SoDangLuanChuyen);
@@ -76,6 +77,28 @@ namespace WebApp
 
             rptChuDe.DataSource = ChuDeBLL.GetAll(true);
             rptChuDe.DataBind();
+        }
+
+        /// <summary>
+        /// O tim lon tren hero: giong het o tim tren header (Site.master) -
+        /// chuyen sang trang tra cuu voi tu khoa tren dia chi.
+        /// </summary>
+        protected void btnTimLon_Click(object sender, EventArgs e)
+        {
+            string q = ValidationHelper.CatBot(txtTimLon.Text, 200);
+            Response.Redirect("~/Pages/TraCuu.aspx?q=" + System.Web.HttpUtility.UrlEncode(q));
+        }
+
+        private static readonly string[] ICON_CHU_DE =
+        {
+            "ph-desktop", "ph-chart-line-up", "ph-book-open-text", "ph-flask",
+            "ph-globe-hemisphere-west", "ph-scales", "ph-palette", "ph-heartbeat"
+        };
+
+        /// <summary>Icon trang tri cho the chu de - xoay vong theo thu tu, khong mang nghia du lieu.</summary>
+        protected string IconChuDe(int i)
+        {
+            return ICON_CHU_DE[i % ICON_CHU_DE.Length];
         }
     }
 }

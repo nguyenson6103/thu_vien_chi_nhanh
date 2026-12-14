@@ -1,0 +1,48 @@
+﻿[2026-12-04 05:16:35] LOI POST /Admin/QLTaiLieu.aspx IP=::1
+    System.Web.HttpException (0x80004005): Validation of viewstate MAC failed. If this application is hosted by a Web Farm or cluster, ensure that <machineKey> configuration specifies the same validationKey and validation algorithm. AutoGenerate cannot be used in a cluster.
+    
+    See http://go.microsoft.com/fwlink/?LinkID=314055 for more information. ---> System.Web.UI.ViewStateException: Invalid viewstate. 
+    	Client IP: ::1
+    	Port: 51641
+    	Referer: http://localhost:8092/Admin/QLTaiLieu.aspx
+    	Path: /Admin/QLTaiLieu.aspx
+    	User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+    	ViewState: eNDEY4qXg+fB3qWFN2MxON1Ox06449+nODtsfUmJVmmee5QYo/zbI5tOCGe1tJi2Kco+fsDs9TRSjhkZfcs41HvSFaFi6f2CJDp3Xc7VmtoTL2kwMnV4nezitZqmXoJ0md7clIiYQGiSvC0xN1BqGnG2IiyLSb24idvEoGIkhNS24Po2nPsmu7bwi8RfzPqTvy4o68l9Kx72BFXEFRl6xs7/i+FbEwp6cRYwRw5dhSMbhG6cKOeRQBw7jHa26Hx3CjAI1XK5EbHVFYpJ6YHFht4aubt3ElZ2mCOlONAYbY3jVgW1D1WJm7zqLkwaBk90QbA7Keere5lmQWPAqGsXYDd/1BuPqW/+z9YD3fTsILnGlkhzuDTXk9MrwTzbshAgYrx7NQyKHBb3JjpfebHVFUMNEZfuhMSJnWw3oZGb3gJi9PYpYldvw+Xte1tTIjw787S7DXwNN7OoREMskVvzfg+YqAhoqhZeVzk43DGOH88oXCBcpBTAYthku9CeM9EpZF8iOTJ3bCDHXgn9kbFnah1bpnd3iXZN47pvAFIegC4o1c9oERscVmkuUNtjV//OJIgzSVLu6RstSd9uSh7w4vaOFMHKIFfD5SW+nsDnNPIPZOcptbjRQwn9jU9Hw0wiYOGRxDKzCQ5uQRubkHcbahRWRN2x/8P7GE9VF6c22MW6quUMz1cT7Ws8DF4jBEAoUszYW429Td+yVHu6PPq1fUSxPeuDa6lDSoSdk9291RaDbPs0zsfFfi...
+       at System.Web.UI.ViewStateException.ThrowError(Exception inner, String persistedState, String errorPageMessage, Boolean macValidationError)
+       at System.Web.UI.ObjectStateFormatter.Deserialize(String inputString, Purpose purpose)
+       at System.Web.UI.Util.DeserializeWithAssert(IStateFormatter2 formatter, String serializedState, Purpose purpose)
+       at System.Web.UI.HiddenFieldPageStatePersister.Load()
+       at System.Web.UI.Page.LoadPageStateFromPersistenceMedium()
+       at System.Web.UI.Page.LoadAllState()
+       at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+       at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+       at System.Web.UI.Page.ProcessRequest()
+       at System.Web.UI.Page.ProcessRequest(HttpContext context)
+       at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+       at System.Web.HttpApplication.ExecuteStepImpl(IExecutionStep step)
+       at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+----
+[2026-12-04 05:17:45] LOI POST /Admin/QLTaiLieu.aspx IP=::1
+    System.Web.HttpException (0x80004005): Validation of viewstate MAC failed. If this application is hosted by a Web Farm or cluster, ensure that <machineKey> configuration specifies the same validationKey and validation algorithm. AutoGenerate cannot be used in a cluster.
+    
+    See http://go.microsoft.com/fwlink/?LinkID=314055 for more information. ---> System.Web.UI.ViewStateException: Invalid viewstate. 
+    	Client IP: ::1
+    	Port: 52001
+    	Referer: http://localhost:8092/Admin/QLTaiLieu.aspx
+    	Path: /Admin/QLTaiLieu.aspx
+    	User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+    	ViewState: 46fOzPEZsD39sQl2JGkZO/v2AXJCYLC7BVHyVJzm+4Eb38TYpCzBVg2mFO6rUsO+nmT+x7TWnM+zbl+3c2abNAA2JeidiXDhaVg17ovYj7SSJGq7Dh0wdixmUm2jxn9wtlBCyVDCmI/BqmYsMcDpAK2nGmhztIDjc773TwepGh9VcABzwR9vJlJ9nLlf7sp30Jo9FSIwvWej/KAgLiFlH3my2lo7+qpCfgWT+jkZtYZ+3rTygNsnjFopC/BK8QA+ulYHhTgmsXnzdrRA46OJNzMOtgSZTYoK/az9ry7byhJN13CIcieX2eQgrQhips59+n6QsevTfcz84eGVVDxIrcln//aYuqBbx0gJOHJo/RWMeDgPJyBTyqp9INNSx6eCB+KVOJxonUHbK8CBNhpSvcs+U9QamSJEdtPzjiSNA/E54U8cDe2tvNMmfwF7rfXumtI/eXTqyAwPV25C8pLV49fTGwmDXCioEdUVfy0HnFAnTCb5IS/S1QCmFZ55Wthb3v456WNjrVFxzsbxiCdhC1fp5ZiKqeShBHLHlflZMsSo2lDVuqv/l2ao91lEyQt002mlVoQKh1+1In5PwCF98jH8p1Bk817q2OuH8GlrL9xXDX0hx2FfrjVbDWJ3K3TlvtKZUTwB/1/9TXwRdHnoUZQ2swTv00pcGJGgiYG9Rog6P+ak3aXzHyqJ7Sy+cju4Q98oI/BiUjbYi+sCn1dD7KGm92x1ugK+ozpvqhlEtTlO9aeHh4h31S...
+       at System.Web.UI.ViewStateException.ThrowError(Exception inner, String persistedState, String errorPageMessage, Boolean macValidationError)
+       at System.Web.UI.ObjectStateFormatter.Deserialize(String inputString, Purpose purpose)
+       at System.Web.UI.Util.DeserializeWithAssert(IStateFormatter2 formatter, String serializedState, Purpose purpose)
+       at System.Web.UI.HiddenFieldPageStatePersister.Load()
+       at System.Web.UI.Page.LoadPageStateFromPersistenceMedium()
+       at System.Web.UI.Page.LoadAllState()
+       at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+       at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+       at System.Web.UI.Page.ProcessRequest()
+       at System.Web.UI.Page.ProcessRequest(HttpContext context)
+       at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+       at System.Web.HttpApplication.ExecuteStepImpl(IExecutionStep step)
+       at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+----

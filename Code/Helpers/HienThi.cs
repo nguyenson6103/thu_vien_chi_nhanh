@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Web;
 
 namespace WebApp.Helpers
@@ -306,7 +306,7 @@ namespace WebApp.Helpers
             {
                 case "Admin":  return Nhan("nhan-do",   "Quản trị");
                 case "ThuThu": return Nhan("nhan-lam",  "Thủ thư");
-                case "DocGia": return Nhan("nhan-xam",  "Đọc giả");
+                case "DocGia": return Nhan("nhan-xam",  "Độc giả");
                 default:       return Nhan("nhan-xam",  "Không rõ");
             }
         }
@@ -364,6 +364,149 @@ namespace WebApp.Helpers
         public static string Duong(string tuongDoi)
         {
             if (string.IsNullOrEmpty(tuongDoi)) return "#";
+            return System.Web.VirtualPathUtility.ToAbsolute(tuongDoi);
+        }
+
+        /// <summary>
+        /// Bia tai lieu dang HTML (span.bia ty le 2:3).
+        ///
+        /// Anh mau trong Static/images/bia-*.jpg KHONG phai bia sach that - chi
+        /// la anh minh hoa chu de (xem Static/images/NGUON_ANH.md). Dat chung vao
+        /// vi tri anh bia lam nguoi doc tuong do la bia cuon sach, nen o day
+        /// chung duoc thay bang mot "bia chu": ten tai lieu, tac gia va loai.
+        /// Anh bia that do thu thu tai len (Static/images/tai-len/) thi hien
+        /// nguyen anh, object-fit: contain. Neu anh loi, the img tu go minh
+        /// (onerror) va bia chu nam ben duoi hien ra.
+        ///
+        /// CHI LA TRINH BAY: khong doc, khong ghi gi vao CSDL.
+        /// </summary>
+        /// <param name="nho">true: bia thu nho trong bang / danh sach.</param>
+        public static string Bia(object anhBia, object tieuDe, object tacGia,
+                                 object tenLoai, object maTaiLieu, bool nho = false)
+        {
+            string ten = Convert.ToString(tieuDe ?? string.Empty).Trim();
+            string tg = (tacGia == null || tacGia == DBNull.Value) ? string.Empty
+                        : Convert.ToString(tacGia).Trim();
+            string loai = (tenLoai == null || tenLoai == DBNull.Value) ? string.Empty
+                          : Convert.ToString(tenLoai).Trim();
+
+            int ma = 0;
+            if (maTaiLieu != null && maTaiLieu != DBNull.Value)
+                int.TryParse(Convert.ToString(maTaiLieu), out ma);
+            int mau = ma > 0 ? ma % 8 : (ten.Length % 8);
+
+            string anh = (anhBia == null || anhBia == DBNull.Value) ? string.Empty
+                         : Convert.ToString(anhBia).Trim();
+            string duong = AnhBiaThat(anh);
+            if (duong.Length == 0)
+                duong = AnhBiaDanhMuc(ten);
+
+            var sb = new System.Text.StringBuilder();
+            sb.Append("<span class=\"bia bia-chu bia-mau-").Append(mau);
+            if (nho) sb.Append(" bia-nho");
+            sb.Append("\" role=\"img\" aria-label=\"")
+              .Append(HttpUtility.HtmlAttributeEncode("Bìa: " + ten)).Append("\">");
+            if (nho)
+            {
+                sb.Append("<span class=\"bia-ten\" aria-hidden=\"true\">")
+                  .Append(HttpUtility.HtmlEncode(ten.Length > 0 ? ten.Substring(0, 1).ToUpperInvariant() : "?"))
+                  .Append("</span>");
+            }
+            else
+            {
+                sb.Append("<span class=\"bia-loai\" aria-hidden=\"true\">")
+                  .Append(HttpUtility.HtmlEncode(loai)).Append("</span>");
+                sb.Append("<span class=\"bia-ten\" aria-hidden=\"true\">")
+                  .Append(HttpUtility.HtmlEncode(ten)).Append("</span>");
+                sb.Append("<span class=\"bia-tg\" aria-hidden=\"true\">")
+                  .Append(HttpUtility.HtmlEncode(tg)).Append("</span>");
+            }
+            if (duong.Length > 0)
+            {
+                sb.Append("<img src=\"").Append(HttpUtility.HtmlAttributeEncode(duong))
+                  .Append("\" alt=\"\" loading=\"lazy\" onerror=\"this.remove()\" />");
+            }
+            sb.Append("</span>");
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// Duong dan anh bia THAT, hoac chuoi rong. Anh minh hoa mau
+        /// (Static/images/bia-*) bi loai - xem chu thich cua Bia().
+        /// </summary>
+        private static string AnhBiaDanhMuc(string ten)
+        {
+            string khoa = KhoaTieuDe(ten);
+            string tenFile = string.Empty;
+            switch (khoa)
+            {
+                case "lap-trinh-web-voi-asp-net": tenFile = "lap-trinh-web.jpg"; break;
+                case "co-so-du-lieu-quan-he": tenFile = "co-so-du-lieu.jpg"; break;
+                case "cau-truc-du-lieu-va-thuat-toan": tenFile = "cau-truc-du-lieu-user.png"; break;
+                case "mang-may-tinh": tenFile = "mang-may-tinh.jpg"; break;
+                case "kinh-te-hoc-vi-mo": tenFile = "kinh-te-vi-mo.jpg"; break;
+                case "quan-tri-nhan-luc": tenFile = "quan-tri-nhan-luc.jpg"; break;
+                case "nguyen-ly-ke-toan": tenFile = "nguyen-ly-ke-toan.jpg"; break;
+                case "so-do": tenFile = "so-do.png"; break;
+                case "de-men-phieu-luu-ky": tenFile = "de-men.jpg"; break;
+                case "truyen-kieu": tenFile = "truyen-kieu.jpg"; break;
+                case "nha-gia-kim": tenFile = "nha-gia-kim.jpg"; break;
+                case "ong-gia-va-bien-ca": tenFile = "ong-gia-bien-ca.jpg"; break;
+                case "vat-ly-dai-cuong": tenFile = "vat-ly-dai-cuong.jpg"; break;
+                case "hoa-hoc-huu-co": tenFile = "hoa-hoc-huu-co.jpg"; break;
+                case "tap-chi-kinh-te-viet-nam-so-12-2024": tenFile = "tap-chi-kinh-te.jpg"; break;
+                case "bao-nhan-dan-ngay-01-09-2026": tenFile = "bao-nhan-dan-user.png"; break;
+                case "bao-tuoi-tre-ngay-01-09-2026": tenFile = "bao-tuoi-tre.jpg"; break;
+                case "tri-tue-nhan-tao-co-ban": tenFile = "tri-tue-nhan-tao.jpg"; break;
+                case "quan-ly-chuoi-cung-ung-ban-le-hien-dai": tenFile = "quan-tri-chuoi-cung-ung-user.png"; break;
+                case "ung-dung-hoc-may-trong-du-bao-phu-tai-dien": tenFile = "ung-dung-ai-giong-noi-user.png"; break;
+                case "tap-chi-tin-hoc-va-nha-truong-so-245": tenFile = "tap-chi-tin-hoc-user.png"; break;
+                case "kien-truc-may-tinh": tenFile = "kien-truc-may-tinh-user.png"; break;
+                case "lich-su-viet-nam": tenFile = "lich-su-viet-nam.jpg"; break;
+                case "an-toan-thong-tin": tenFile = "an-toan-thong-tin-user.png"; break;
+                case "xac-suat-thong-ke": tenFile = "xac-suat-thong-ke.jpg"; break;
+                case "toan-cao-cap": tenFile = "toan-cao-cap.jpg"; break;
+                case "dia-ly-tu-nhien-viet-nam": tenFile = "dia-ly-tu-nhien-user.png"; break;
+                case "sinh-hoc-dai-cuong": tenFile = "sinh-hoc-dai-cuong.png"; break;
+                case "marketing-ban-le": tenFile = "marketing-ban-le.jpg"; break;
+                case "dat-rung-phuong-nam": tenFile = "dat-rung-phuong-nam.jpg"; break;
+                case "hoang-tu-be": tenFile = "hoang-tu-be-user.png"; break;
+                case "toi-thay-hoa-vang-tren-co-xanh": tenFile = "toi-thay-hoa-vang.jpg"; break;
+                case "cho-toi-xin-mot-ve-di-tuoi-tho": tenFile = "cho-toi-xin-ve-user.png"; break;
+            }
+
+            if (tenFile.Length == 0) return string.Empty;
+            return System.Web.VirtualPathUtility.ToAbsolute("~/Static/images/covers/" + tenFile);
+        }
+
+        private static string KhoaTieuDe(string text)
+        {
+            string nguon = (text ?? string.Empty).Replace('đ', 'd').Replace('Đ', 'D')
+                .Normalize(System.Text.NormalizationForm.FormD).ToLowerInvariant();
+            var khoa = new System.Text.StringBuilder();
+            bool gach = false;
+            foreach (char c in nguon)
+            {
+                if (System.Globalization.CharUnicodeInfo.GetUnicodeCategory(c) == System.Globalization.UnicodeCategory.NonSpacingMark)
+                    continue;
+                if (char.IsLetterOrDigit(c))
+                {
+                    if (gach && khoa.Length > 0) khoa.Append('-');
+                    khoa.Append(c);
+                    gach = false;
+                }
+                else gach = true;
+            }
+            return khoa.ToString();
+        }
+        private static string AnhBiaThat(string anh)
+        {
+            if (anh.Length == 0) return string.Empty;
+            string tuongDoi = anh.StartsWith("~/") ? anh : "~/" + anh.TrimStart('/');
+            if (tuongDoi.StartsWith("~/Static/images/bia-", StringComparison.OrdinalIgnoreCase))
+                return string.Empty;
+            if (!tuongDoi.StartsWith("~/Static/images/", StringComparison.OrdinalIgnoreCase))
+                return string.Empty;
             return System.Web.VirtualPathUtility.ToAbsolute(tuongDoi);
         }
     }

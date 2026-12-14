@@ -15,6 +15,14 @@ namespace WebApp
         protected global::System.Web.UI.WebControls.Content cMain;
 
         /// <summary>Control ltSoTrenKe.</summary>
+        protected global::System.Web.UI.WebControls.Panel pnlTimLon;
+
+        protected global::System.Web.UI.WebControls.TextBox txtTimLon;
+
+        protected global::System.Web.UI.WebControls.Button btnTimLon;
+
+        protected global::System.Web.UI.WebControls.Literal ltSoTaiLieu;
+
         protected global::System.Web.UI.WebControls.Literal ltSoTrenKe;
 
         /// <summary>Control ltSoDangMuon.</summary>
@@ -33,7 +41,7 @@ namespace WebApp
         protected global::System.Web.UI.WebControls.Panel pnlChuaCo;
 
         /// <summary>Control gvMuonNhieu.</summary>
-        protected global::System.Web.UI.WebControls.GridView gvMuonNhieu;
+        protected global::System.Web.UI.WebControls.Repeater gvMuonNhieu;
 
         /// <summary>Control rptChiNhanh.</summary>
         protected global::System.Web.UI.WebControls.Repeater rptChiNhanh;

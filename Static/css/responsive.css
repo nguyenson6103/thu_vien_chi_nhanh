@@ -1,0 +1,124 @@
+/* =====================================================================
+   responsive.css - diem ngat CHUNG cho khung trang (header, sidebar,
+   footer, luoi chung). Quy tac rieng cua tung trang dat cuoi tep CSS cua
+   trang do. Diem ngat: 1280 / 1024 / 768 / 480.
+   ===================================================================== */
+
+/* ---------- <= 1280px ---------- */
+@media (max-width: 1280px) {
+    .hdr { gap: var(--s-4); }
+    .hdr-nav a { padding: 0 10px; }
+    .hdr-nav a .ph { display: none; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .adm-split { grid-template-columns: minmax(0, 1fr) 340px; }
+    .adm-crumb-root, .adm-crumb-root + .ph { display: none; }
+    .adm-user-text { max-width: 150px; }
+}
+
+/* ---------- <= 1024px: header thanh drawer, sidebar thanh drawer ---------- */
+@media (max-width: 1024px) {
+    .hdr { flex-wrap: wrap; gap: var(--s-3); padding-top: 10px; padding-bottom: 10px; min-height: 0; }
+    .hdr-burger {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 42px; height: 42px; margin-left: auto; order: 2;
+        border: 1px solid var(--tv-border); border-radius: 10px; background: #fff; color: var(--tv-text);
+        font-size: 22px; cursor: pointer;
+    }
+    .o-tim { order: 3; flex: 1 1 100%; max-width: none; }
+
+    /* Drawer dong = display:none (khong de khoi nam ngoai man hinh ben
+       phai - lam trang cuon ngang). Mo = hien va truot vao. */
+    .hdr-menu {
+        position: fixed; top: 0; right: 0; bottom: 0; z-index: 80;
+        width: min(340px, 88vw);
+        display: none;
+        flex-direction: column; align-items: stretch; gap: var(--s-4);
+        margin: 0; padding: var(--s-4);
+        background: #fff; box-shadow: var(--tv-shadow-lg);
+        overflow-y: auto;
+    }
+    .hdr-menu.mo { display: flex; animation: tv-vao-phai .25s var(--tv-ease); }
+    @keyframes tv-vao-phai { from { transform: translateX(100%); } to { transform: none; } }
+    .hdr-menu-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: var(--s-3); border-bottom: 1px solid var(--tv-border); }
+    .hdr-close {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 38px; height: 38px; border: 0; border-radius: 9px; background: var(--tv-surface-2); color: var(--tv-text); font-size: 20px; cursor: pointer;
+    }
+    .hdr-nav { flex-direction: column; align-items: stretch; gap: 2px; }
+    .hdr-nav a { height: 46px; font-size: 15px; }
+    .hdr-nav a .ph { display: inline; }
+    .hdr-actions { flex-direction: column; align-items: stretch; }
+    .hdr-actions .btn { width: 100%; min-height: 44px; }
+
+    /* Menu tai khoan trai thang trong drawer */
+    .acc-btn { width: 100%; border-radius: 12px; pointer-events: none; }
+    .acc-btn .ph-caret-down { display: none; }
+    .acc-menu { display: block; position: static; width: auto; padding: var(--s-2) 0 0; border: 0; box-shadow: none; }
+
+    .hai-cot, .khu-quan-tri .hai-cot { grid-template-columns: minmax(0, 1fr); }
+    .luoi-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .foot-brand { grid-column: 1 / -1; }
+
+    /* Sidebar quan tri: drawer */
+    .adm-side {
+        position: fixed; left: 0; top: 0; bottom: 0; z-index: 50;
+        width: var(--tv-sidebar-w);
+        transform: translateX(-105%); visibility: hidden;
+        transition: transform .25s var(--tv-ease), visibility 0s linear .25s;
+    }
+    .adm-side.mo { transform: none; visibility: visible; transition: transform .25s var(--tv-ease); box-shadow: var(--tv-shadow-lg); }
+    .sb-thu .adm-side { width: var(--tv-sidebar-w); }
+    .sb-thu .adm-brand { justify-content: space-between; padding: var(--s-4); }
+    .sb-thu .adm-brand-text, .sb-thu .adm-nav a span, .sb-thu .adm-side-foot a span { display: flex; }
+    .sb-thu .adm-nav a span, .sb-thu .adm-side-foot a span { display: inline; }
+    .sb-thu .adm-nav-title { height: auto; margin: 0 0 4px; padding: 0 var(--s-3); background: none; color: #8DBBAD; }
+    .sb-thu .adm-nav a, .sb-thu .adm-side-foot a { justify-content: flex-start; padding: 0 var(--s-3); }
+    .adm-side-close {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 34px; height: 34px; border: 0; border-radius: 8px;
+        background: rgba(255, 255, 255, .1); color: #fff; font-size: 18px; cursor: pointer;
+    }
+    .adm-content { padding: var(--s-5) var(--s-5) var(--s-7); }
+    .adm-split, .adm-split-2 { grid-template-columns: minmax(0, 1fr); }
+    .sticky-col { position: static; }
+    .adm-pub span { display: none; }
+}
+
+/* ---------- <= 768px ---------- */
+@media (max-width: 768px) {
+    .tv-container { padding: 0 var(--s-4); }
+    .site-main { padding: var(--s-5) 0 var(--s-7); }
+    .site-main > :not(.full-bleed):not(.tv-container):not(.hero):not(.band) { padding-left: var(--s-4); padding-right: var(--s-4); }
+    .site-main > .full-bleed:first-child, .site-main > .hero:first-child { margin-top: calc(-1 * var(--s-5)); }
+    .brand-text small { display: none; }
+    .luoi-2, .luoi-3, .luoi-4,
+    .khu-quan-tri .luoi-2, .khu-quan-tri .luoi-3, .khu-quan-tri .luoi-4 { grid-template-columns: minmax(0, 1fr); }
+    .section { padding-top: var(--s-6); }
+    .foot-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); padding-top: var(--s-6); }
+
+    .adm-top { padding: 0 var(--s-4); gap: var(--s-2); }
+    .adm-crumb-root, .adm-crumb-root + .ph, .adm-crumb-group, .adm-crumb-sep2 { display: none; }
+    .adm-user-text, .adm-pub { display: none; }
+    .adm-scope .nhan-chinhanh { max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+    .adm-content { padding: var(--s-4) var(--s-4) var(--s-7); }
+    .adm-head h1 { font-size: 24px; }
+    .kpi-grid, .kpi-grid.k3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+    .kpi { padding: var(--s-3) var(--s-4); }
+    .kpi-value { font-size: 24px; }
+    .form-grid { grid-template-columns: minmax(0, 1fr); }
+    .toolbar { padding: var(--s-3) var(--s-4); }
+    .toolbar .o-nhom { flex: 1 1 100%; }
+    .toolbar .hang-nut { margin-left: 0; }
+    .panel-head, .panel-body { padding-left: var(--s-4); padding-right: var(--s-4); }
+    .the { padding: var(--s-4); }
+    .kv { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .kv dd { margin-bottom: var(--s-2); }
+}
+
+/* ---------- <= 480px ---------- */
+@media (max-width: 480px) {
+    .brand-text strong { font-size: 15.5px; }
+    .brand-logo { width: 40px; height: 40px; }
+    .adm-scope { display: none; }
+}

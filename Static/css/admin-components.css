@@ -1,0 +1,167 @@
+/* =====================================================================
+   admin-components.css - thanh phan dung chung cua khu nghiep vu:
+   dau trang, thanh cong cu/bo loc, KPI, panel, tabs, form luoi, cap
+   khoa-gia tri, thao tac nhanh. Chi Admin.master nap tep nay.
+   ===================================================================== */
+
+/* ---------------- Dau trang ---------------- */
+.adm-head {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-4);
+    margin-bottom: var(--s-5);
+}
+.adm-head h1 { margin: 0; font-size: 28px; }
+.adm-head p { margin: 6px 0 0; color: var(--tv-text-2); font-size: 14.5px; max-width: 72ch; }
+.adm-head .hang-nut { margin-left: auto; }
+
+/* ---------------- Panel (be mat chinh) ---------------- */
+.panel {
+    background: #fff; border: 1px solid var(--tv-border); border-radius: var(--r-card);
+    margin-bottom: var(--s-5); min-width: 0;
+}
+.panel-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3);
+    padding: var(--s-4) var(--s-5);
+    border-bottom: 1px solid var(--tv-border);
+}
+.panel-head h2, .panel-head h3 { margin: 0; font-size: 16.5px; }
+.panel-head p { margin: 2px 0 0; font-size: 13px; color: var(--tv-text-2); }
+.panel-body { padding: var(--s-5); }
+.panel-body > :last-child { margin-bottom: 0; }
+.panel-foot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3);
+    padding: var(--s-3) var(--s-5);
+    border-top: 1px solid var(--tv-border);
+    font-size: 13px; color: var(--tv-text-2);
+}
+.panel > .bang-cuon { border: 0; border-radius: 0; }
+.panel > .bang-cuon:last-child { border-radius: 0 0 var(--r-card) var(--r-card); }
+.panel > .bang-cuon .bang tr:first-child th:first-child { border-top-left-radius: 0; }
+
+/* Panel trong admin dung .the cu: giu nhu panel co dem */
+.khu-quan-tri .the { border-radius: var(--r-card); }
+
+/* ---------------- Thanh cong cu / bo loc ---------------- */
+.toolbar {
+    display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s-3);
+    padding: var(--s-4) var(--s-5);
+    border-bottom: 1px solid var(--tv-border);
+    background: #FBFCFC;
+}
+.panel > .toolbar:first-child { border-radius: var(--r-card) var(--r-card) 0 0; }
+.toolbar .o-nhom { margin: 0; min-width: 160px; flex: 0 1 200px; }
+.toolbar .o-nhom.grow, .toolbar .grow { flex: 1 1 260px; }
+.toolbar .hang-nut { margin-left: auto; }
+.toolbar .btn { min-height: var(--tv-control-h); }
+
+/* O tim co icon ben trai */
+.o-tim-icon { position: relative; }
+.o-tim-icon > .ph { position: absolute; left: 12px; bottom: 12px; font-size: 17px; color: var(--tv-text-2); pointer-events: none; }
+.o-tim-icon .o-nhap, .o-tim-icon input[type="text"], .o-tim-icon input[type="search"] { padding-left: 36px; }
+
+/* ---------------- KPI ---------------- */
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); margin-bottom: var(--s-5); }
+.kpi-grid.k3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kpi {
+    position: relative;
+    display: flex; flex-direction: column; gap: 4px;
+    padding: var(--s-4) var(--s-5);
+    background: #fff; border: 1px solid var(--tv-border); border-radius: var(--r-card);
+    color: var(--tv-text); min-width: 0;
+    --kpi: var(--tv-primary); --kpi-bg: var(--tv-secondary-2);
+}
+a.kpi:hover { border-color: var(--kpi); text-decoration: none; color: var(--tv-text); }
+.kpi-ico {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 10px; margin-bottom: 6px;
+    background: var(--kpi-bg); color: var(--kpi); font-size: 20px;
+}
+.kpi-value { font-family: var(--tv-font-head); font-size: 30px; font-weight: 800; line-height: 1.1; color: var(--kpi); font-variant-numeric: tabular-nums; }
+.kpi-label { font-size: 13.5px; font-weight: 500; color: var(--tv-text-2); }
+.kpi-sub { font-size: 12.5px; color: var(--tv-text-3); }
+.kpi.k-do   { --kpi: var(--tv-danger);  --kpi-bg: var(--tv-danger-bg); }
+.kpi.k-cam  { --kpi: var(--tv-warning); --kpi-bg: var(--tv-warning-bg); }
+.kpi.k-lam  { --kpi: var(--tv-info);    --kpi-bg: var(--tv-info-bg); }
+.kpi.k-xanh { --kpi: var(--tv-success); --kpi-bg: var(--tv-success-bg); }
+.kpi.k-tim  { --kpi: var(--tv-violet);  --kpi-bg: var(--tv-violet-bg); }
+
+/* O so cu (.o-so > .con-so + .nhan-so) hien nhu KPI */
+.o-so {
+    display: flex; flex-direction: column; gap: 4px;
+    padding: var(--s-4) var(--s-5);
+    background: #fff; border: 1px solid var(--tv-border); border-radius: var(--r-card);
+    border-top: 3px solid var(--tv-primary);
+}
+.o-so .con-so { font-family: var(--tv-font-head); font-size: 28px; font-weight: 800; line-height: 1.1; color: var(--tv-primary); font-variant-numeric: tabular-nums; }
+.o-so .nhan-so { font-size: 13px; color: var(--tv-text-2); }
+.o-so.xanh { border-top-color: var(--tv-success); } .o-so.xanh .con-so { color: var(--tv-success); }
+.o-so.cam  { border-top-color: var(--tv-warning); } .o-so.cam .con-so  { color: var(--tv-warning); }
+.o-so.tim  { border-top-color: var(--tv-violet); }  .o-so.tim .con-so  { color: var(--tv-violet); }
+.o-so.do   { border-top-color: var(--tv-danger); }  .o-so.do .con-so   { color: var(--tv-danger); }
+
+/* ---------------- Thao tac nhanh ---------------- */
+.quick { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+
+/* ---------------- Tabs (ui.js: [data-tabs]) ---------------- */
+.tv-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: var(--s-4); padding: 4px; background: #E6EEEA; border-radius: 10px; width: fit-content; max-width: 100%; }
+.tv-tab {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 36px; padding: 0 14px; border: 0; border-radius: 8px;
+    background: transparent; color: var(--tv-text-2);
+    font-family: var(--tv-font-body); font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.tv-tab:hover { color: var(--tv-text); }
+.tv-tab[aria-selected="true"] { background: #fff; color: var(--tv-primary); box-shadow: var(--tv-shadow-sm); }
+.tv-tabpanel[hidden] { display: none; }
+
+/* ---------------- Form luoi / cap khoa-gia tri ---------------- */
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-4); }
+.form-grid .o-rong, .form-grid .full { grid-column: 1 / -1; }
+.form-section + .form-section { margin-top: var(--s-5); padding-top: var(--s-5); border-top: 1px solid var(--tv-border); }
+.form-section-title { display: flex; align-items: center; gap: var(--s-2); margin: 0 0 var(--s-4); font-size: 15px; }
+.form-section-title .so-buoc { font-family: var(--tv-font-mono); font-size: 13px; color: var(--tv-primary); }
+
+.kv { display: grid; grid-template-columns: minmax(120px, 38%) minmax(0, 1fr); gap: 8px var(--s-4); margin: 0; font-size: 14px; }
+.kv dt { color: var(--tv-text-2); }
+.kv dd { margin: 0; font-weight: 500; color: var(--tv-text); min-width: 0; overflow-wrap: anywhere; }
+
+/* Bo cuc hai cot: danh sach + form ben */
+.adm-split { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--s-5); align-items: start; }
+.adm-split-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-5); align-items: start; }
+.sticky-col { position: sticky; top: calc(var(--tv-topbar-h) + var(--s-4)); }
+
+/* Luoi cu .luoi-* trong admin */
+.khu-quan-tri .luoi { display: grid; gap: var(--s-4); }
+.khu-quan-tri .luoi-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.khu-quan-tri .luoi-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.khu-quan-tri .luoi-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.khu-quan-tri .hai-cot { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--s-5); align-items: start; }
+.khu-quan-tri .duong-dan { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: var(--tv-text-2); margin-bottom: var(--s-3); }
+.khu-quan-tri .duong-dan a { color: var(--tv-text-2); }
+
+/* Cot thao tac trong bang: gon */
+.bang td.td-acts, .bang th.td-acts { width: 1%; white-space: nowrap; text-align: right; }
+
+/* Ghi chu nghiep vu (vd: doi so ngay muon khong doi han phieu cu) */
+.ghi-chu {
+    display: flex; gap: var(--s-2); align-items: flex-start;
+    margin-top: var(--s-4); padding: 10px 14px;
+    background: var(--tv-secondary-2); border-radius: 10px;
+    font-size: 13.5px; color: #3F5C52;
+}
+.ghi-chu::before { content: "\e2ce"; font-family: "Phosphor"; font-size: 17px; line-height: 1.3; color: var(--tv-primary); }
+
+/* ---------------- Dong thoi gian (nhat ky ban sao, chi tiet phieu, nhan tra) ---------------- */
+.dong-thoi-gian { position: relative; list-style: none; margin: 0; padding: 0 0 0 26px; }
+.dong-thoi-gian::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--tv-border); border-radius: 1px; }
+.dong-thoi-gian li { position: relative; padding: 0 0 var(--s-4); font-size: 14px; }
+.dong-thoi-gian li:last-child { padding-bottom: 0; }
+.dong-thoi-gian li::before {
+    content: ""; position: absolute; left: -24px; top: 5px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: #fff; border: 3px solid var(--tv-primary);
+}
+.dong-thoi-gian li.sk-xanh::before { border-color: var(--tv-success); }
+.dong-thoi-gian li.sk-lam::before  { border-color: var(--tv-info); }
+.dong-thoi-gian li.sk-cam::before  { border-color: var(--tv-warning); }
+.dong-thoi-gian li.sk-do::before   { border-color: var(--tv-danger); background: var(--tv-danger); }
+.dtg-moc { margin-top: 2px; font-size: 12.5px; color: var(--tv-text-2); }

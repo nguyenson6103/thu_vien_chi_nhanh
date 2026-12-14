@@ -8,6 +8,9 @@ namespace WebApp
 {
     public partial class Register
     {
+        /// <summary>Control pnlFormDangKy.</summary>
+        protected global::System.Web.UI.WebControls.Panel pnlFormDangKy;
+
         /// <summary>Control cTieuDe.</summary>
         protected global::System.Web.UI.WebControls.Content cTieuDe;
 

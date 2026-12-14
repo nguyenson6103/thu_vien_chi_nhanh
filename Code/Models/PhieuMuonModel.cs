@@ -28,5 +28,9 @@ namespace WebApp.Models
         public int SoQuyen { get; set; }
         public int SoChuaTra { get; set; }
         public bool CoQuaHan { get; set; }
+
+        /// <summary>Thu thu lap phieu (0 = doc gia tu dang ky tren web). Chi GetById tra.</summary>
+        public int NguoiLap { get; set; }
+        public string TenNguoiLap { get; set; }
     }
 }

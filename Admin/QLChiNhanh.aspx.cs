@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Web.UI.WebControls;
 using WebApp.BLL;
@@ -33,6 +33,10 @@ namespace WebApp.Admin
             List<ChiNhanhModel> ds = ChiNhanhBLL.GetTongQuan();
             gvChiNhanh.DataSource = ds;
             gvChiNhanh.DataBind();
+
+            // The tong quan dau trang: cung danh sach, chi la cach trinh bay khac.
+            rptTongQuan.DataSource = ds;
+            rptTongQuan.DataBind();
 
             ltTongSo.Text = ds.Count + " chi nhánh";
         }

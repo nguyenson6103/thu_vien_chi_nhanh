@@ -8,6 +8,9 @@ namespace WebApp.Pages
 {
     public partial class HoSo
     {
+        /// <summary>Control pnlFormHoSo.</summary>
+        protected global::System.Web.UI.WebControls.Panel pnlFormHoSo;
+
         /// <summary>Control cTieuDe.</summary>
         protected global::System.Web.UI.WebControls.Content cTieuDe;
 

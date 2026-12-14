@@ -173,8 +173,22 @@ namespace WebApp.BLL
         /// nguoi thu do biet tai khoan nao CO TON TAI - tu do chi can thu mat
         /// khau, khong phai thu ca ten.
         /// </summary>
-        public static UserModel DangNhap(string username, string matKhau,
-                                         out string thongBao)
+        public static UserModel DangNhap(string username, string matKhau, out string thongBao)
+        {
+            string biKhoa;
+            if (DangNhapThrottle.BiKhoa(username, out biKhoa))
+            {
+                thongBao = biKhoa;
+                return null;
+            }
+
+            UserModel nguoiDung = DangNhapKhongGioiHan(username, matKhau, out thongBao);
+            if (nguoiDung == null) DangNhapThrottle.GhiThatBai(username);
+            else DangNhapThrottle.GhiThanhCong(username);
+            return nguoiDung;
+        }
+
+        private static UserModel DangNhapKhongGioiHan(string username, string matKhau, out string thongBao)
         {
             username = ValidationHelper.Trim(username);
             thongBao = string.Empty;
@@ -269,8 +283,36 @@ namespace WebApp.BLL
         /// bat cu ai doc duoc mot ban sao luu cu cung so sanh duoc "mat khau
         /// da doi hay chua".
         /// </summary>
-        public static int DoiMatKhau(int userId, string matKhauCu,
-                                     string matKhauMoi, out string thongBao)
+        public static int DoiMatKhau(int userId, string matKhauCu, string matKhauMoi,
+                                     out string thongBao)
+        {
+        // Gioi han do mat khau CU: chi dem khi mat khau hien tai SAI (mat khau moi yeu
+        // khong lam tang bo dem). Buoc nhap mat khau cu la cho ke ngoi truoc may dang
+        // mo phien co the do mat khau; sai nhieu lan thi bi khoa tam thoi nhu dang nhap.
+            string khoa = "doimk-" + userId;
+            string biKhoa;
+            if (DangNhapThrottle.BiKhoa(khoa, out biKhoa))
+            {
+                thongBao = biKhoa;
+                return 0;
+            }
+
+            UserModel hienTai = UserDAL.GetById(userId);
+            if (hienTai != null
+                && !SecurityHelper.VerifyPassword(matKhauCu, hienTai.PasswordSalt, hienTai.PasswordHash))
+            {
+                DangNhapThrottle.GhiThatBai(khoa);
+                thongBao = "Mật khẩu hiện tại không đúng.";
+                return 0;
+            }
+
+            int kq = DoiMatKhauKhongGioiHan(userId, matKhauCu, matKhauMoi, out thongBao);
+            if (kq > 0) DangNhapThrottle.GhiThanhCong(khoa);
+            return kq;
+        }
+
+        private static int DoiMatKhauKhongGioiHan(int userId, string matKhauCu, string matKhauMoi,
+                                                  out string thongBao)
         {
             UserModel u = UserDAL.GetById(userId);
             if (u == null)

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -194,6 +194,12 @@
     <Compile Include="Code\DAL\ThongKeDAL.cs" />
     <Compile Include="Code\DAL\UserDAL.cs" />
     <Compile Include="Code\Helpers\AnhHelper.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Code\Helpers\LogHelper.cs" />
+    <Compile Include="Code\Helpers\VersionHelper.cs" />
     <Compile Include="Code\Helpers\AuthGuard.cs" />
     <Compile Include="Code\Helpers\BasePage.cs" />
     <Compile Include="Code\Helpers\DBConnection.cs" />
@@ -347,6 +353,7 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Global.asax" />
     <Content Include="Admin\BaoCao.aspx" />
     <Content Include="Admin\ChiTietPhieu.aspx" />
     <Content Include="Admin\Default.aspx" />
@@ -381,7 +388,121 @@
     <Content Include="Pages\TraCuu.aspx" />
     <Content Include="Register.aspx" />
     <Content Include="Static\css\site.css" />
+    <Content Include="Static\images\logo.png" />
+    <Content Include="Static\images\thu-vien-hero.jpg" />
+    <Content Include="Static\images\covers\ai-cover.jpg" />
+    <Content Include="Static\images\covers\an-toan-thong-tin.jpg" />
+    <Content Include="Static\images\covers\bao-nhan-dan.jpg" />
+    <Content Include="Static\images\covers\bao-nhan-dan-user.png" />
+    <Content Include="Static\images\covers\bao-tuoi-tre.jpg" />
+    <Content Include="Static\images\covers\cau-truc-du-lieu.webp" />
+    <Content Include="Static\images\covers\cho-toi-xin-ve.jpg" />
+    <Content Include="Static\images\covers\chuoi-cung-ung.jpg" />
+    <Content Include="Static\images\covers\co-so-du-lieu.jpg" />
+    <Content Include="Static\images\covers\co-so-du-lieu-nho.jpg" />
+    <Content Include="Static\images\covers\dat-rung-phuong-nam.jpg" />
+    <Content Include="Static\images\covers\de-men.jpg" />
+    <Content Include="Static\images\covers\dia-ly-tu-nhien.jpg" />
+    <Content Include="Static\images\covers\hoa-hoc-huu-co.jpg" />
+    <Content Include="Static\images\covers\hoang-tu-be.jpg" />
+    <Content Include="Static\images\covers\kien-truc-may-tinh-real.jpg" />
+    <Content Include="Static\images\covers\kinh-te-vi-mo.jpg" />
+    <Content Include="Static\images\covers\lap-trinh-web.jpg" />
+    <Content Include="Static\images\covers\lich-su-viet-nam.jpg" />
+    <Content Include="Static\images\covers\mang-may-tinh.jpg" />
+    <Content Include="Static\images\covers\marketing-ban-le.jpg" />
+    <Content Include="Static\images\covers\nguyen-ly-ke-toan.jpg" />
+    <Content Include="Static\images\covers\nha-gia-kim.jpg" />
+    <Content Include="Static\images\covers\ong-gia-bien-ca.jpg" />
+    <Content Include="Static\images\covers\quan-tri-chuoi-cung-ung.jpg" />
+    <Content Include="Static\images\covers\quan-tri-nhan-luc.jpg" />
+    <Content Include="Static\images\covers\sinh-hoc-dai-cuong.png" />
+    <Content Include="Static\images\covers\so-do.png" />
+    <Content Include="Static\images\covers\tap-chi-kinh-te.jpg" />
+    <Content Include="Static\images\covers\toan-cao-cap.jpg" />
+    <Content Include="Static\images\covers\toi-thay-hoa-vang.jpg" />
+    <Content Include="Static\images\covers\tri-tue-nhan-tao.jpg" />
+    <Content Include="Static\images\covers\truyen-kieu.jpg" />
+    <Content Include="Static\images\covers\vat-ly-dai-cuong.jpg" />
+    <Content Include="Static\images\covers\xac-suat-thong-ke.jpg" />
+    <Content Include="Static\images\covers\an-toan-thong-tin-user.png" />
+    <Content Include="Static\images\covers\cau-truc-du-lieu-user.png" />
+    <Content Include="Static\images\covers\cho-toi-xin-ve-user.png" />
+    <Content Include="Static\images\covers\quan-tri-chuoi-cung-ung-user.png" />
+    <Content Include="Static\images\covers\ung-dung-ai-giong-noi-user.png" />
+    <Content Include="Static\images\covers\NGUON_ANH.md" />
+    <Content Include="Static\images\covers\dia-ly-tu-nhien-user.png" />
+    <Content Include="Static\images\covers\hoang-tu-be-user.png" />
+    <Content Include="Static\images\covers\kien-truc-may-tinh-user.png" />
+    <Content Include="Static\images\covers\tap-chi-tin-hoc-user.png" />
     <Content Include="Static\js\site.js" />
+    <Content Include="Static\css\admin-components.css" />
+    <Content Include="Static\css\admin-layout.css" />
+    <Content Include="Static\css\auth.css" />
+    <Content Include="Static\css\base.css" />
+    <Content Include="Static\css\branches.css" />
+    <Content Include="Static\css\circulation.css" />
+    <Content Include="Static\css\inventory.css" />
+    <Content Include="Static\css\library-catalog.css" />
+    <Content Include="Static\css\library-detail.css" />
+    <Content Include="Static\css\public-components.css" />
+    <Content Include="Static\css\public-layout.css" />
+    <Content Include="Static\css\reader.css" />
+    <Content Include="Static\css\reports.css" />
+    <Content Include="Static\css\responsive.css" />
+    <Content Include="Static\css\tokens.css" />
+    <Content Include="Static\css\transfer.css" />
+    <Content Include="Static\css\typography.css" />
+    <Content Include="Static\js\ui.js" />
+    <Content Include="Static\lib\bulma\LICENSE.txt" />
+    <Content Include="Static\lib\bulma\bulma-no-dark-mode.min.css" />
+    <Content Include="Static\lib\echarts\LICENSE.txt" />
+    <Content Include="Static\lib\echarts\NOTICE.txt" />
+    <Content Include="Static\lib\echarts\echarts.min.js" />
+    <Content Include="Static\lib\fonts\LICENSE-be-vietnam-pro.txt" />
+    <Content Include="Static\lib\fonts\LICENSE-jetbrains-mono.txt" />
+    <Content Include="Static\lib\fonts\LICENSE-manrope.txt" />
+    <Content Include="Static\lib\fonts\files\be-vietnam-pro-latin-400-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\be-vietnam-pro-latin-500-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\be-vietnam-pro-latin-600-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\be-vietnam-pro-latin-700-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\be-vietnam-pro-latin-ext-400-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\be-vietnam-pro-latin-ext-500-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\be-vietnam-pro-latin-ext-600-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\be-vietnam-pro-latin-ext-700-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\be-vietnam-pro-vietnamese-400-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\be-vietnam-pro-vietnamese-500-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\be-vietnam-pro-vietnamese-600-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\be-vietnam-pro-vietnamese-700-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\jetbrains-mono-latin-400-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\jetbrains-mono-latin-500-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\jetbrains-mono-latin-600-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\jetbrains-mono-latin-ext-400-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\jetbrains-mono-latin-ext-500-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\jetbrains-mono-latin-ext-600-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\jetbrains-mono-vietnamese-400-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\jetbrains-mono-vietnamese-500-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\jetbrains-mono-vietnamese-600-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\manrope-latin-600-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\manrope-latin-700-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\manrope-latin-800-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\manrope-latin-ext-600-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\manrope-latin-ext-700-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\manrope-latin-ext-800-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\manrope-vietnamese-600-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\manrope-vietnamese-700-normal.woff2" />
+    <Content Include="Static\lib\fonts\files\manrope-vietnamese-800-normal.woff2" />
+    <Content Include="Static\lib\fonts\fonts.css" />
+    <Content Include="Static\lib\phosphor\LICENSE.txt" />
+    <Content Include="Static\lib\phosphor\Phosphor.woff" />
+    <Content Include="Static\lib\phosphor\Phosphor.woff2" />
+    <Content Include="Static\lib\phosphor\phosphor.css" />
+    <Content Include="Static\lib\sweetalert2\LICENSE.txt" />
+    <Content Include="Static\lib\sweetalert2\sweetalert2.min.css" />
+    <Content Include="Static\lib\sweetalert2\sweetalert2.min.js" />
+    <Content Include="Static\lib\toastify\LICENSE.txt" />
+    <Content Include="Static\lib\toastify\toastify.css" />
+    <Content Include="Static\lib\toastify\toastify.js" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -390,6 +511,10 @@
     <None Include="Database\03_SeedData.sql" />
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
   <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
   <ProjectExtensions>
     <VisualStudio>

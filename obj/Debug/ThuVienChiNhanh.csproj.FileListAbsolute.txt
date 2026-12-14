@@ -1,0 +1,14 @@
+D:\Ehou\IT15\15.IT15.055.N6.D6\Nhom06_IT15_ThuVienChiNhanh\SourceCode\ThuVienChiNhanh\bin\WebApp.dll.config
+D:\Ehou\IT15\15.IT15.055.N6.D6\Nhom06_IT15_ThuVienChiNhanh\SourceCode\ThuVienChiNhanh\bin\WebApp.dll
+D:\Ehou\IT15\15.IT15.055.N6.D6\Nhom06_IT15_ThuVienChiNhanh\SourceCode\ThuVienChiNhanh\bin\WebApp.pdb
+D:\Ehou\IT15\15.IT15.055.N6.D6\Nhom06_IT15_ThuVienChiNhanh\SourceCode\ThuVienChiNhanh\obj\Debug\ThuVienChiNhanh.csproj.AssemblyReference.cache
+D:\Ehou\IT15\15.IT15.055.N6.D6\Nhom06_IT15_ThuVienChiNhanh\SourceCode\ThuVienChiNhanh\obj\Debug\ThuVienChiNhanh.csproj.CoreCompileInputs.cache
+D:\Ehou\IT15\15.IT15.055.N6.D6\Nhom06_IT15_ThuVienChiNhanh\SourceCode\ThuVienChiNhanh\obj\Debug\WebApp.dll
+D:\Ehou\IT15\15.IT15.055.N6.D6\Nhom06_IT15_ThuVienChiNhanh\SourceCode\ThuVienChiNhanh\obj\Debug\WebApp.pdb
+D:\BTL_IT15\SourceCode\ThuVienChiNhanh\bin\WebApp.dll.config
+D:\BTL_IT15\SourceCode\ThuVienChiNhanh\bin\WebApp.dll
+D:\BTL_IT15\SourceCode\ThuVienChiNhanh\bin\WebApp.pdb
+D:\BTL_IT15\SourceCode\ThuVienChiNhanh\obj\Debug\ThuVienChiNhanh.csproj.AssemblyReference.cache
+D:\BTL_IT15\SourceCode\ThuVienChiNhanh\obj\Debug\ThuVienChiNhanh.csproj.CoreCompileInputs.cache
+D:\BTL_IT15\SourceCode\ThuVienChiNhanh\obj\Debug\WebApp.dll
+D:\BTL_IT15\SourceCode\ThuVienChiNhanh\obj\Debug\WebApp.pdb

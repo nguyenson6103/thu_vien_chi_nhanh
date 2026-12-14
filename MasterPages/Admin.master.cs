@@ -23,6 +23,7 @@ namespace WebApp.MasterPages
             // Chi trinh bay menu theo vai tro. Viec chan do tung trang lo.
             phThuThu.Visible = AuthGuard.IsThuThuTroLen;
             phAdmin.Visible = AuthGuard.IsAdmin;
+            phAdminCN.Visible = AuthGuard.IsAdmin;
 
             string hoTen = AuthGuard.CurrentFullName;
             if (hoTen.Length == 0) hoTen = AuthGuard.CurrentUserName;
@@ -47,6 +48,35 @@ namespace WebApp.MasterPages
                 ltVaiTro.Text = Server.HtmlEncode(hoTen) + " · Thủ thư "
                     + Server.HtmlEncode(AuthGuard.CurrentChiNhanhTen);
             }
+        }
+
+        /// <summary>Duong dan mot tep CSS cua du an kem so phien ban (chong cache cu).</summary>
+        protected string Css(string ten)
+        {
+            string ao = "~/Static/css/" + ten + ".css";
+            return ResolveUrl(ao) + "?v=" + VersionHelper.Ver(ao);
+        }
+
+        /// <summary>
+        /// Breadcrumb tren thanh tren: lay chu trong TieuDeTrang cua trang con.
+        /// Lam o PreRender vi luc do trang con da dien xong Literal tieu de
+        /// (mot so trang dat ltTieuDeTrang trong Page_Load).
+        /// </summary>
+        protected void Page_PreRender(object sender, EventArgs e)
+        {
+            var sb = new System.Text.StringBuilder();
+            foreach (Control c in TieuDeTrang.Controls) GomChu(c, sb);
+            string tieuDe = System.Text.RegularExpressions.Regex.Replace(sb.ToString(), @"\s+", " ").Trim();
+            ltTrangHienTai.Text = Server.HtmlEncode(System.Web.HttpUtility.HtmlDecode(tieuDe));
+        }
+
+        private static void GomChu(Control c, System.Text.StringBuilder sb)
+        {
+            var lc = c as LiteralControl;
+            if (lc != null) { sb.Append(lc.Text); return; }
+            var lt = c as System.Web.UI.WebControls.Literal;
+            if (lt != null) { sb.Append(lt.Text); return; }
+            foreach (Control con in c.Controls) GomChu(con, sb);
         }
     }
 }

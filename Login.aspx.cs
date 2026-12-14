@@ -61,8 +61,9 @@ namespace WebApp
             string ve = Request.QueryString["ve"];
 
             if (!string.IsNullOrEmpty(ve)
-                && ve.StartsWith("/", StringComparison.Ordinal)
-                && !ve.StartsWith("//", StringComparison.Ordinal))
+                && ve[0] == '/'
+                && (ve.Length == 1 || (ve[1] != '/' && ve[1] != '\\'))
+                && ve.IndexOfAny(new char[] { '\t', '\r', '\n' }) < 0)
             {
                 return ve;
             }

@@ -1,5 +1,7 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Web;
 using System.Web.UI.WebControls;
 using WebApp.BLL;
 using WebApp.Helpers;
@@ -27,7 +29,13 @@ namespace WebApp.Admin
 
         private void Nap()
         {
-            List<QuyDinhModel> ds = QuyDinhBLL.GetAll();
+            // Chi SAP LAI THU TU HIEN THI theo nhom nghiep vu (muon/the, phi,
+            // dat truoc, hien thi) - khong doi du lieu. RowCommand van doc
+            // dong theo DisplayIndex nen thu tu moi khong anh huong viec luu.
+            List<QuyDinhModel> ds = QuyDinhBLL.GetAll()
+                .OrderBy(q => ThuTuKhoa(q.Khoa))
+                .ToList();
+            _dsHienThi = ds;
             gvQuyDinh.DataSource = ds;
             gvQuyDinh.DataBind();
 
@@ -59,6 +67,111 @@ namespace WebApp.Admin
 
             o.Attributes["aria-label"] = "Giá trị của " + q.Khoa
                 + " (" + DonVi(q.Khoa) + ")";
+
+            // Trinh bay: danh dau dong dau / dong cuoi cua moi nhom de CSS
+            // ve nhom thanh mot khoi.
+            int i = e.Row.DataItemIndex;
+            string lop = "qd-dong";
+            if (LaDauNhom(i)) lop += " qd-dau";
+            if (_dsHienThi == null || i == _dsHienThi.Count - 1 || LaDauNhom(i + 1)) lop += " qd-cuoi";
+            e.Row.CssClass = lop;
+        }
+
+        // ------------------------------------------------ trinh bay theo nhom
+
+        /// <summary>Danh sach dang hien (da sap theo nhom), chi dung luc DataBind.</summary>
+        private List<QuyDinhModel> _dsHienThi;
+
+        private static readonly string[] ThuTuCacKhoa =
+        {
+            QuyDinhBLL.MuonToiDa, QuyDinhBLL.TheSoThang,
+            QuyDinhBLL.PhiTreMoiNgay, QuyDinhBLL.PhiMatMoiQuyen,
+            QuyDinhBLL.DatGiuNgay, QuyDinhBLL.DatHieuLucNgay,
+            QuyDinhBLL.TrangCo
+        };
+
+        private static int ThuTuKhoa(string khoa)
+        {
+            int i = Array.IndexOf(ThuTuCacKhoa, khoa);
+            return i < 0 ? 99 : i;
+        }
+
+        /// <summary>Nhom nghiep vu cua mot khoa (chi de trinh bay).</summary>
+        private static string MaNhom(string khoa)
+        {
+            switch (khoa)
+            {
+                case QuyDinhBLL.MuonToiDa:
+                case QuyDinhBLL.TheSoThang: return "muon";
+                case QuyDinhBLL.PhiTreMoiNgay:
+                case QuyDinhBLL.PhiMatMoiQuyen: return "phi";
+                case QuyDinhBLL.DatGiuNgay:
+                case QuyDinhBLL.DatHieuLucNgay: return "dat";
+                case QuyDinhBLL.TrangCo: return "hienthi";
+                default: return "khac";
+            }
+        }
+
+        private bool LaDauNhom(int i)
+        {
+            if (_dsHienThi == null || i < 0 || i >= _dsHienThi.Count) return false;
+            if (i == 0) return true;
+            return MaNhom(_dsHienThi[i].Khoa) != MaNhom(_dsHienThi[i - 1].Khoa);
+        }
+
+        /// <summary>
+        /// Tieu de nhom (h2 + mo ta) cho dong dau cua moi nhom; cac dong con
+        /// lai tra ve chuoi rong.
+        /// </summary>
+        protected string DauNhom(int i)
+        {
+            if (!LaDauNhom(i)) return string.Empty;
+
+            string tieuDe, moTa, icon;
+            switch (MaNhom(_dsHienThi[i].Khoa))
+            {
+                case "muon":
+                    tieuDe = "Mượn sách và thẻ độc giả"; icon = "ph-identification-card";
+                    moTa = "Hạn mức giữ sách của một thẻ và thời hạn thẻ khi cấp mới hoặc gia hạn.";
+                    break;
+                case "phi":
+                    tieuDe = "Phí trễ hạn và mất tài liệu"; icon = "ph-coins";
+                    moTa = "Dùng khi nhận trả sách quá hạn và khi ghi nhận mất tài liệu.";
+                    break;
+                case "dat":
+                    tieuDe = "Đặt trước"; icon = "ph-calendar-check";
+                    moTa = "Thời gian giữ sách cho người đặt và thời hạn của một lượt đặt.";
+                    break;
+                case "hienthi":
+                    tieuDe = "Tra cứu và hiển thị"; icon = "ph-rows";
+                    moTa = "Số kết quả trên một trang ở các trang tra cứu.";
+                    break;
+                default:
+                    tieuDe = "Tham số khác"; icon = "ph-sliders";
+                    moTa = string.Empty;
+                    break;
+            }
+
+            return "<div class=\"qd-nhom-dau\"><span class=\"qd-nhom-ico\"><i class=\"ph " + icon
+                + "\" aria-hidden=\"true\"></i></span><div><h2>" + HttpUtility.HtmlEncode(tieuDe) + "</h2>"
+                + (moTa.Length > 0 ? "<p>" + HttpUtility.HtmlEncode(moTa) + "</p>" : string.Empty)
+                + "</div></div>";
+        }
+
+        /// <summary>Don vi ngan hien canh o nhap (vd: "đ", "ngày").</summary>
+        protected string DonViNgan(object khoa)
+        {
+            switch (khoa == null ? string.Empty : Convert.ToString(khoa))
+            {
+                case QuyDinhBLL.MuonToiDa: return "quyển";
+                case QuyDinhBLL.TheSoThang: return "tháng";
+                case QuyDinhBLL.PhiTreMoiNgay: return "đ";
+                case QuyDinhBLL.PhiMatMoiQuyen: return "đ";
+                case QuyDinhBLL.DatGiuNgay: return "ngày";
+                case QuyDinhBLL.DatHieuLucNgay: return "ngày";
+                case QuyDinhBLL.TrangCo: return "dòng";
+                default: return string.Empty;
+            }
         }
 
         /// <summary>

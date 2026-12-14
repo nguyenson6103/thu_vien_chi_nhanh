@@ -14,6 +14,9 @@ namespace WebApp.Admin
         /// <summary>Control cMain.</summary>
         protected global::System.Web.UI.WebControls.Content cMain;
 
+        /// <summary>Control cCuoi.</summary>
+        protected global::System.Web.UI.WebControls.Content cCuoi;
+
         /// <summary>Control ltLuc.</summary>
         protected global::System.Web.UI.WebControls.Literal ltLuc;
 

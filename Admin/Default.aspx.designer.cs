@@ -41,6 +41,12 @@ namespace WebApp.Admin
         /// <summary>Control pnlKhongLuanChuyen.</summary>
         protected global::System.Web.UI.WebControls.Panel pnlKhongLuanChuyen;
 
+        /// <summary>rptDatTruoc control.</summary>
+        protected global::System.Web.UI.WebControls.Repeater rptDatTruoc;
+
+        /// <summary>pnlKhongDatTruoc control.</summary>
+        protected global::System.Web.UI.WebControls.Panel pnlKhongDatTruoc;
+
         /// <summary>Control ltSoChiNhanh.</summary>
         protected global::System.Web.UI.WebControls.Literal ltSoChiNhanh;
 

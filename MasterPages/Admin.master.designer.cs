@@ -26,6 +26,10 @@ namespace WebApp.MasterPages
         /// <summary>Control phAdmin.</summary>
         protected global::System.Web.UI.WebControls.PlaceHolder phAdmin;
 
+        protected global::System.Web.UI.WebControls.PlaceHolder phAdminCN;
+
+        protected global::System.Web.UI.WebControls.Literal ltTrangHienTai;
+
         /// <summary>Control ltNhanChiNhanh.</summary>
         protected global::System.Web.UI.WebControls.Literal ltNhanChiNhanh;
 
@@ -34,6 +38,8 @@ namespace WebApp.MasterPages
 
         /// <summary>Control MainContent.</summary>
         protected global::System.Web.UI.WebControls.ContentPlaceHolder MainContent;
+
+        protected global::System.Web.UI.WebControls.ContentPlaceHolder CuoiTrang;
 
         /// <summary>Control ltVaiTro.</summary>
         protected global::System.Web.UI.WebControls.Literal ltVaiTro;

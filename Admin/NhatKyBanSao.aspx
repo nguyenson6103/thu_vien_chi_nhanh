@@ -1,57 +1,57 @@
-<%@ Page Language="C#" MasterPageFile="~/MasterPages/Admin.master" AutoEventWireup="true" CodeBehind="NhatKyBanSao.aspx.cs" Inherits="WebApp.Admin.NhatKyBanSao" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/MasterPages/Admin.master" AutoEventWireup="true" CodeBehind="NhatKyBanSao.aspx.cs" Inherits="WebApp.Admin.NhatKyBanSao" %>
 
 <asp:Content ID="cTieuDe" ContentPlaceHolderID="TieuDeTrang" runat="server">
     <asp:Literal ID="ltTieuDeTrang" runat="server" /></asp:Content>
 
 <asp:Content ID="cMain" ContentPlaceHolderID="MainContent" runat="server">
 
-<div class="duong-dan khong-in">
-    <a href="<%= ResolveUrl("~/Admin/Default.aspx") %>">Khu nghiệp vụ</a>
-    <span>/</span>
-    <a href="<%= ResolveUrl("~/Admin/QLBanSao.aspx") %>">Kho bản sao</a>
-    <span>/</span> <asp:Literal ID="ltMaVachDuong" runat="server" />
-</div>
+<div class="pg-nhatky">
 
-<div class="the">
-    <div class="the-dau">
-        <h1 class="mb0">
+<a class="nk-lui khong-in" href="<%= ResolveUrl("~/Admin/QLBanSao.aspx") %>"><i class="ph ph-arrow-left" aria-hidden="true"></i> Kho bản sao</a>
+<span class="sr-only"><asp:Literal ID="ltMaVachDuong" runat="server" /></span>
+
+<div class="adm-head">
+    <div>
+        <h1>
             Nhật ký di chuyển
-            <span class="ma-vach"><asp:Literal ID="ltMaVach" runat="server" /></span>
+            <span class="ma-vach nk-ma"><asp:Literal ID="ltMaVach" runat="server" /></span>
         </h1>
-        <asp:Literal ID="ltNhanTrangThai" runat="server" />
+        <p>Mọi bước đi của <strong>một cuốn sách vật lý</strong>, theo thứ tự thời gian.</p>
     </div>
-
-    <div class="luoi luoi-2">
-        <table class="bang" style="font-size:14px;">
-            <tr><th style="width:150px;">Tài liệu</th>
-                <td><asp:Literal ID="ltTieuDe" runat="server" /></td></tr>
-            <tr><th>Loại</th>
-                <td><asp:Literal ID="ltLoai" runat="server" /></td></tr>
-            <tr><th>Tình trạng sách</th>
-                <td><asp:Literal ID="ltTinhTrang" runat="server" /></td></tr>
-        </table>
-
-        <table class="bang" style="font-size:14px;">
-            <tr><th style="width:150px;">Thuộc chi nhánh</th>
-                <td><asp:Literal ID="ltChiNhanhGoc" runat="server" /></td></tr>
-            <tr><th>Đang ở chi nhánh</th>
-                <td><asp:Literal ID="ltChiNhanhHienTai" runat="server" /></td></tr>
-            <tr><th>Nhập kho ngày</th>
-                <td><asp:Literal ID="ltNgayNhap" runat="server" /></td></tr>
-        </table>
-    </div>
-
-    <asp:Panel ID="pnlXaNha" runat="server" Visible="false" CssClass="tb tb-canh mt16">
-        <asp:Literal ID="ltXaNha" runat="server" />
-    </asp:Panel>
+    <div class="nk-trangthai"><asp:Literal ID="ltNhanTrangThai" runat="server" /></div>
 </div>
 
-<div class="the">
-    <div class="the-dau">
-        <h2 class="mb0">Dòng thời gian</h2>
-        <span class="mo nho"><asp:Literal ID="ltSoSuKien" runat="server" /></span>
-    </div>
+<asp:Panel ID="pnlXaNha" runat="server" Visible="false" CssClass="tb tb-canh">
+    <span><asp:Literal ID="ltXaNha" runat="server" /></span>
+</asp:Panel>
 
+<div class="nk-luoi">
+<div class="panel nk-thongtin">
+    <div class="panel-head"><h2>Bản sao</h2></div>
+    <div class="panel-body">
+        <dl class="kv">
+            <dt>Tài liệu</dt>
+            <dd><asp:Literal ID="ltTieuDe" runat="server" /></dd>
+            <dt>Loại</dt>
+            <dd><asp:Literal ID="ltLoai" runat="server" /></dd>
+            <dt>Tình trạng sách</dt>
+            <dd><asp:Literal ID="ltTinhTrang" runat="server" /></dd>
+            <dt>Thuộc chi nhánh</dt>
+            <dd><asp:Literal ID="ltChiNhanhGoc" runat="server" /></dd>
+            <dt>Đang ở chi nhánh</dt>
+            <dd><asp:Literal ID="ltChiNhanhHienTai" runat="server" /></dd>
+            <dt>Nhập kho ngày</dt>
+            <dd><asp:Literal ID="ltNgayNhap" runat="server" /></dd>
+        </dl>
+    </div>
+</div>
+
+<div class="panel nk-dong">
+    <div class="panel-head">
+        <h2>Dòng thời gian</h2>
+        <span class="nho mo"><asp:Literal ID="ltSoSuKien" runat="server" /></span>
+    </div>
+    <div class="panel-body">
     <%-- ==================================================================
          TRANG NAY LA CHO THE HIEN RO NHAT CACH THIET KE CUA DE 6.
 
@@ -72,8 +72,8 @@
         <HeaderTemplate><ul class="dong-thoi-gian"></HeaderTemplate>
         <ItemTemplate>
             <li class="<%# HienThi.LopSuKien(Eval("LoaiSuKien")) %>">
-                <strong><%# HienThi.TenSuKien(Eval("LoaiSuKien")) %></strong>
-                tại <%# Server.HtmlEncode(Convert.ToString(Eval("TenChiNhanh"))) %>
+                <strong class="dtg-ten"><%# HienThi.TenSuKien(Eval("LoaiSuKien")) %></strong>
+                <span class="dtg-noi">tại <%# Server.HtmlEncode(Convert.ToString(Eval("TenChiNhanh"))) %></span>
                 <div class="dtg-moc">
                     <%# HienThi.NgayGio(Eval("ThoiDiem")) %>
                     · <%# HienThi.ThoiGianTuongDoi(Eval("ThoiDiem")) %>
@@ -87,16 +87,22 @@
     </asp:Repeater>
 
     <asp:Panel ID="pnlTrong" runat="server" Visible="false" CssClass="trong">
+        <strong>Chưa có sự kiện nào.</strong>
         Bản sao này chưa có sự kiện nào — kể cả sự kiện nhập kho. Đây là một
         chỗ lệch dữ liệu, vì sp_BanSao_Them luôn ghi sự kiện nhập kho cùng
         lúc với dòng bản sao.
     </asp:Panel>
 
-    <p class="goi-y mt16 mb0">
-        Sổ sự kiện là <strong>chỉ thêm</strong>: không sửa, không xoá. Vị trí
-        hiện tại của cuốn sách được suy ra từ sự kiện mới nhất, nên bảng trên
-        và dòng thời gian dưới không thể nói hai chuyện khác nhau.
-    </p>
+    </div>
+</div>
+</div>
+
+<p class="ghi-chu">
+    <span>Sổ sự kiện là <strong>chỉ thêm</strong>: không sửa, không xoá. Vị trí
+    hiện tại của cuốn sách được suy ra từ sự kiện mới nhất, nên phần thông tin
+    và dòng thời gian không thể nói hai chuyện khác nhau.</span>
+</p>
+
 </div>
 
 </asp:Content>

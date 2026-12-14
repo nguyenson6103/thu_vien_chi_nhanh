@@ -10,9 +10,9 @@ namespace WebApp.BLL
     /// </summary>
     public static class ThongKeBLL
     {
-        public static ThongKeModel TongQuan()
+        public static ThongKeModel TongQuan(int? maChiNhanh = null)
         {
-            return ThongKeDAL.TongQuan();
+            return ThongKeDAL.TongQuan(maChiNhanh);
         }
 
         public static List<ThongKeChiNhanhModel> TheoChiNhanh()

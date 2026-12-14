@@ -151,5 +151,11 @@ namespace WebApp.Admin
 
         /// <summary>Control ltPhanTrang.</summary>
         protected global::System.Web.UI.WebControls.Literal ltPhanTrang;
+
+        /// <summary>Control pnlTim.</summary>
+        protected global::System.Web.UI.WebControls.Panel pnlTim;
+
+        /// <summary>Control cCuoi.</summary>
+        protected global::System.Web.UI.WebControls.Content cCuoi;
     }
 }

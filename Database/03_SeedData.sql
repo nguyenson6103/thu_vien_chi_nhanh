@@ -340,7 +340,57 @@ INSERT INTO tblTaiLieu (MaISBN, TieuDe, TacGia, NhaXuatBan, NamXuatBan, MaLoai, 
  (NULL,              N'Báo Nhân Dân – ngày 01/09/2026',         N'Nhiều tác giả', N'Báo Nhân Dân', 2026, @Bao, NULL, N'Số báo lưu tại phòng đọc, không cho mượn về nhà.'),
  (NULL,              N'Báo Tuổi Trẻ – ngày 01/09/2026',         N'Nhiều tác giả', N'Báo Tuổi Trẻ', 2026, @Bao, NULL, N'Số báo lưu tại phòng đọc, không cho mượn về nhà.'),
  (NULL,              N'Ứng dụng học máy trong dự báo phụ tải điện', N'Nguyễn Thị Hạnh', N'Trường Đại học Mở Hà Nội', 2023, @LuanVan, @CNTT, N'Luận văn thạc sĩ ngành Công nghệ thông tin.'),
- (NULL,              N'Quản lý chuỗi cung ứng bán lẻ hiện đại', N'Trần Quang Vinh', N'Trường Đại học Mở Hà Nội', 2022, @LuanVan, @KT, N'Luận văn thạc sĩ ngành Quản trị kinh doanh.');
+ (NULL,              N'Quản lý chuỗi cung ứng bán lẻ hiện đại', N'Trần Quang Vinh', N'Trường Đại học Mở Hà Nội', 2022, @LuanVan, @KT, N'Luận văn thạc sĩ ngành Quản trị kinh doanh.'),
+ ('978-604-6-00100', N'Trí tuệ nhân tạo cơ bản', N'Lê Quốc Bảo', N'NXB Khoa học và Kỹ thuật', 2022, @Sach, @CNTT, N'Nhập môn trí tuệ nhân tạo: tìm kiếm, biểu diễn tri thức, học máy cơ bản và ứng dụng.'),
+ ('978-604-6-00101', N'Kiến trúc máy tính', N'Phạm Văn Đức', N'NXB Giáo dục Việt Nam', 2020, @Sach, @CNTT, N'Cấu trúc bộ xử lý, bộ nhớ, bus và thiết bị ngoại vi của máy tính hiện đại.'),
+ ('978-604-6-00102', N'An toàn thông tin', N'Hoàng Minh Tuấn', N'NXB Thông tin và Truyền thông', 2023, @Sach, @CNTT, N'Mật mã học, xác thực, kiểm soát truy cập và các nguyên tắc bảo vệ hệ thống thông tin.'),
+ ('978-604-6-00103', N'Xác suất thống kê', N'Nguyễn Văn Hạnh', N'NXB Đại học Quốc gia Hà Nội', 2019, @Sach, @KHKT, N'Biến cố, biến ngẫu nhiên, phân phối xác suất, ước lượng và kiểm định giả thuyết.'),
+ ('978-604-6-00104', N'Toán cao cấp', N'Đỗ Quang Huy', N'NXB Giáo dục Việt Nam', 2018, @Sach, @KHKT, N'Giải tích hàm một và nhiều biến, đại số tuyến tính và phương trình vi phân.'),
+ ('978-604-6-00105', N'Địa lý tự nhiên Việt Nam', N'Trần Thị Mai', N'NXB Khoa học và Kỹ thuật', 2017, @Sach, @KHKT, N'Địa hình, khí hậu, sông ngòi và các vùng tự nhiên của Việt Nam.'),
+ ('978-604-6-00106', N'Sinh học đại cương', N'Vũ Thị Lan', N'NXB Giáo dục Việt Nam', 2021, @Sach, @KHKT, N'Tế bào, di truyền, tiến hóa và sinh thái học ở mức nhập môn.'),
+ ('978-604-6-00107', N'Marketing bán lẻ', N'Ngô Thanh Sơn', N'NXB Lao động', 2022, @Sach, @KT, N'Hành vi khách hàng, trưng bày cửa hàng, định giá và chăm sóc khách hàng trong bán lẻ.'),
+ ('978-604-6-00108', N'Đất rừng phương Nam', N'Đoàn Giỏi', N'NXB Kim Đồng', 2018, @Sach, @VHVN, N'Cuộc phiêu lưu của cậu bé An trên vùng sông nước Nam Bộ.'),
+ ('978-604-6-00109', N'Hoàng tử bé', N'Antoine de Saint-Exupéry', N'NXB Hội Nhà văn', 2019, @Sach, @VHNN, N'Câu chuyện về cậu hoàng tử nhỏ đi qua nhiều hành tinh và bài học về tình bạn.'),
+ ('978-604-6-00110', N'Tôi thấy hoa vàng trên cỏ xanh', N'Nguyễn Nhật Ánh', N'NXB Trẻ', 2015, @Sach, @VHVN, N'Tuổi thơ ở một làng quê miền Trung qua đôi mắt của cậu bé Thiều.'),
+ ('978-604-6-00111', N'Cho tôi xin một vé đi tuổi thơ', N'Nguyễn Nhật Ánh', N'NXB Trẻ', 2008, @Sach, @TN, N'Bốn đứa trẻ nhớ lại những trò chơi và ước mơ của một thời đã qua.'),
+ ('978-604-6-00112', N'Lịch sử Việt Nam', N'Lê Văn Khải', N'NXB Chính trị quốc gia', 2016, @Sach, @KHKT, N'Tiến trình lịch sử Việt Nam từ thời dựng nước đến thế kỷ XX.');
+GO
+
+/* Anh bia cho 14 cuon sach. Anh la anh minh hoa theo CHU DE (khong phai bia that
+   vi bia sach con ban quyen); nguon va giay phep ghi trong Static/images/NGUON_ANH.md. */
+UPDATE t SET t.AnhBia = a.Anh
+FROM   tblTaiLieu t
+       INNER JOIN (VALUES
+           (N'Lập trình Web với ASP.NET', N'Static/images/bia-lap-trinh-web.jpg'),
+           (N'Cơ sở dữ liệu quan hệ', N'Static/images/bia-co-so-du-lieu.jpg'),
+           (N'Cấu trúc dữ liệu và thuật toán', N'Static/images/bia-cau-truc-du-lieu.jpg'),
+           (N'Mạng máy tính', N'Static/images/bia-mang-may-tinh.jpg'),
+           (N'Kinh tế học vi mô', N'Static/images/bia-kinh-te-vi-mo.jpg'),
+           (N'Quản trị nhân lực', N'Static/images/bia-quan-tri-nhan-luc.jpg'),
+           (N'Nguyên lý kế toán', N'Static/images/bia-nguyen-ly-ke-toan.jpg'),
+           (N'Số đỏ', N'Static/images/bia-so-do.jpg'),
+           (N'Dế Mèn phiêu lưu ký', N'Static/images/bia-de-men.jpg'),
+           (N'Truyện Kiều', N'Static/images/bia-truyen-kieu.jpg'),
+           (N'Nhà giả kim', N'Static/images/bia-nha-gia-kim.jpg'),
+           (N'Ông già và biển cả', N'Static/images/bia-ong-gia-va-bien-ca.jpg'),
+           (N'Vật lý đại cương', N'Static/images/bia-vat-ly-dai-cuong.jpg'),
+           (N'Hoá học hữu cơ', N'Static/images/bia-hoa-huu-co.jpg'),
+           (N'Trí tuệ nhân tạo cơ bản', N'Static/images/bia-tri-tue-nhan-tao.jpg'),
+           (N'Kiến trúc máy tính', N'Static/images/bia-kien-truc-may-tinh.jpg'),
+           (N'An toàn thông tin', N'Static/images/bia-an-toan-thong-tin.jpg'),
+           (N'Xác suất thống kê', N'Static/images/bia-xac-suat-thong-ke.jpg'),
+           (N'Toán cao cấp', N'Static/images/bia-toan-cao-cap.jpg'),
+           (N'Địa lý tự nhiên Việt Nam', N'Static/images/bia-dia-ly-tu-nhien-viet-nam.jpg'),
+           (N'Sinh học đại cương', N'Static/images/bia-sinh-hoc-dai-cuong.jpg'),
+           (N'Marketing bán lẻ', N'Static/images/bia-marketing-ban-le.jpg'),
+           (N'Đất rừng phương Nam', N'Static/images/bia-dat-rung-phuong-nam.jpg'),
+           (N'Hoàng tử bé', N'Static/images/bia-hoang-tu-be.jpg'),
+           (N'Tôi thấy hoa vàng trên cỏ xanh', N'Static/images/bia-hoa-vang-tren-co-xanh.jpg'),
+           (N'Cho tôi xin một vé đi tuổi thơ', N'Static/images/bia-ve-di-tuoi-tho.jpg'),
+           (N'Lịch sử Việt Nam', N'Static/images/bia-lich-su-viet-nam.jpg'),
+           (N'Báo Nhân Dân – ngày 01/09/2026', N'Static/images/bia-bao-nhan-dan.jpg'),
+           (N'Báo Tuổi Trẻ – ngày 01/09/2026', N'Static/images/bia-bao-tuoi-tre.jpg')
+       ) AS a(TieuDe, Anh) ON a.TieuDe = t.TieuDe;
 GO
 
 /* ============================================================
@@ -413,7 +463,34 @@ INSERT INTO @ds (MaVach, TieuDe, MaSoCN, TinhTrang) VALUES
  ('HCM1.00007', N'Báo Tuổi Trẻ – ngày 01/09/2026', 'HCM1', N'Tốt'),
  -- Luan van: moi ban mot chi nhanh
  ('HN01.00018', N'Ứng dụng học máy trong dự báo phụ tải điện', 'HN01', N'Tốt'),
- ('HN01.00019', N'Quản lý chuỗi cung ứng bán lẻ hiện đại', 'HN01', N'Tốt');
+ ('HN01.00019', N'Quản lý chuỗi cung ứng bán lẻ hiện đại', 'HN01', N'Tốt'),
+ -- Sach bo sung: moi cuon 2 ban o 2 chi nhanh
+ ('HN01.00020', N'Trí tuệ nhân tạo cơ bản', 'HN01', N'Tốt'),
+ ('HN02.00010', N'Trí tuệ nhân tạo cơ bản', 'HN02', N'Tốt'),
+ ('HN01.00021', N'Kiến trúc máy tính', 'HN01', N'Tốt'),
+ ('DN01.00007', N'Kiến trúc máy tính', 'DN01', N'Tốt'),
+ ('HN01.00022', N'An toàn thông tin', 'HN01', N'Tốt'),
+ ('HCM1.00008', N'An toàn thông tin', 'HCM1', N'Tốt'),
+ ('HN01.00023', N'Xác suất thống kê', 'HN01', N'Tốt'),
+ ('HN02.00011', N'Xác suất thống kê', 'HN02', N'Tốt'),
+ ('HN01.00024', N'Toán cao cấp', 'HN01', N'Tốt'),
+ ('DN01.00008', N'Toán cao cấp', 'DN01', N'Tốt'),
+ ('HN01.00025', N'Địa lý tự nhiên Việt Nam', 'HN01', N'Tốt'),
+ ('HCM1.00009', N'Địa lý tự nhiên Việt Nam', 'HCM1', N'Tốt'),
+ ('HN01.00026', N'Sinh học đại cương', 'HN01', N'Tốt'),
+ ('HN02.00012', N'Sinh học đại cương', 'HN02', N'Tốt'),
+ ('HN01.00027', N'Marketing bán lẻ', 'HN01', N'Tốt'),
+ ('DN01.00009', N'Marketing bán lẻ', 'DN01', N'Tốt'),
+ ('HN01.00028', N'Đất rừng phương Nam', 'HN01', N'Tốt'),
+ ('HCM1.00010', N'Đất rừng phương Nam', 'HCM1', N'Tốt'),
+ ('HN01.00029', N'Hoàng tử bé', 'HN01', N'Tốt'),
+ ('HN02.00013', N'Hoàng tử bé', 'HN02', N'Tốt'),
+ ('HN01.00030', N'Tôi thấy hoa vàng trên cỏ xanh', 'HN01', N'Tốt'),
+ ('DN01.00010', N'Tôi thấy hoa vàng trên cỏ xanh', 'DN01', N'Tốt'),
+ ('HN01.00031', N'Cho tôi xin một vé đi tuổi thơ', 'HN01', N'Tốt'),
+ ('HCM1.00011', N'Cho tôi xin một vé đi tuổi thơ', 'HCM1', N'Tốt'),
+ ('HN01.00032', N'Lịch sử Việt Nam', 'HN01', N'Tốt'),
+ ('HN02.00014', N'Lịch sử Việt Nam', 'HN02', N'Tốt');
 
 DECLARE @i INT = 1, @n INT = (SELECT MAX(Dong) FROM @ds);
 DECLARE @mv VARCHAR(30), @td NVARCHAR(300), @cn VARCHAR(10), @tt NVARCHAR(100);

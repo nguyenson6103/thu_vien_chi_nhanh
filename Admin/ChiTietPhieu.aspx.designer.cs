@@ -77,6 +77,9 @@ namespace WebApp.Admin
         /// <summary>Control ltTenKy.</summary>
         protected global::System.Web.UI.WebControls.Literal ltTenKy;
 
+        /// <summary>rptDienBien control.</summary>
+        protected global::System.Web.UI.WebControls.Repeater rptDienBien;
+
         /// <summary>Control lnkNhanTra.</summary>
         protected global::System.Web.UI.WebControls.HyperLink lnkNhanTra;
 

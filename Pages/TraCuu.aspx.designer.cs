@@ -17,6 +17,9 @@ namespace WebApp.Pages
         /// <summary>Control cMain.</summary>
         protected global::System.Web.UI.WebControls.Content cMain;
 
+        /// <summary>Control pnlTraCuu.</summary>
+        protected global::System.Web.UI.WebControls.Panel pnlTraCuu;
+
         /// <summary>Control ltTongSo.</summary>
         protected global::System.Web.UI.WebControls.Literal ltTongSo;
 

@@ -1,0 +1,127 @@
+/* =====================================================================
+   tokens.css - Design system "Libra Network - Connected Knowledge"
+   Moi mau, co chu, khoang cach, bo goc deu lay tu day. Cac tep khac chi
+   dung bien, khong go ma mau truc tiep.
+   Bulma 1.x doc bien --bulma-*: o cuoi tep la phan "noi" Bulma vao bang
+   mau cua du an de .button, .input, .tag... cua Bulma dung dung mau.
+   ===================================================================== */
+:root {
+    /* ---- Mau thuong hieu ---- */
+    --tv-primary: #17594F;
+    --tv-primary-hover: #12473F;
+    --tv-primary-700: #0F3B34;
+    --tv-primary-900: #0B2D28;
+    --tv-secondary: #DDEDE5;      /* nen sage nhat */
+    --tv-secondary-2: #EAF4EF;
+    --tv-accent: #E99578;         /* chi dung lam diem nhan nho */
+    --tv-accent-soft: #FBE9E2;
+
+    /* ---- Nen va be mat ---- */
+    --tv-bg: #F7F9F8;
+    --tv-bg-admin: #F2F6F4;
+    --tv-surface: #FFFFFF;
+    --tv-surface-2: #F4F8F6;      /* hang tieu de bang, o phu */
+
+    /* ---- Chu ---- */
+    --tv-text: #203B35;
+    --tv-text-2: #607A70;         /* 4.6:1 tren trang */
+    --tv-text-3: #7C9289;         /* chi cho chu phu lon >= 14px dam */
+    --tv-on-primary: #FFFFFF;
+
+    /* ---- Vien ---- */
+    --tv-border: #DFE7E2;
+    --tv-border-strong: #C9D6CF;
+
+    /* ---- Trang thai (chu dat tren nen nhat cung mau) ---- */
+    --tv-success: #218653;  --tv-success-bg: #E3F3EA;
+    --tv-warning: #A36A22;  --tv-warning-bg: #FBF0DF;
+    --tv-danger:  #B54747;  --tv-danger-bg:  #FBE7E7;
+    --tv-info:    #4277A0;  --tv-info-bg:    #E5EEF6;
+    --tv-violet:  #6A55A3;  --tv-violet-bg:  #EEEAF7;   /* "dang cho" dat truoc */
+    --tv-neutral: #5E6E68;  --tv-neutral-bg: #EDF1EF;
+
+    /* ---- Pastel cho the chu de (xoay vong) ---- */
+    --tv-pastel-1: #DDEDE5;
+    --tv-pastel-2: #F8E6DA;
+    --tv-pastel-3: #E7E4F3;
+    --tv-pastel-4: #E1EBF4;
+    --tv-pastel-5: #F4EDD6;
+    --tv-pastel-6: #E4EFE0;
+
+    /* ---- Chu ---- */
+    --tv-font-head: "Manrope", "Be Vietnam Pro", system-ui, "Segoe UI", Arial, sans-serif;
+    --tv-font-body: "Be Vietnam Pro", system-ui, "Segoe UI", Arial, sans-serif;
+    --tv-font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+    --tv-fs-xs: 12px;
+    --tv-fs-sm: 13px;
+    --tv-fs-base: 15px;
+    --tv-fs-md: 16px;
+    --tv-fs-lg: 18px;
+    --tv-fs-xl: 20px;
+    --tv-fs-h2: 26px;
+    --tv-fs-h1: 34px;
+    --tv-fs-hero: 48px;
+
+    /* ---- Khoang cach: 4 8 12 16 24 32 48 64 80 ---- */
+    --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
+    --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 80px;
+
+    /* ---- Bo goc ---- */
+    --r-btn: 8px;
+    --r-input: 8px;
+    --r-card: 14px;
+    --r-modal: 16px;
+    --r-badge: 6px;
+    --r-pill: 999px;
+
+    /* ---- Do bong: rat nhe, uu tien vien ---- */
+    --tv-shadow-sm: 0 1px 2px rgba(23, 57, 50, .06);
+    --tv-shadow-md: 0 8px 24px -12px rgba(23, 57, 50, .22);
+    --tv-shadow-lg: 0 24px 48px -20px rgba(23, 57, 50, .35);
+
+    --tv-ring: 0 0 0 3px rgba(23, 89, 79, .28);
+    --tv-ease: cubic-bezier(.2, .7, .2, 1);
+
+    /* ---- Kich thuoc bo cuc ---- */
+    --tv-container: 1240px;
+    --tv-header-h: 72px;
+    --tv-sidebar-w: 256px;
+    --tv-sidebar-w-mini: 72px;
+    --tv-topbar-h: 64px;
+    --tv-control-h: 42px;
+
+    /* ================= Noi Bulma vao bang mau ================= */
+    --bulma-family-primary: var(--tv-font-body);
+    --bulma-family-secondary: var(--tv-font-head);
+    --bulma-family-code: var(--tv-font-mono);
+    --bulma-body-size: 15px;
+    --bulma-body-color: var(--tv-text);
+    --bulma-body-background-color: var(--tv-bg);
+    --bulma-text: var(--tv-text);
+    --bulma-text-strong: var(--tv-text);
+    --bulma-border: var(--tv-border);
+    --bulma-radius: var(--r-btn);
+    --bulma-radius-small: 6px;
+    --bulma-radius-medium: var(--r-btn);
+    --bulma-radius-large: var(--r-card);
+    --bulma-control-radius: var(--r-input);
+    --bulma-control-height: 2.8em;
+
+    --bulma-primary-h: 171deg; --bulma-primary-s: 59%; --bulma-primary-l: 22%;
+    --bulma-link-h: 171deg;    --bulma-link-s: 59%;    --bulma-link-l: 22%;
+    --bulma-info-h: 206deg;    --bulma-info-s: 42%;    --bulma-info-l: 44%;
+    --bulma-success-h: 150deg; --bulma-success-s: 60%; --bulma-success-l: 33%;
+    --bulma-warning-h: 33deg;  --bulma-warning-s: 65%; --bulma-warning-l: 39%;
+    --bulma-danger-h: 0deg;    --bulma-danger-s: 44%;  --bulma-danger-l: 49%;
+    --bulma-scheme-h: 150;     --bulma-scheme-s: 14%;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --tv-fs-h1: 28px;
+        --tv-fs-h2: 22px;
+        --tv-fs-hero: 34px;
+        --tv-header-h: 64px;
+    }
+}

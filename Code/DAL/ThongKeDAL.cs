@@ -18,10 +18,12 @@ namespace WebApp.DAL
     /// </summary>
     public static class ThongKeDAL
     {
-        public static ThongKeModel TongQuan()
+        /// <param name="maChiNhanh">null = toan he thong; co gia tri = chi chi nhanh do.</param>
+        public static ThongKeModel TongQuan(int? maChiNhanh = null)
         {
             DataTable dt = DBConnection.ExecuteDataTable(
-                "sp_ThongKe_TongQuan", CommandType.StoredProcedure
+                "sp_ThongKe_TongQuan", CommandType.StoredProcedure,
+                DBConnection.Param("@MaChiNhanh", maChiNhanh)
             );
 
             return dt.Rows.Count == 0 ? null : Map_TongQuan(dt.Rows[0]);

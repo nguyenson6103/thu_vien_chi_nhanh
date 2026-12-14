@@ -1,0 +1,51 @@
+/* =====================================================================
+   typography.css - thang chu dung chung.
+   Manrope cho tieu de, Be Vietnam Pro cho noi dung, JetBrains Mono cho ma.
+   Khong dung serif.
+   ===================================================================== */
+h1, h2, h3, h4, h5, h6, .tieu-de {
+    font-family: var(--tv-font-head);
+    font-weight: 700;
+    color: var(--tv-text);
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    margin: 0 0 var(--s-3);
+    text-wrap: balance;
+}
+h1 { font-size: var(--tv-fs-h1); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: var(--tv-fs-h2); }
+h3 { font-size: var(--tv-fs-lg); }
+h4 { font-size: var(--tv-fs-md); }
+h5, h6 { font-size: var(--tv-fs-base); }
+
+p { margin: 0 0 var(--s-3); }
+p:last-child { margin-bottom: 0; }
+ul, ol { margin: 0; padding: 0; }
+
+.lead { font-size: var(--tv-fs-md); line-height: 1.6; color: var(--tv-text-2); max-width: 68ch; }
+
+/* Nhan nho viet hoa dat tren tieu de (vd "MOT THE - NHIEU THU VIEN") */
+.eyebrow {
+    display: inline-flex; align-items: center; gap: var(--s-2);
+    margin: 0 0 var(--s-3);
+    font-family: var(--tv-font-mono); font-size: 12px; font-weight: 600;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--tv-primary);
+}
+
+.so-lon {
+    font-family: var(--tv-font-head); font-weight: 800;
+    font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1.05;
+}
+
+/* Noi dung dai (mo ta tai lieu, huong dan) */
+.prose { font-size: var(--tv-fs-md); line-height: 1.75; max-width: 72ch; }
+.prose h2 { font-size: var(--tv-fs-xl); margin-top: var(--s-6); }
+.prose h3 { font-size: var(--tv-fs-lg); margin-top: var(--s-5); }
+.prose ul, .prose ol { margin: 0 0 var(--s-4) 1.4em; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li + li { margin-top: 4px; }
+.prose a { text-decoration: underline; text-underline-offset: 3px; }
+
+.text-2 { color: var(--tv-text-2); }

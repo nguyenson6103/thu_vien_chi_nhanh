@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Web.UI.WebControls;
 using WebApp.BLL;
@@ -22,6 +22,9 @@ namespace WebApp.Admin
     /// </summary>
     public partial class ChiTietPhieu : BasePage
     {
+        // Moc dau cua khoi "Dien bien phieu" (da HTML-encode). Chi trinh bay.
+        protected string DienBienNgayMuon = "—", DienBienNoiMuon = "—";
+
         private int MaPhieu
         {
             get { return ValidationHelper.SoNguyen(Request.QueryString["id"], 0); }
@@ -69,7 +72,7 @@ namespace WebApp.Admin
                 p.SoQuyen + " quyển, còn " + p.SoChuaTra + " chưa trả");
 
             ltTenKy.Text = Server.HtmlEncode(p.TenDocGia);
-            ltNguoiLap.Text = Server.HtmlEncode(TenNguoiLap(p.UserID));
+            ltNguoiLap.Text = Server.HtmlEncode(TenNguoiLap(p.NguoiLap, p.TenNguoiLap));
 
             pnlGhiChu.Visible = !string.IsNullOrEmpty(p.GhiChu);
             ltGhiChu.Text = Server.HtmlEncode(ValidationHelper.Trim(p.GhiChu));
@@ -77,6 +80,15 @@ namespace WebApp.Admin
             List<ChiTietMuonModel> ds = PhieuMuonBLL.ChiTiet(p.MaPhieu);
             gvChiTiet.DataSource = ds;
             gvChiTiet.DataBind();
+
+            // Dien bien: CUNG danh sach dong vua doc, chi lay dong da tra /
+            // bao mat, xep theo ngay tra. Khong doc them gi tu CSDL.
+            DienBienNgayMuon = HienThi.Ngay(p.NgayMuon);
+            DienBienNoiMuon = Server.HtmlEncode(p.TenChiNhanhMuon);
+            var daXong = ds.FindAll(c => c.NgayTra.HasValue || c.TrangThai == 3);
+            daXong.Sort((a, b) => Nullable.Compare(a.NgayTra, b.NgayTra));
+            rptDienBien.DataSource = daXong;
+            rptDienBien.DataBind();
 
             // Nut "Huy phieu": chi phieu CHO LAY moi huy duoc. Da giao sach ra
             // roi thi khong con la mot phieu de huy - phai nhan tra tung cuon.
@@ -92,16 +104,16 @@ namespace WebApp.Admin
         /// <summary>
         /// Ten thu thu da lap phieu, de in xuong duoi to phieu.
         ///
-        /// UserID = 0 nghia la phieu do CHINH DOC GIA dang ky tren web
+        /// Lay tu cot NguoiLap cua phieu - KHONG phai UserID (UserID la tai
+        /// khoan cua doc gia; dung no thi dong ky thu thu in ra ten doc gia).
+        /// NguoiLap = 0 nghia la phieu do CHINH DOC GIA dang ky tren web
         /// (sp_PhieuMuon_DangKyMuon khong co nguoi lap). Khi do to phieu in ra
         /// khong co ai ky ben thu thu cho den luc doc gia den lay sach.
         /// </summary>
-        private static string TenNguoiLap(int userId)
+        private static string TenNguoiLap(int nguoiLap, string tenNguoiLap)
         {
-            if (userId <= 0) return "(đọc giả tự đăng ký trên web)";
-
-            UserModel u = UserBLL.GetById(userId);
-            return u == null ? "…………" : u.HoTen;
+            if (nguoiLap <= 0) return "(độc giả tự đăng ký trên web)";
+            return string.IsNullOrWhiteSpace(tenNguoiLap) ? "…………" : tenNguoiLap;
         }
 
         /// <summary>

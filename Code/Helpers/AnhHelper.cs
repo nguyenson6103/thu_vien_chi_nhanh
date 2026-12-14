@@ -78,8 +78,9 @@ namespace WebApp.Helpers
                 doc = tep.InputStream.Read(dau, 0, dau.Length);
                 tep.InputStream.Position = 0;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                WebApp.Helpers.LogHelper.Loi("Doc tep tai len", ex);
                 thongBao = "Không đọc được tệp vừa tải lên.";
                 return null;
             }
@@ -113,10 +114,12 @@ namespace WebApp.Helpers
                 if (!Directory.Exists(thuMuc)) Directory.CreateDirectory(thuMuc);
                 tep.SaveAs(Path.Combine(thuMuc, ten));
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 // Khong dua thong bao goc ra man hinh: no chua duong dan that
-                // tren o dia may chu.
+                // tren o dia may chu. Nhung PHAI ghi log: loi o day la loi van hanh
+                // (khong co quyen ghi, day o dia) ma nguoi dung chi thay cau chung chung.
+                WebApp.Helpers.LogHelper.Loi("Luu anh tai len", ex);
                 thongBao = "Không lưu được ảnh. Vui lòng thử lại.";
                 return null;
             }
@@ -185,7 +188,7 @@ namespace WebApp.Helpers
             catch (Exception ex)
             {
                 // Xoa duoc hay khong khong lam hong thao tac chinh.
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
             }
         }
 

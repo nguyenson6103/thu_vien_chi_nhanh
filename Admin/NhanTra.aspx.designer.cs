@@ -65,6 +65,12 @@ namespace WebApp.Admin
         /// <summary>Control ltHenTra.</summary>
         protected global::System.Web.UI.WebControls.Literal ltHenTra;
 
+        /// <summary>ltSoPhieu control.</summary>
+        protected global::System.Web.UI.WebControls.Literal ltSoPhieu;
+
+        /// <summary>ltChiNhanhMuon control.</summary>
+        protected global::System.Web.UI.WebControls.Literal ltChiNhanhMuon;
+
         /// <summary>Control pnlSeLuanChuyen.</summary>
         protected global::System.Web.UI.WebControls.Panel pnlSeLuanChuyen;
 

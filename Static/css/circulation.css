@@ -1,0 +1,388 @@
+/* =====================================================================
+   circulation.css - luu thong tai lieu (khu nghiep vu):
+     .pg-dash        Admin/Default.aspx    (bang dieu khien)
+     .pg-lapphieu    Admin/LapPhieu.aspx
+     .pg-nhantra     Admin/NhanTra.aspx
+     .pg-phieumuon   Admin/QLPhieuMuon.aspx
+     .pg-ctphieu     Admin/ChiTietPhieu.aspx
+   Moi quy tac deu gan voi lop boc cua trang. Diem ngat cua tung trang o
+   cuoi tep.
+   ===================================================================== */
+
+/* ---------- Dung chung trong tep: bang rong (GridView khong co dong) ---------- */
+.pg-dash .bang-cuon:not(:has(table)),
+.pg-lapphieu .bang-cuon:not(:has(table)),
+.pg-nhantra .bang-cuon:not(:has(table)),
+.pg-phieumuon .bang-cuon:not(:has(table)),
+.pg-ctphieu .bang-cuon:not(:has(table)) { display: none; }
+
+.pg-dash .panel-head h2,
+.pg-lapphieu .panel-head h2,
+.pg-nhantra .panel-head h2,
+.pg-ctphieu .panel-head h2 { display: flex; align-items: center; gap: var(--s-2); }
+.pg-dash .panel-head h2 .ph,
+.pg-lapphieu .panel-head h2 .ph,
+.pg-nhantra .panel-head h2 .ph,
+.pg-ctphieu .panel-head h2 .ph { font-size: 20px; color: var(--tv-primary); }
+
+/* O tim co icon: .o-nhom input[type=text] (base.css) manh hon .o-tim-icon .o-nhap,
+   nen dem trai cho icon bi mat - dat lai trong pham vi trang. */
+.pg-phieumuon .o-tim-icon .o-nhap,
+.pg-lapphieu .o-tim-icon .o-nhap { padding-left: 38px; }
+
+/* Dong thoi gian (nhat ky ban sao, dien bien phieu) */
+.pg-nhantra .dong-thoi-gian,
+.pg-ctphieu .dong-thoi-gian { list-style: none; margin: 0; padding: 0 0 0 22px; position: relative; }
+.pg-nhantra .dong-thoi-gian::before,
+.pg-ctphieu .dong-thoi-gian::before {
+    content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px;
+    background: var(--tv-border);
+}
+.pg-nhantra .dong-thoi-gian li,
+.pg-ctphieu .dong-thoi-gian li { position: relative; padding: 0 0 var(--s-4); font-size: 14px; }
+.pg-nhantra .dong-thoi-gian li:last-child,
+.pg-ctphieu .dong-thoi-gian li:last-child { padding-bottom: 0; }
+.pg-nhantra .dong-thoi-gian li::before,
+.pg-ctphieu .dong-thoi-gian li::before {
+    content: ""; position: absolute; left: -21px; top: 6px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: #fff; border: 2px solid var(--tv-neutral);
+}
+.pg-nhantra .dong-thoi-gian li.sk-xanh::before, .pg-ctphieu .dong-thoi-gian li.sk-xanh::before { border-color: var(--tv-success); background: var(--tv-success-bg); }
+.pg-nhantra .dong-thoi-gian li.sk-lam::before,  .pg-ctphieu .dong-thoi-gian li.sk-lam::before  { border-color: var(--tv-info);    background: var(--tv-info-bg); }
+.pg-nhantra .dong-thoi-gian li.sk-cam::before,  .pg-ctphieu .dong-thoi-gian li.sk-cam::before  { border-color: var(--tv-warning); background: var(--tv-warning-bg); }
+.pg-nhantra .dong-thoi-gian li.sk-do::before,   .pg-ctphieu .dong-thoi-gian li.sk-do::before   { border-color: var(--tv-danger);  background: var(--tv-danger-bg); }
+.pg-nhantra .dong-thoi-gian strong,
+.pg-ctphieu .dong-thoi-gian strong { display: block; font-weight: 600; line-height: 1.4; }
+.pg-nhantra .dtg-moc,
+.pg-ctphieu .dtg-moc { font-size: 12.5px; color: var(--tv-text-2); }
+
+/* =====================================================================
+   1. BANG DIEU KHIEN (.pg-dash)
+   ===================================================================== */
+.pg-dash .db-phamvi { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
+.pg-dash .kpi-value { font-size: 34px; }
+.pg-dash .kpi-label { color: var(--tv-text); font-weight: 600; }
+
+.pg-dash .db-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--s-5); align-items: start; }
+.pg-dash .db-grid .panel { margin-bottom: var(--s-5); }
+.pg-dash .db-grid > * > .panel:last-child { margin-bottom: 0; }
+
+.pg-dash .db-ngay, .pg-dash .db-so { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pg-dash .bang td .mono { white-space: nowrap; }
+.pg-dash .mui-ten { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; padding: 0; }
+.pg-dash .mui-ten .ma-cn { font-family: var(--tv-font-body); font-size: 12.5px; white-space: nowrap; }
+.pg-dash .mui-ten i { font-style: normal; color: var(--tv-text-3); }
+
+/* Trong: mot dong nhe trong panel, khong phai the long the */
+.pg-dash .db-trong {
+    display: flex; align-items: center; gap: var(--s-2);
+    padding: var(--s-4) var(--s-5);
+    font-size: 14px; color: var(--tv-text-2);
+}
+.pg-dash .db-trong .ph { font-size: 20px; color: var(--tv-success); }
+
+/* Bieu do tron */
+.pg-dash .db-donut { position: relative; width: 196px; height: 196px; margin: 0 auto var(--s-4); }
+.pg-dash .db-bieudo { width: 100%; height: 100%; }
+.pg-dash .db-donut-giua {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    pointer-events: none; text-align: center;
+}
+.pg-dash .db-donut-giua strong { font-family: var(--tv-font-head); font-size: 28px; font-weight: 800; line-height: 1.1; color: var(--tv-text); font-variant-numeric: tabular-nums; }
+.pg-dash .db-donut-giua span { font-size: 12.5px; color: var(--tv-text-2); }
+.pg-dash .db-donut-rong .db-bieudo { border-radius: 50%; border: 22px solid var(--tv-surface-2); }
+
+.pg-dash .db-chu-giai { list-style: none; margin: 0; padding: 0; }
+.pg-dash .db-chu-giai li {
+    display: flex; align-items: baseline; gap: var(--s-2);
+    padding: 7px 0; font-size: 14px;
+    border-bottom: 1px solid var(--tv-border);
+}
+.pg-dash .db-chu-giai li span { flex: 1 1 auto; min-width: 0; color: var(--tv-text); }
+.pg-dash .db-chu-giai li small { display: block; font-size: 12px; color: var(--tv-text-2); }
+.pg-dash .db-chu-giai li strong { font-variant-numeric: tabular-nums; font-weight: 700; }
+.pg-dash .db-cham { width: 10px; height: 10px; border-radius: 3px; flex: none; align-self: center; }
+.pg-dash .db-cham.c-ke   { background: #218653; }
+.pg-dash .db-cham.c-muon { background: #4277A0; }
+.pg-dash .db-cham.c-lc   { background: #A36A22; }
+.pg-dash .db-cham.c-khac { background: #9FB3AA; }
+
+.pg-dash .db-so-lieu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); margin: var(--s-4) 0 0; }
+.pg-dash .db-so-lieu > div { padding: 10px 12px; border-radius: 10px; background: var(--tv-surface-2); min-width: 0; }
+.pg-dash .db-so-lieu dt { font-size: 12.5px; color: var(--tv-text-2); }
+.pg-dash .db-so-lieu dd { margin: 0; font-family: var(--tv-font-head); font-size: 18px; font-weight: 700; color: var(--tv-text); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+.pg-dash .db-lech { list-style: none; margin: 0; padding: 0; }
+.pg-dash .db-lech li { padding: 8px 0; border-bottom: 1px solid var(--tv-border); font-size: 14px; }
+.pg-dash .db-lech li:last-child { border-bottom: 0; }
+.pg-dash .db-lech .mono { color: var(--tv-danger); margin-right: var(--s-2); }
+
+/* =====================================================================
+   2. LAP PHIEU MUON (.pg-lapphieu)
+   ===================================================================== */
+/* Chi bao buoc: suy ra tu khoi dang hien (CSS :has) */
+.pg-lapphieu .lp-buoc { display: flex; align-items: center; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.pg-lapphieu .lp-buoc li {
+    display: inline-flex; align-items: center; gap: var(--s-2);
+    font-size: 13.5px; font-weight: 600; color: var(--tv-text-3);
+}
+.pg-lapphieu .lp-buoc li + li::before { content: ""; width: 28px; height: 1px; background: var(--tv-border-strong); margin-right: var(--s-1); }
+.pg-lapphieu .lp-buoc-so {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 1px solid var(--tv-border-strong); background: #fff;
+    font-family: var(--tv-font-mono); font-size: 12px;
+}
+/* buoc 1 dang lam khi chua co the */
+.pg-lapphieu .lp-buoc .b-1 { color: var(--tv-primary); }
+.pg-lapphieu .lp-buoc .b-1 .lp-buoc-so { background: var(--tv-primary); border-color: var(--tv-primary); color: #fff; }
+/* da tra the -> buoc 1 xong, buoc 2 dang lam */
+.pg-lapphieu:has(.lp-side) .lp-buoc .b-1 { color: var(--tv-success); }
+.pg-lapphieu:has(.lp-side) .lp-buoc .b-1 .lp-buoc-so { background: var(--tv-success-bg); border-color: var(--tv-success); color: var(--tv-success); }
+.pg-lapphieu:has(.lp-side) .lp-buoc .b-2 { color: var(--tv-primary); }
+.pg-lapphieu:has(.lp-side) .lp-buoc .b-2 .lp-buoc-so { background: var(--tv-primary); border-color: var(--tv-primary); color: #fff; }
+/* da tich it nhat mot quyen -> buoc 2 xong, buoc 3 dang lam */
+.pg-lapphieu:has(.lp-da-chon) .lp-buoc .b-2 { color: var(--tv-success); }
+.pg-lapphieu:has(.lp-da-chon) .lp-buoc .b-2 .lp-buoc-so { background: var(--tv-success-bg); border-color: var(--tv-success); color: var(--tv-success); }
+.pg-lapphieu:has(.lp-da-chon) .lp-buoc .b-3 { color: var(--tv-primary); }
+.pg-lapphieu:has(.lp-da-chon) .lp-buoc .b-3 .lp-buoc-so { background: var(--tv-primary); border-color: var(--tv-primary); color: #fff; }
+
+.pg-lapphieu .lp-so {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 24px; height: 24px; border-radius: 7px;
+    background: var(--tv-secondary); color: var(--tv-primary-700);
+    font-family: var(--tv-font-mono); font-size: 12.5px; font-weight: 600;
+}
+
+/* Luoi hai cot: pnlThe (.lp-than) "trong suot" de cac khoi con cua no
+   nam thang vao luoi - cot trai la viec, cot phai la tom tat dinh. */
+.pg-lapphieu .lp-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-rows: auto auto auto 1fr;
+    gap: 0 var(--s-5); align-items: start;
+}
+.pg-lapphieu .lp-than { display: contents; }
+.pg-lapphieu .lp-tra, .pg-lapphieu .lp-docgia, .pg-lapphieu .lp-tailieu { grid-column: 1; }
+.pg-lapphieu .lp-side, .pg-lapphieu .lp-side-cho {
+    grid-column: 2; grid-row: 1 / span 4;
+    position: sticky; top: calc(var(--tv-topbar-h) + var(--s-4));
+}
+.pg-lapphieu .lp-grid:has(.lp-side) .lp-side-cho { display: none; }
+.pg-lapphieu .lp-grid:not(:has(.lp-quet)) { display: none; }   /* quan tri vien chua chon chi nhanh */
+.pg-lapphieu .lp-side-cho { color: var(--tv-text-2); }
+/* Quan tri vien mo trang khong kem ?cn=: chua co chi nhanh -> an "Tai:" va chi bao buoc */
+.pg-lapphieu:not(:has(.lp-quet)) .adm-head p,
+.pg-lapphieu:not(:has(.lp-quet)) .lp-buoc,
+.pg-nhantra:not(:has(.nt-quet)) .adm-head p,
+.pg-nhantra:not(:has(.nt-quet)) .nt-dangmuon { display: none; }
+
+/* O quet the */
+.pg-lapphieu .lp-quet { display: flex; align-items: flex-end; gap: var(--s-3); }
+.pg-lapphieu .lp-quet .o-nhom { flex: 1 1 auto; }
+.pg-lapphieu .lp-quet .btn { min-height: 48px; }
+.pg-lapphieu .lp-o-quet { position: relative; display: block; }
+.pg-lapphieu .lp-o-quet > .ph { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--tv-text-2); pointer-events: none; }
+.pg-lapphieu .lp-o-quet .o-nhap { min-height: 48px; padding-left: 44px; font-size: 16px; }
+
+/* The doc gia */
+.pg-lapphieu .lp-docgia .panel-head h2 .ph { font-size: 22px; }
+.pg-lapphieu .lp-the { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); margin: 0; }
+.pg-lapphieu .lp-the > div { min-width: 0; }
+.pg-lapphieu .lp-the dt { font-size: 12.5px; color: var(--tv-text-2); }
+.pg-lapphieu .lp-the dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.pg-lapphieu .lp-du-dk {
+    display: flex; align-items: center; gap: var(--s-2);
+    margin: var(--s-4) 0 0; font-size: 13.5px; font-weight: 500; color: var(--tv-success);
+}
+.pg-lapphieu .lp-du-dk .ph { font-size: 18px; }
+.pg-lapphieu .lp-docgia:has(.tb-loi) .lp-du-dk { display: none; }
+
+/* Bang chon ban sao */
+.pg-lapphieu .lp-tim { border-top: 0; }
+.pg-lapphieu .lp-tim .btn { align-self: flex-end; }
+.pg-lapphieu .lp-bang .lp-chon { width: 44px; padding-right: 0; }
+.pg-lapphieu .lp-bang td:nth-child(4) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pg-lapphieu .lp-bang tr.lp-da-chon td { background: var(--tv-secondary-2); }
+.pg-lapphieu .lp-bang tr.lp-da-chon td:first-child { box-shadow: inset 3px 0 0 var(--tv-primary); }
+.pg-lapphieu .lp-trong { margin: var(--s-4) var(--s-5) var(--s-5); }
+
+/* Tom tat phieu */
+.pg-lapphieu .lp-tomtat { margin: 0 0 var(--s-3); }
+.pg-lapphieu .lp-tomtat > div {
+    display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3);
+    padding: 9px 0; border-bottom: 1px solid var(--tv-border); font-size: 14px;
+}
+.pg-lapphieu .lp-tomtat dt { color: var(--tv-text-2); }
+.pg-lapphieu .lp-tomtat dd { margin: 0; text-align: right; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.pg-lapphieu .lp-dem, .pg-lapphieu .lp-han { font-family: var(--tv-font-head); font-size: 20px; font-weight: 800; color: var(--tv-primary); font-variant-numeric: tabular-nums; }
+.pg-lapphieu .lp-side .goi-y, .pg-lapphieu .lp-side-cho .goi-y { margin: 0 0 var(--s-4); }
+.pg-lapphieu .lp-nut { display: flex; flex-direction: column; gap: var(--s-2); }
+
+/* =====================================================================
+   3. NHAN TRA (.pg-nhantra)
+   ===================================================================== */
+.pg-nhantra .nt-quet {
+    margin-bottom: var(--s-5); padding: var(--s-5);
+    background: #fff; border: 1px solid var(--tv-border); border-radius: var(--r-card);
+    border-left: 4px solid var(--tv-primary);
+}
+.pg-nhantra .nt-quet .nhan-o { font-size: 14px; }
+.pg-nhantra .nt-quet-hang { display: flex; gap: var(--s-3); align-items: stretch; }
+.pg-nhantra .nt-o { position: relative; display: block; flex: 1 1 auto; min-width: 0; max-width: 640px; }
+.pg-nhantra .nt-o > .ph { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 26px; color: var(--tv-primary); pointer-events: none; }
+.pg-nhantra .nt-o .o-nhap { min-height: 56px; padding-left: 54px; font-size: 20px; font-weight: 500; letter-spacing: .04em; }
+.pg-nhantra .nt-quet-hang .btn { min-height: 56px; min-width: 112px; }
+
+.pg-nhantra .nt-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--s-5); align-items: start; margin-bottom: var(--s-5); }
+.pg-nhantra .nt-grid > .panel { margin-bottom: 0; }
+.pg-nhantra .nt-nhan-dau { margin: 0 0 2px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--tv-text-3); }
+.pg-nhantra .nt-kq .panel-head h2 { font-size: 20px; }
+.pg-nhantra .nt-thongtin {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--s-6); margin: 0;
+}
+.pg-nhantra .nt-thongtin > div {
+    display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: var(--s-3);
+    padding: 10px 0; border-bottom: 1px solid var(--tv-border); font-size: 14px; min-width: 0;
+}
+.pg-nhantra .nt-thongtin dt { color: var(--tv-text-2); }
+.pg-nhantra .nt-thongtin dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.pg-nhantra .nt-thongtin dd .nhan { margin-left: 4px; }
+.pg-nhantra .nt-nut { justify-content: space-between; padding-top: var(--s-4); padding-bottom: var(--s-4); }
+.pg-nhantra .nt-trong { margin: var(--s-4) var(--s-5) var(--s-5); }
+
+/* =====================================================================
+   4. DANH SACH PHIEU MUON (.pg-phieumuon)
+   ===================================================================== */
+.pg-phieumuon .pm-loc .o-nhom.grow { flex: 2 1 280px; }
+.pg-phieumuon .pm-loc .o-nhom:not(.grow) { flex: 1 1 200px; }
+.pg-phieumuon .pm-qh { display: flex; align-items: center; min-height: var(--tv-control-h); }
+.pg-phieumuon .pm-qh .o-tich { white-space: nowrap; }
+.pg-phieumuon .pm-tong { padding: var(--s-3) var(--s-5); font-size: 13px; color: var(--tv-text-2); border-bottom: 1px solid var(--tv-border); }
+.pg-phieumuon .pm-so { font-size: 14px; }
+.pg-phieumuon .pm-ngay, .pg-phieumuon .pm-so-quyen { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pg-phieumuon .pm-so-quyen { font-weight: 600; }
+.pg-phieumuon .pm-bang td .nhan { margin-top: 2px; }
+.pg-phieumuon .pm-trong { margin: var(--s-5); }
+.pg-phieumuon .pm-foot:not(:has(.btn)) { display: none; }
+.pg-phieumuon .pm-foot .phan-trang { margin: 0; }
+
+/* =====================================================================
+   5. CHI TIET PHIEU (.pg-ctphieu)
+   ===================================================================== */
+.pg-ctphieu .duong-dan { align-items: center; }
+.pg-ctphieu .duong-dan .ph { font-size: 11px; color: var(--tv-text-3); }
+
+.pg-ctphieu .ct-dau { padding: var(--s-5); }
+.pg-ctphieu .ct-dau-hang { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--s-4); }
+.pg-ctphieu .ct-nhan-dau { margin: 0 0 2px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--tv-text-3); }
+.pg-ctphieu .ct-dau h1 { margin: 0; font-size: 26px; }
+.pg-ctphieu .ct-dau h1 .ma-vach { font-size: 1em; color: var(--tv-text); letter-spacing: .01em; }
+.pg-ctphieu .ct-trangthai { margin-top: var(--s-2); }
+.pg-ctphieu .ct-tomtat {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin: var(--s-5) 0 0; border: 1px solid var(--tv-border); border-radius: 12px; overflow: hidden;
+}
+.pg-ctphieu .ct-tomtat > div { padding: 12px 14px; min-width: 0; border-left: 1px solid var(--tv-border); }
+.pg-ctphieu .ct-tomtat > div:first-child { border-left: 0; }
+.pg-ctphieu .ct-tomtat dt { font-size: 12px; color: var(--tv-text-2); }
+.pg-ctphieu .ct-tomtat dd { margin: 2px 0 0; font-size: 14.5px; font-weight: 600; overflow-wrap: anywhere; }
+.pg-ctphieu .ct-ghichu { margin: var(--s-4) 0 0; }
+
+.pg-ctphieu .ct-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--s-5); align-items: start; }
+.pg-ctphieu .ct-grid > .panel { margin-bottom: 0; }
+.pg-ctphieu .ct-ngay { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pg-ctphieu .ct-ky { display: flex; justify-content: space-between; margin-top: 36px; padding: 0 var(--s-6); }
+.pg-ctphieu .ct-ky > div { text-align: center; }
+
+@media print {
+    /* .khu-quan-tri .duong-dan (display:flex) manh hon .khong-in cua base.css */
+    .pg-ctphieu .khong-in { display: none; }
+    .pg-ctphieu .ct-grid { display: block; }
+    .pg-ctphieu .panel { box-shadow: none; }
+    .pg-ctphieu .panel { border: 0; margin: 0 0 16px; }
+    .pg-ctphieu .ct-dau { padding: 0; }
+    .pg-ctphieu .ct-tomtat { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pg-ctphieu .ct-tomtat > div:nth-child(4) { border-left: 0; }
+    .pg-ctphieu .ct-tomtat > div:nth-child(n+4) { border-top: 1px solid var(--tv-border); }
+    .pg-ctphieu .panel-head { padding-left: 0; padding-right: 0; }
+    .pg-ctphieu .bang-cuon { overflow: visible; }
+}
+
+/* =====================================================================
+   DIEM NGAT CUA CAC TRANG TREN
+   ===================================================================== */
+@media (max-width: 1280px) {
+    .pg-dash .db-grid { grid-template-columns: minmax(0, 1fr) 320px; }
+    .pg-lapphieu .lp-grid { grid-template-columns: minmax(0, 1fr) 300px; }
+    .pg-lapphieu .lp-the { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pg-nhantra .nt-grid { grid-template-columns: minmax(0, 1fr) 300px; }
+    .pg-nhantra .nt-thongtin { grid-template-columns: minmax(0, 1fr); }
+    .pg-ctphieu .ct-tomtat { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pg-ctphieu .ct-tomtat > div:nth-child(4) { border-left: 0; }
+    .pg-ctphieu .ct-tomtat > div:nth-child(n+4) { border-top: 1px solid var(--tv-border); }
+    .pg-ctphieu .ct-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 1024px) {
+    .pg-dash .db-grid { grid-template-columns: minmax(0, 1fr); }
+    .pg-dash .db-ben { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); align-items: start; }
+    .pg-dash .db-ben > .panel { margin-bottom: 0; }
+
+    .pg-lapphieu .lp-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+    .pg-lapphieu .lp-side, .pg-lapphieu .lp-side-cho { grid-column: 1; grid-row: auto; position: static; }
+    .pg-lapphieu .lp-grid > .panel, .pg-lapphieu .lp-than > .panel { margin-bottom: var(--s-5); }
+
+    .pg-nhantra .nt-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 768px) {
+    /* Bang hep: giu do rong toi thieu va cuon ngang trong khung, khong ep chu xuong tung tu */
+    .pg-dash .bang, .pg-nhantra .bang { min-width: 560px; }
+    .pg-phieumuon .pm-bang { min-width: 820px; }
+    .pg-ctphieu .bang { min-width: 720px; }
+    .pg-lapphieu .lp-bang { min-width: 760px; }
+    .pg-dash .bang .ma-vach, .pg-lapphieu .bang .ma-vach, .pg-nhantra .bang .ma-vach,
+    .pg-phieumuon .bang .ma-vach, .pg-ctphieu .bang .ma-vach { white-space: nowrap; }
+    .pg-dash .db-ben { grid-template-columns: minmax(0, 1fr); }
+    .pg-dash .adm-head .hang-nut { margin-left: 0; width: 100%; }
+    .pg-dash .adm-head .hang-nut .btn { flex: 1 1 auto; }
+    .pg-dash .kpi-value { font-size: 26px; }
+    .pg-dash .kpi-sub { display: none; }
+    .pg-dash .db-trong { padding: var(--s-3) var(--s-4); }
+
+    .pg-lapphieu .lp-buoc li + li::before { width: 12px; }
+    .pg-lapphieu .lp-quet { flex-wrap: wrap; }
+    .pg-lapphieu .lp-quet .btn { flex: 1 1 100%; }
+    .pg-lapphieu .lp-the { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pg-lapphieu .lp-tim .btn { flex: 1 1 100%; }
+    .pg-lapphieu .lp-trong { margin: var(--s-3) var(--s-4) var(--s-4); }
+
+    .pg-nhantra .nt-quet { padding: var(--s-4); }
+    .pg-nhantra .nt-quet-hang { flex-wrap: wrap; }
+    .pg-nhantra .nt-quet-hang .btn { flex: 1 1 100%; min-height: 48px; }
+    .pg-nhantra .nt-o .o-nhap { font-size: 18px; }
+    .pg-nhantra .nt-thongtin > div { grid-template-columns: 120px minmax(0, 1fr); }
+    .pg-nhantra .nt-nut .hang-nut, .pg-nhantra .nt-nut > .btn { width: 100%; }
+    .pg-nhantra .nt-nut .btn { flex: 1 1 auto; }
+    .pg-nhantra .nt-trong { margin: var(--s-3) var(--s-4) var(--s-4); }
+
+    .pg-phieumuon .pm-tong { padding: var(--s-3) var(--s-4); }
+    .pg-phieumuon .pm-loc .hang-nut, .pg-phieumuon .pm-loc .hang-nut .btn { width: 100%; }
+    .pg-phieumuon .pm-trong { margin: var(--s-4); }
+
+    .pg-ctphieu .ct-dau { padding: var(--s-4); }
+    .pg-ctphieu .ct-dau h1 { font-size: 21px; }
+    .pg-ctphieu .ct-dau-hang .hang-nut { width: 100%; }
+    .pg-ctphieu .ct-tomtat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pg-ctphieu .ct-tomtat > div { border-left: 0; border-top: 1px solid var(--tv-border); }
+    .pg-ctphieu .ct-tomtat > div:nth-child(even) { border-left: 1px solid var(--tv-border); }
+    .pg-ctphieu .ct-tomtat > div:nth-child(-n+2) { border-top: 0; }
+}
+
+@media (max-width: 480px) {
+    .pg-lapphieu .lp-buoc { width: 100%; justify-content: space-between; }
+    .pg-lapphieu .lp-buoc li + li::before { display: none; }
+}

@@ -8,6 +8,9 @@ namespace WebApp.Pages
 {
     public partial class DoiMatKhau
     {
+        /// <summary>Control pnlFormDoiMK.</summary>
+        protected global::System.Web.UI.WebControls.Panel pnlFormDoiMK;
+
         /// <summary>Control cTieuDe.</summary>
         protected global::System.Web.UI.WebControls.Content cTieuDe;
 

@@ -1,0 +1,107 @@
+/* =====================================================================
+   admin-layout.css - khung khu nghiep vu: sidebar doc (thu gon duoc),
+   thanh tren, vung noi dung. Chi Admin.master nap tep nay.
+   ===================================================================== */
+body.khu-quan-tri { background: var(--tv-bg-admin); }
+
+.adm { display: flex; min-height: 100vh; }
+
+/* ---------------- Sidebar ---------------- */
+.adm-side {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; flex-direction: column;
+    width: var(--tv-sidebar-w); height: 100vh; flex: none;
+    background: var(--tv-primary);
+    color: #D6E8E0;
+    transition: width .2s var(--tv-ease);
+}
+.adm-brand { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); padding: var(--s-4) var(--s-4); border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.adm-brand > a { display: flex; align-items: center; gap: var(--s-3); min-width: 0; color: #fff; }
+.adm-brand > a:hover { text-decoration: none; color: #fff; }
+.adm-brand .brand-logo { width: 40px; height: 40px; border-radius: 10px; background: #fff; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.adm-brand .brand-logo img { width: 28px; height: 28px; object-fit: contain; }
+.adm-brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; white-space: nowrap; }
+.adm-brand-text strong { font-family: var(--tv-font-head); font-size: 16px; font-weight: 800; color: #fff; }
+.adm-brand-text small { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #A9CFC2; margin-top: 3px; }
+.adm-side-close { display: none; }
+
+/* Danh sach menu: cuon DOC khi man hinh thap, KHONG bao gio cuon ngang */
+.adm-nav {
+    flex: 1 1 auto; min-height: 0;
+    overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
+    padding: var(--s-2) var(--s-3) var(--s-4);
+    scrollbar-width: thin; scrollbar-color: transparent transparent;
+}
+.adm-nav:hover, .adm-nav:focus-within { scrollbar-color: rgba(255, 255, 255, .25) transparent; }
+.adm-nav::-webkit-scrollbar { width: 6px; }
+.adm-nav::-webkit-scrollbar-thumb { background: transparent; border-radius: 3px; }
+.adm-nav:hover::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .25); }
+.adm-nav::-webkit-scrollbar-button { display: none; height: 0; }
+
+.adm-nav-group { margin-top: var(--s-4); }
+.adm-nav-title {
+    margin: 0 0 4px; padding: 0 var(--s-3);
+    font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: #8DBBAD; white-space: nowrap;
+}
+.adm-nav a, .adm-side-foot a {
+    position: relative;
+    display: flex; align-items: center; gap: var(--s-3);
+    min-height: 40px; padding: 0 var(--s-3); margin: 2px 0;
+    border-radius: 9px;
+    font-size: 14px; font-weight: 500; color: #E2EFE9; white-space: nowrap;
+}
+.adm-nav a .ph, .adm-side-foot a .ph { font-size: 20px; color: #A9CFC2; }
+.adm-nav a span, .adm-side-foot a span { overflow: hidden; text-overflow: ellipsis; }
+.adm-nav a:hover, .adm-nav a:focus-visible, .adm-side-foot a:hover { background: rgba(255, 255, 255, .08); color: #fff; text-decoration: none; }
+.adm-nav a.dang { background: rgba(255, 255, 255, .14); color: #fff; font-weight: 600; }
+.adm-nav a.dang::before { content: ""; position: absolute; left: -12px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0; background: var(--tv-accent); }
+.adm-nav a.dang .ph { color: #fff; }
+.adm-nav a:focus-visible, .adm-side-foot a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.adm-side-foot { padding: var(--s-2) var(--s-3) var(--s-3); border-top: 1px solid rgba(255, 255, 255, .1); }
+
+/* Thu gon (desktop): chi con icon, chu hien qua title */
+.sb-thu .adm-side { width: var(--tv-sidebar-w-mini); }
+.sb-thu .adm-brand { justify-content: center; padding-left: 0; padding-right: 0; }
+.sb-thu .adm-brand-text, .sb-thu .adm-nav a span, .sb-thu .adm-side-foot a span { display: none; }
+.sb-thu .adm-nav-title { height: 1px; overflow: hidden; margin: var(--s-2) var(--s-2); padding: 0; background: rgba(255, 255, 255, .12); color: transparent; }
+.sb-thu .adm-nav a, .sb-thu .adm-side-foot a { justify-content: center; padding: 0; }
+
+/* ---------------- Phan chinh ---------------- */
+.adm-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+
+.adm-top {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; align-items: center; gap: var(--s-3);
+    height: var(--tv-topbar-h); padding: 0 var(--s-5);
+    background: #fff; border-bottom: 1px solid var(--tv-border);
+}
+.adm-toggle {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 38px; height: 38px; border-radius: 9px;
+    border: 1px solid var(--tv-border); background: #fff; color: var(--tv-text); cursor: pointer; font-size: 20px;
+}
+.adm-toggle:hover { border-color: var(--tv-primary); color: var(--tv-primary); }
+
+.adm-crumb { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 14px; color: var(--tv-text-2); }
+.adm-crumb .ph { font-size: 12px; color: var(--tv-text-3); }
+.adm-crumb strong { color: var(--tv-text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 0 0 auto; max-width: 100%; }
+.adm-crumb-root, .adm-crumb-group { white-space: nowrap; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.adm-top-right { min-width: 0; }
+.adm-user { flex: 0 1 auto; }
+
+.adm-top-right { display: flex; align-items: center; gap: var(--s-3); margin-left: auto; }
+.adm-user { display: flex; align-items: center; gap: var(--s-2); min-width: 0; }
+.adm-user .chu-cai {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--tv-secondary); color: var(--tv-primary-700);
+    font-family: var(--tv-font-head); font-weight: 700; font-size: 14px;
+}
+.adm-user-text { font-size: 13.5px; font-weight: 500; color: var(--tv-text); max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.adm-content { flex: 1 1 auto; padding: var(--s-6) var(--s-6) var(--s-8); min-width: 0; }
+.adm-content:focus { outline: none; }
+.adm-content > * { max-width: 1480px; }
+
+.adm-overlay { position: fixed; inset: 0; z-index: 45; background: rgba(11, 45, 40, .45); }

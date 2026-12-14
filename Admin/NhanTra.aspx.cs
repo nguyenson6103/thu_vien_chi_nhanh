@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Web.UI.WebControls;
 using WebApp.BLL;
@@ -26,6 +26,17 @@ namespace WebApp.Admin
     /// </summary>
     public partial class NhanTra : BasePage
     {
+        /// <summary>
+        /// Ten chi nhanh nhan tra (da HTML-encode) de hien lai trong khoi ket
+        /// qua. Chi la trinh bay; giu qua ViewState vi KiemChiNhanh chi chay o
+        /// lan mo dau tien.
+        /// </summary>
+        protected string TenChiNhanhLam
+        {
+            get { return Convert.ToString(ViewState["tencn"] ?? "—"); }
+            set { ViewState["tencn"] = value; }
+        }
+
         /// <summary>
         /// Ma ban sao dang tra. Giu trong o an de postback thu hai (bam
         /// "Nhan tra") con biet dang lam viec voi cuon nao.
@@ -99,6 +110,7 @@ namespace WebApp.Admin
             }
 
             ltChiNhanh.Text = Server.HtmlEncode(c.MaSo + " – " + c.TenChiNhanh);
+            TenChiNhanhLam = ltChiNhanh.Text;
             return true;
         }
 
@@ -201,6 +213,10 @@ namespace WebApp.Admin
             btnNhanTra.Enabled = b.TrangThai == 2;
             btnBaoMat.Enabled = b.TrangThai == 1 || b.TrangThai == 2;
 
+            // Phieu va chi nhanh muon: chi co khi tim thay dong dang mo ben duoi.
+            ltSoPhieu.Text = "<span class=\"mo\">—</span>";
+            ltChiNhanhMuon.Text = "<span class=\"mo\">—</span>";
+
             if (b.TrangThai != 2)
             {
                 ltNguoiGiu.Text = "<span class=\"mo\">—</span>";
@@ -233,6 +249,12 @@ namespace WebApp.Admin
                         + "</span>";
                     ltHenTra.Text = HienThi.Ngay(ct.NgayHenTra)
                         + " " + HienThi.NhanTre(ct.SoNgayTre);
+
+                    // Chi la hien them nhung gi phieu vua doc da co san.
+                    ltSoPhieu.Text = "<a class=\"ma-vach dam\" href=\""
+                        + HienThi.Duong("~/Admin/ChiTietPhieu.aspx?id=" + p.MaPhieu) + "\">"
+                        + Server.HtmlEncode(p.SoPhieu) + "</a>";
+                    ltChiNhanhMuon.Text = Server.HtmlEncode(p.TenChiNhanhMuon);
 
                     // Canh bao SE SINH LENH LUAN CHUYEN, truoc khi bam.
                     if (b.MaChiNhanhGoc != ChiNhanhLamViec)

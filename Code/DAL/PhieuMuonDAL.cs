@@ -181,7 +181,9 @@ namespace WebApp.DAL
                 UserID = Convert.ToInt32(r["UserID"]),
                 TenChiNhanhMuon = r["TenChiNhanhMuon"] == DBNull.Value ? null : r["TenChiNhanhMuon"].ToString(),
                 SoQuyen = Convert.ToInt32(r["SoQuyen"]),
-                SoChuaTra = Convert.ToInt32(r["SoChuaTra"])
+                SoChuaTra = Convert.ToInt32(r["SoChuaTra"]),
+                NguoiLap = Convert.ToInt32(r["NguoiLap"]),
+                TenNguoiLap = r["TenNguoiLap"] == DBNull.Value ? null : r["TenNguoiLap"].ToString()
             };
         }
 

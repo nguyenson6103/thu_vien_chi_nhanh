@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Web.UI.WebControls;
 using WebApp.BLL;
 using WebApp.Helpers;
@@ -30,6 +30,8 @@ namespace WebApp.Pages
             rptDatTruoc.DataSource = ds;
             rptDatTruoc.DataBind();
             pnlTrong.Visible = ds.Count == 0;
+            // Trinh bay: an dau bang khi khong co luot dat nao.
+            rptDatTruoc.Visible = ds.Count > 0;
         }
 
         /// <summary>

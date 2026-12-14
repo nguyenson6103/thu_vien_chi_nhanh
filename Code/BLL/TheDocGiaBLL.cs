@@ -61,7 +61,7 @@ namespace WebApp.BLL
             TheDocGiaModel t = TheDocGiaDAL.GetById(maThe);
             if (t == null)
             {
-                thongBao = "Không tìm thấy thẻ đọc giả.";
+                thongBao = "Không tìm thấy thẻ độc giả.";
                 return 0;
             }
 
@@ -81,7 +81,7 @@ namespace WebApp.BLL
             TheDocGiaModel t = TheDocGiaDAL.GetById(maThe);
             if (t == null)
             {
-                thongBao = "Không tìm thấy thẻ đọc giả.";
+                thongBao = "Không tìm thấy thẻ độc giả.";
                 return 0;
             }
 

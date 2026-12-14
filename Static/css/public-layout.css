@@ -1,0 +1,174 @@
+/* =====================================================================
+   public-layout.css - khung khu cong khai: header, menu, drawer di dong,
+   vung noi dung, footer, cac luoi bo cuc chung.
+   Chi Site.master nap tep nay.
+   ===================================================================== */
+.tv-container { width: 100%; max-width: var(--tv-container); margin: 0 auto; padding: 0 var(--s-5); }
+
+/* ---------------- Header ---------------- */
+.site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: #fff;
+    border-bottom: 1px solid var(--tv-border);
+}
+.hdr { display: flex; align-items: center; gap: var(--s-5); min-height: var(--tv-header-h); }
+
+.brand { display: inline-flex; align-items: center; gap: var(--s-3); flex: none; color: var(--tv-text); }
+.brand:hover { text-decoration: none; color: var(--tv-text); }
+.brand-logo {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 12px;
+    background: #fff; border: 1px solid var(--tv-border);
+}
+.brand-logo img { width: 32px; height: 32px; object-fit: contain; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-text strong { font-family: var(--tv-font-head); font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--tv-primary-700); }
+.brand-text small { margin-top: 2px; font-size: 12px; color: var(--tv-text-2); }
+
+/* O tim tren header: input co gian (flex:1, min-width:0), nut theo noi dung */
+.o-tim {
+    position: relative;
+    display: flex; align-items: center;
+    flex: 1 1 320px; max-width: 440px; min-width: 0;
+    height: 42px;
+    padding: 4px 4px 4px 38px;
+    background: var(--tv-surface-2);
+    border: 1px solid var(--tv-border);
+    border-radius: 10px;
+    transition: border-color .15s var(--tv-ease), box-shadow .15s var(--tv-ease), background-color .15s;
+}
+.o-tim:focus-within { background: #fff; border-color: var(--tv-primary); box-shadow: var(--tv-ring); }
+.o-tim > .ph { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 18px; color: var(--tv-text-2); }
+.o-tim input[type="text"] {
+    flex: 1 1 auto; min-width: 0; height: 100%;
+    padding: 0 8px 0 0;
+    border: 0; outline: 0; background: transparent;
+    font-family: var(--tv-font-body); font-size: 14px; color: var(--tv-text);
+    text-overflow: ellipsis;
+}
+.o-tim input::placeholder { color: #7F928A; }
+.btn-tim {
+    flex: none; height: 32px; padding: 0 14px;
+    border: 0; border-radius: 7px;
+    background: var(--tv-primary); color: #fff;
+    font-family: var(--tv-font-body); font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.btn-tim:hover, .btn-tim:focus-visible { background: var(--tv-primary-hover); }
+
+.hdr-menu { display: flex; align-items: center; gap: var(--s-4); margin-left: auto; }
+.hdr-menu-top, .hdr-burger, .hdr-close { display: none; }
+
+.hdr-nav { display: flex; align-items: center; gap: 2px; }
+.hdr-nav a {
+    position: relative;
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 40px; padding: 0 12px; border-radius: 8px;
+    font-size: 14px; font-weight: 600; color: var(--tv-text-2); white-space: nowrap;
+}
+.hdr-nav a .ph { font-size: 17px; }
+.hdr-nav a:hover { background: var(--tv-surface-2); color: var(--tv-text); text-decoration: none; }
+.hdr-nav a.dang { color: var(--tv-primary); background: var(--tv-secondary-2); }
+
+.hdr-actions { display: flex; align-items: center; gap: var(--s-2); }
+.hdr-actions .btn { min-height: 38px; }
+
+/* Menu tai khoan (dropdown) */
+.acc { position: relative; }
+.acc-btn {
+    display: inline-flex; align-items: center; gap: var(--s-2);
+    height: 42px; padding: 0 10px 0 4px;
+    border: 1px solid var(--tv-border); border-radius: var(--r-pill);
+    background: #fff; color: var(--tv-text); cursor: pointer;
+    font-family: var(--tv-font-body); font-size: 14px; font-weight: 600;
+}
+.acc-btn:hover, .acc-btn[aria-expanded="true"] { border-color: var(--tv-primary); }
+.acc-ten { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chu-cai {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--tv-primary); color: #fff;
+    font-family: var(--tv-font-head); font-size: 14px; font-weight: 700;
+}
+.acc-menu {
+    position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
+    width: 260px; padding: var(--s-2);
+    background: #fff; border: 1px solid var(--tv-border); border-radius: 12px;
+    box-shadow: var(--tv-shadow-lg);
+    display: none;
+}
+.acc.mo .acc-menu { display: block; }
+.acc-head { padding: var(--s-2) var(--s-2) var(--s-3); border-bottom: 1px solid var(--tv-border); margin-bottom: var(--s-1); }
+.acc-head:not(:has(*)) { display: none; }
+.acc-group { margin: var(--s-2) var(--s-2) 2px; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--tv-text-3); }
+.acc-menu a {
+    display: flex; align-items: center; gap: var(--s-2);
+    padding: 8px var(--s-2); border-radius: 8px;
+    font-size: 14px; font-weight: 500; color: var(--tv-text);
+}
+.acc-menu a .ph { font-size: 18px; color: var(--tv-text-2); }
+.acc-menu a:hover, .acc-menu a:focus-visible { background: var(--tv-surface-2); text-decoration: none; }
+.acc-menu a.dang { color: var(--tv-primary); background: var(--tv-secondary-2); }
+.acc-menu a.acc-nv { margin-top: var(--s-1); background: var(--tv-secondary-2); color: var(--tv-primary-700); font-weight: 600; }
+.acc-menu a.acc-out { margin-top: var(--s-1); border-top: 1px solid var(--tv-border); border-radius: 0 0 8px 8px; color: var(--tv-danger); }
+.acc-menu a.acc-out .ph { color: var(--tv-danger); }
+
+/* Lop phu nam DUOI header (z 50) de drawer trong header noi len tren no */
+.hdr-overlay { position: fixed; inset: 0; z-index: 45; background: rgba(11, 45, 40, .45); }
+
+/* ---------------- Noi dung ---------------- */
+.site-main { min-height: calc(100vh - var(--tv-header-h) - 220px); padding: var(--s-6) 0 var(--s-8); }
+.site-main:focus { outline: none; }
+/* Trang cu chua boc .tv-container: van giu le hai ben */
+.site-main > :not(.full-bleed):not(.tv-container):not(.hero):not(.band) {
+    max-width: var(--tv-container); margin-left: auto; margin-right: auto; padding-left: var(--s-5); padding-right: var(--s-5);
+}
+.full-bleed { width: 100%; }
+.site-main > .full-bleed:first-child, .site-main > .hero:first-child { margin-top: calc(-1 * var(--s-6)); }
+
+/* Dau trang con: breadcrumb + tieu de + mo ta */
+.page-head { margin-bottom: var(--s-6); }
+.page-head h1 { margin-bottom: var(--s-2); }
+.page-head .lead { margin: 0; }
+.page-head-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-4); }
+
+.duong-dan, .crumb {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    margin: 0 0 var(--s-3);
+    font-size: 13px; color: var(--tv-text-2);
+}
+.duong-dan a, .crumb a { color: var(--tv-text-2); }
+.duong-dan a:hover, .crumb a:hover { color: var(--tv-primary); }
+.crumb .ph { font-size: 12px; color: var(--tv-text-3); }
+
+/* Luoi bo cuc chung (ten cu van dung duoc) */
+.hai-cot { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--s-6); align-items: start; }
+.luoi { display: grid; gap: var(--s-4); }
+.luoi-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.luoi-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.luoi-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.section { padding: var(--s-7) 0 0; }
+.section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-5); }
+.section-head h2 { margin: 0; }
+.section-head p { margin: 4px 0 0; color: var(--tv-text-2); }
+.link-more { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; }
+
+/* ---------------- Footer ---------------- */
+.site-footer { background: var(--tv-primary-900); color: #C4D6CF; font-size: 14px; }
+.foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--s-6); padding-top: var(--s-7); padding-bottom: var(--s-6); }
+.foot-brand p { margin: var(--s-3) 0 0; max-width: 40ch; }
+.foot-note { color: #93ADA4; font-size: 13px; }
+.brand-light .brand-logo { border-color: transparent; }
+.brand-light .brand-text strong { color: #fff; }
+.brand-light .brand-text small { color: #93ADA4; }
+.foot-col { display: flex; flex-direction: column; gap: 8px; }
+.foot-col h2 { margin: 0 0 4px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
+.foot-col a { color: #C4D6CF; }
+.foot-col a:hover { color: #fff; }
+.foot-col p a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.foot-bottom {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3);
+    padding-top: var(--s-4); padding-bottom: var(--s-4);
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    font-size: 13px; color: #93ADA4;
+}
+.foot-tag { display: inline-flex; align-items: center; gap: 6px; color: #DDEDE5; }

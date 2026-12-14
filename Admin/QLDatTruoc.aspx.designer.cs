@@ -61,5 +61,11 @@ namespace WebApp.Admin
 
         /// <summary>Control ltPhanTrang.</summary>
         protected global::System.Web.UI.WebControls.Literal ltPhanTrang;
+
+        /// <summary>Control phSanSang.</summary>
+        protected global::System.Web.UI.WebControls.PlaceHolder phSanSang;
+
+        /// <summary>Control rptSanSang.</summary>
+        protected global::System.Web.UI.WebControls.Repeater rptSanSang;
     }
 }

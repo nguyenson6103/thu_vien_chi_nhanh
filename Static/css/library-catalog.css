@@ -1,0 +1,162 @@
+/* =====================================================================
+   library-catalog.css - Tra cuu tai lieu (Pages/TraCuu.aspx).
+   Moi quy tac nam duoi .pg-tracuu. Bo cuc: o tim tren cung, cot loc ben
+   trai (260px), ket qua ben phai. Cuoi tep: diem ngat rieng cua trang.
+   ===================================================================== */
+
+.pg-tracuu .page-head { margin-bottom: var(--s-5); }
+
+/* ---------------- O tim lon ---------------- */
+.pg-tracuu .tc-tim {
+    position: relative;
+    display: flex; align-items: center; gap: var(--s-2);
+    padding: 6px 6px 6px 48px;
+    margin-bottom: var(--s-5);
+    background: #fff;
+    border: 1px solid var(--tv-border-strong);
+    border-radius: 12px;
+    box-shadow: var(--tv-shadow-sm);
+    transition: border-color .15s var(--tv-ease), box-shadow .15s var(--tv-ease);
+}
+.pg-tracuu .tc-tim:focus-within { border-color: var(--tv-primary); box-shadow: var(--tv-ring); }
+.pg-tracuu .tc-tim > .ph {
+    position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+    font-size: 21px; color: var(--tv-text-2);
+}
+.pg-tracuu .tc-tim input[type="text"] {
+    flex: 1 1 auto; min-width: 0; height: 44px;
+    border: 0; outline: 0; background: transparent;
+    font-family: var(--tv-font-body); font-size: 16px; color: var(--tv-text);
+    text-overflow: ellipsis;
+}
+.pg-tracuu .tc-tim input::placeholder { color: #82958D; }
+.pg-tracuu .tc-tim .btn { flex: none; min-height: 44px; padding: 0 var(--s-5); border-radius: 9px; }
+
+/* ---------------- Bo cuc hai cot ---------------- */
+.pg-tracuu .tc-bocuc {
+    display: grid; grid-template-columns: 260px minmax(0, 1fr);
+    gap: var(--s-6); align-items: start;
+}
+
+/* ---------------- Cot loc ---------------- */
+.pg-tracuu .tc-loc {
+    position: sticky; top: calc(var(--tv-header-h) + var(--s-4));
+    background: #fff; border: 1px solid var(--tv-border); border-radius: var(--r-card);
+}
+.pg-tracuu .tc-loc-than { padding: var(--s-5); }
+.pg-tracuu .tc-loc-tieude {
+    display: flex; align-items: center; gap: var(--s-2);
+    margin: 0 0 var(--s-4); font-size: 15px;
+}
+.pg-tracuu .tc-loc .o-nhom .goi-y { font-size: 12.5px; line-height: 1.45; }
+.pg-tracuu .tc-tich {
+    padding: var(--s-3);
+    margin-bottom: var(--s-4);
+    background: var(--tv-surface-2); border-radius: 10px;
+    font-size: 14px; line-height: 1.4;
+}
+.pg-tracuu .tc-tich label { margin-left: 6px; cursor: pointer; }
+.pg-tracuu .tc-tich input { vertical-align: -3px; }
+.pg-tracuu .tc-loc-nut-hang { display: flex; gap: var(--s-2); }
+.pg-tracuu .tc-loc-nut-hang .btn { flex: 1 1 0; }
+
+/* Nut mo bo loc - chi hien tren man hinh hep */
+.pg-tracuu .tc-loc-nut {
+    display: none;
+    width: 100%; align-items: center; gap: var(--s-2);
+    padding: 0 var(--s-4); min-height: 48px;
+    border: 0; background: transparent; border-radius: var(--r-card);
+    font-family: var(--tv-font-body); font-size: 15px; font-weight: 600; color: var(--tv-text);
+    cursor: pointer;
+}
+.pg-tracuu .tc-loc-nut .ph-funnel-simple { color: var(--tv-primary); font-size: 19px; }
+.pg-tracuu .tc-loc-mui { margin-left: auto; color: var(--tv-text-2); transition: transform .2s var(--tv-ease); }
+.pg-tracuu .tc-loc.mo .tc-loc-mui { transform: rotate(180deg); }
+
+/* ---------------- Ket qua ---------------- */
+.pg-tracuu .tc-kq-dau {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);
+    margin-bottom: var(--s-4); min-height: 40px;
+}
+.pg-tracuu .tc-tong { margin: 0; font-family: var(--tv-font-body); font-size: 14.5px; font-weight: 600; color: var(--tv-text-2); letter-spacing: 0; }
+
+.pg-tracuu .tc-che-do {
+    display: inline-flex; padding: 3px; gap: 2px;
+    background: #fff; border: 1px solid var(--tv-border); border-radius: 10px;
+}
+.pg-tracuu .tc-che-do-nut {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 32px; padding: 0;
+    border: 0; border-radius: 7px; background: transparent;
+    color: var(--tv-text-2); font-size: 18px; cursor: pointer;
+}
+.pg-tracuu .tc-che-do-nut:hover { color: var(--tv-primary); background: var(--tv-surface-2); }
+.pg-tracuu .tc-che-do-nut[aria-pressed="true"] { background: var(--tv-secondary); color: var(--tv-primary-700); }
+
+/* Luoi the sach */
+.pg-tracuu .tc-luoi {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s-6) var(--s-5);
+}
+.pg-tracuu .tc-the .bia { max-width: 100%; }
+.pg-tracuu .tc-the .book-foot { justify-content: space-between; }
+.pg-tracuu .tc-xem { display: none; }
+
+/* Dang danh sach: moi tai lieu mot hang ngang */
+.pg-tracuu .tc-luoi.dang-ds { grid-template-columns: minmax(0, 1fr); gap: 0; background: #fff; border: 1px solid var(--tv-border); border-radius: var(--r-card); }
+.pg-tracuu .dang-ds .tc-the {
+    display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: var(--s-4);
+    padding: var(--s-3) var(--s-4);
+}
+.pg-tracuu .dang-ds .tc-the + .tc-the { border-top: 1px solid var(--tv-border); }
+.pg-tracuu .dang-ds .tc-the:hover { background: #FAFCFB; }
+.pg-tracuu .dang-ds .tc-the:hover .bia { transform: none; }
+.pg-tracuu .dang-ds .bia { border-radius: 5px; }
+.pg-tracuu .dang-ds .bia-chu { padding: 10% 8% 8% 12%; }
+.pg-tracuu .dang-ds .bia-loai, .pg-tracuu .dang-ds .bia-tg { display: none; }
+.pg-tracuu .dang-ds .bia-ten { font-size: 9px; -webkit-line-clamp: 4; line-clamp: 4; }
+.pg-tracuu .dang-ds .book-body {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-4); row-gap: 2px;
+    align-items: center;
+}
+.pg-tracuu .dang-ds .book-loai, .pg-tracuu .dang-ds .book-ten, .pg-tracuu .dang-ds .book-tg { grid-column: 1; }
+.pg-tracuu .dang-ds .book-ten { -webkit-line-clamp: 1; line-clamp: 1; font-size: 15.5px; }
+.pg-tracuu .dang-ds .book-foot {
+    grid-column: 2; grid-row: 1 / span 3;
+    flex-direction: column; align-items: flex-end; gap: var(--s-2); margin: 0;
+}
+.pg-tracuu .dang-ds .tc-xem {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 13px; font-weight: 600; color: var(--tv-primary);
+}
+
+.pg-tracuu .tc-luoi:empty, .pg-tracuu .tc-kq-dau:has(+ .tc-luoi:empty) .tc-che-do { display: none; }
+.pg-tracuu .trong { padding: var(--s-7) var(--s-5); }
+.pg-tracuu .trong span { max-width: 52ch; }
+.pg-tracuu .phan-trang { justify-content: center; margin-top: var(--s-6); }
+.pg-tracuu .phan-trang:empty { display: none; }
+
+/* ---------------- Diem ngat ---------------- */
+@media (max-width: 1279px) {
+    .pg-tracuu .tc-bocuc { grid-template-columns: 240px minmax(0, 1fr); gap: var(--s-5); }
+    .pg-tracuu .tc-luoi { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5) var(--s-4); }
+}
+@media (max-width: 860px) {
+    .pg-tracuu .tc-bocuc { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+    .pg-tracuu .tc-loc { position: static; }
+    .pg-tracuu .tc-loc-nut { display: flex; }
+    .pg-tracuu .tc-loc-than { display: none; padding: 0 var(--s-4) var(--s-4); }
+    .pg-tracuu .tc-loc.mo .tc-loc-than { display: block; }
+    .pg-tracuu .tc-loc-tieude { display: none; }
+}
+@media (max-width: 768px) {
+    .pg-tracuu .tc-tim { padding: 5px 5px 5px 42px; margin-bottom: var(--s-4); }
+    .pg-tracuu .tc-tim > .ph { left: 14px; font-size: 19px; }
+    .pg-tracuu .tc-tim input[type="text"] { height: 42px; font-size: 15px; }
+    .pg-tracuu .tc-tim .btn { min-height: 42px; padding: 0 var(--s-4); }
+    .pg-tracuu .tc-luoi { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-3); }
+    .pg-tracuu .dang-ds .tc-the { grid-template-columns: 52px minmax(0, 1fr); gap: var(--s-3); padding: var(--s-3); }
+    .pg-tracuu .dang-ds .book-body { grid-template-columns: minmax(0, 1fr); }
+    .pg-tracuu .dang-ds .book-foot { grid-column: 1; grid-row: auto; flex-direction: row; align-items: center; margin-top: 4px; }
+    .pg-tracuu .dang-ds .tc-xem { display: none; }
+}

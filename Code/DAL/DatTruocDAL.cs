@@ -67,7 +67,21 @@ namespace WebApp.DAL
                    ? 0 : Convert.ToInt32(o);
         }
 
-        public static int Huy(int maDatTruoc, int? maThe, out string thongBao)
+        /// <summary>
+        /// Doc mot luot dat truoc theo ma. Dung de kiem quyen (chu the, chi
+        /// nhanh den lay) truoc khi cho phep huy hoac cac thao tac ghi khac.
+        /// </summary>
+        public static DatTruocModel GetById(int maDatTruoc)
+        {
+            DataTable dt = DBConnection.ExecuteDataTable(
+                "sp_DatTruoc_GetById", CommandType.StoredProcedure,
+                DBConnection.Param("@MaDatTruoc", maDatTruoc)
+            );
+
+            return dt.Rows.Count == 0 ? null : Map_GetById(dt.Rows[0]);
+        }
+
+        public static int Huy(int maDatTruoc, int? maThe, int? chiNhanhThuThu, out string thongBao)
         {
             SqlParameter pThongBao = DBConnection.OutputParam("@ThongBao", SqlDbType.NVarChar, 300);
 
@@ -75,6 +89,7 @@ namespace WebApp.DAL
                 "sp_DatTruoc_Huy", CommandType.StoredProcedure,
                 DBConnection.Param("@MaDatTruoc", maDatTruoc),
                 DBConnection.Param("@MaThe", maThe),
+                DBConnection.Param("@ChiNhanhThuThu", chiNhanhThuThu),
                 pThongBao
             );
 
@@ -100,6 +115,22 @@ namespace WebApp.DAL
 
             return o == null || o == DBNull.Value
                    ? 0 : Convert.ToInt32(o);
+        }
+
+        /// <summary>Doi mot dong ket qua cua GetById thanh DatTruocModel.</summary>
+        private static DatTruocModel Map_GetById(DataRow r)
+        {
+            return new DatTruocModel
+            {
+                MaDatTruoc = Convert.ToInt32(r["MaDatTruoc"]),
+                MaTaiLieu = Convert.ToInt32(r["MaTaiLieu"]),
+                MaThe = Convert.ToInt32(r["MaThe"]),
+                ChiNhanhLay = Convert.ToInt32(r["ChiNhanhLay"]),
+                NgayDat = Convert.ToDateTime(r["NgayDat"]),
+                NgayHetHieuLuc = Convert.ToDateTime(r["NgayHetHieuLuc"]),
+                TrangThai = Convert.ToByte(r["TrangThai"]),
+                MaPhieu = Convert.ToInt32(r["MaPhieu"])
+            };
         }
 
         /// <summary>Doi mot dong ket qua cua GetTheoThe thanh DatTruocModel.</summary>
@@ -138,6 +169,9 @@ namespace WebApp.DAL
                 NgayHetHieuLuc = Convert.ToDateTime(r["NgayHetHieuLuc"]),
                 TrangThai = Convert.ToByte(r["TrangThai"]),
                 TieuDe = r["TieuDe"] == DBNull.Value ? null : r["TieuDe"].ToString(),
+                TacGia = r["TacGia"] == DBNull.Value ? null : r["TacGia"].ToString(),
+                AnhBia = r["AnhBia"] == DBNull.Value ? null : r["AnhBia"].ToString(),
+                ViTri = Convert.ToInt32(r["ViTri"]),
                 SoThe = r["SoThe"] == DBNull.Value ? null : r["SoThe"].ToString(),
                 TenDocGia = r["TenDocGia"] == DBNull.Value ? null : r["TenDocGia"].ToString(),
                 Email = r["Email"] == DBNull.Value ? null : r["Email"].ToString(),

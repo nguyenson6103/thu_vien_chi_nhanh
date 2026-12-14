@@ -52,5 +52,7 @@ namespace WebApp.MasterPages
 
         /// <summary>Control MainContent.</summary>
         protected global::System.Web.UI.WebControls.ContentPlaceHolder MainContent;
+
+        protected global::System.Web.UI.WebControls.ContentPlaceHolder CuoiTrang;
     }
 }

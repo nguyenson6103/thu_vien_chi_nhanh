@@ -269,7 +269,7 @@ BEGIN
 
     IF EXISTS (SELECT 1 FROM tblTheDocGia WHERE MaChiNhanhCap = @MaChiNhanh)
     BEGIN
-        SET @ThongBao = N'Chi nhánh này đã cấp thẻ đọc giả, không xoá được.';
+        SET @ThongBao = N'Chi nhánh này đã cấp thẻ độc giả, không xoá được.';
         SELECT 0; RETURN;
     END
 
@@ -371,7 +371,7 @@ BEGIN
         SELECT 0; RETURN;
     END CATCH
 
-    SET @ThongBao = N'Đã tạo tài khoản và cấp thẻ đọc giả.';
+    SET @ThongBao = N'Đã tạo tài khoản và cấp thẻ độc giả.';
     SELECT @ma;
 END
 GO
@@ -489,7 +489,7 @@ BEGIN
     SELECT @TongSo = COUNT(*)
     FROM   tblUser AS u
     WHERE  (@TuKhoa IS NULL OR u.Username LIKE N'%' + @TuKhoa + N'%'
-                            OR u.HoTen    LIKE N'%' + @TuKhoa + N'%'
+                            OR u.HoTen COLLATE Latin1_General_100_CI_AI LIKE N'%' + @TuKhoa + N'%'
                             OR u.Email    LIKE N'%' + @TuKhoa + N'%')
       AND  (@VaiTro IS NULL OR u.VaiTro = @VaiTro)
       AND  (@MaChiNhanh IS NULL OR u.MaChiNhanh = @MaChiNhanh);
@@ -502,7 +502,7 @@ BEGIN
            LEFT JOIN tblChiNhanh  AS cn ON cn.MaChiNhanh = u.MaChiNhanh
            LEFT JOIN tblTheDocGia AS td ON td.UserID = u.UserID
     WHERE  (@TuKhoa IS NULL OR u.Username LIKE N'%' + @TuKhoa + N'%'
-                            OR u.HoTen    LIKE N'%' + @TuKhoa + N'%'
+                            OR u.HoTen COLLATE Latin1_General_100_CI_AI LIKE N'%' + @TuKhoa + N'%'
                             OR u.Email    LIKE N'%' + @TuKhoa + N'%')
       AND  (@VaiTro IS NULL OR u.VaiTro = @VaiTro)
       AND  (@MaChiNhanh IS NULL OR u.MaChiNhanh = @MaChiNhanh)
@@ -735,7 +735,7 @@ BEGIN
                  INNER JOIN tblPhieuMuon AS pm ON pm.MaThe = td.MaThe
         WHERE  td.UserID = @UserID)
     BEGIN
-        SET @ThongBao = N'Đọc giả này đã có phiếu mượn nên không xoá được. Hãy khoá tài khoản hoặc khoá thẻ.';
+        SET @ThongBao = N'Độc giả này đã có phiếu mượn nên không xoá được. Hãy khoá tài khoản hoặc khoá thẻ.';
         SELECT 0; RETURN;
     END
 
@@ -744,7 +744,7 @@ BEGIN
                  INNER JOIN tblDatTruoc AS dt ON dt.MaThe = td.MaThe
         WHERE  td.UserID = @UserID)
     BEGIN
-        SET @ThongBao = N'Đọc giả này đã có lượt đặt trước nên không xoá được.';
+        SET @ThongBao = N'Độc giả này đã có lượt đặt trước nên không xoá được.';
         SELECT 0; RETURN;
     END
 
@@ -832,7 +832,7 @@ BEGIN
     SELECT @TongSo = COUNT(*)
     FROM   tblTheDocGia AS td INNER JOIN tblUser AS u ON u.UserID = td.UserID
     WHERE  (@TuKhoa IS NULL OR td.SoThe LIKE '%' + @TuKhoa + '%'
-                            OR u.HoTen  LIKE N'%' + @TuKhoa + N'%')
+                            OR u.HoTen COLLATE Latin1_General_100_CI_AI LIKE N'%' + @TuKhoa + N'%')
       AND  (@MaChiNhanh IS NULL OR td.MaChiNhanhCap = @MaChiNhanh)
       AND  (@TrangThai  IS NULL OR td.TrangThai = @TrangThai);
 
@@ -846,7 +846,7 @@ BEGIN
            INNER JOIN tblUser     AS u  ON u.UserID = td.UserID
            INNER JOIN tblChiNhanh AS cn ON cn.MaChiNhanh = td.MaChiNhanhCap
     WHERE  (@TuKhoa IS NULL OR td.SoThe LIKE '%' + @TuKhoa + '%'
-                            OR u.HoTen  LIKE N'%' + @TuKhoa + N'%')
+                            OR u.HoTen COLLATE Latin1_General_100_CI_AI LIKE N'%' + @TuKhoa + N'%')
       AND  (@MaChiNhanh IS NULL OR td.MaChiNhanhCap = @MaChiNhanh)
       AND  (@TrangThai  IS NULL OR td.TrangThai = @TrangThai)
     ORDER BY td.MaThe DESC
@@ -1245,6 +1245,9 @@ GO
    phan do KHONG duoc cai mac dinh cung SQL Server, nen script se khong chay
    duoc tren may cham bai. Voi quy mo mot bai tap lon thi quet vai nghin dong
    la chap nhan duoc; voi quy mo that thi day la cho phai doi truoc tien. */
+/* Tim kiem KHONG PHAN BIET DAU: cac cot chu tieng Viet duoc so sanh voi
+   COLLATE Latin1_General_100_CI_AI, nen "lap trinh" khop "Lập trình" va
+   "dai cuong" khop "Đại cương". Ap dung cho moi o tim theo ten / tieu de. */
 CREATE PROCEDURE sp_TaiLieu_TraCuu
     @TuKhoa      NVARCHAR(200) = NULL,
     @MaLoai      INT           = NULL,
@@ -1279,9 +1282,9 @@ BEGIN
     FROM   tblTaiLieu AS tl
            LEFT JOIN @ke AS k ON k.MaTaiLieu = tl.MaTaiLieu
     WHERE  tl.KichHoat = 1
-      AND  (@TuKhoa  IS NULL OR tl.TieuDe     LIKE N'%' + @TuKhoa + N'%'
-                             OR tl.TacGia     LIKE N'%' + @TuKhoa + N'%'
-                             OR tl.NhaXuatBan LIKE N'%' + @TuKhoa + N'%'
+      AND  (@TuKhoa  IS NULL OR tl.TieuDe COLLATE Latin1_General_100_CI_AI LIKE N'%' + @TuKhoa + N'%'
+                             OR tl.TacGia COLLATE Latin1_General_100_CI_AI LIKE N'%' + @TuKhoa + N'%'
+                             OR tl.NhaXuatBan COLLATE Latin1_General_100_CI_AI LIKE N'%' + @TuKhoa + N'%'
                              OR tl.MaISBN     LIKE '%'  + @TuKhoa + '%')
       AND  (@MaLoai  IS NULL OR tl.MaLoai  = @MaLoai)
       AND  (@MaChuDe IS NULL OR tl.MaChuDe = @MaChuDe)
@@ -1302,9 +1305,9 @@ BEGIN
            LEFT  JOIN tblChuDe       AS cd ON cd.MaChuDe = tl.MaChuDe
            LEFT  JOIN @ke            AS k  ON k.MaTaiLieu = tl.MaTaiLieu
     WHERE  tl.KichHoat = 1
-      AND  (@TuKhoa  IS NULL OR tl.TieuDe     LIKE N'%' + @TuKhoa + N'%'
-                             OR tl.TacGia     LIKE N'%' + @TuKhoa + N'%'
-                             OR tl.NhaXuatBan LIKE N'%' + @TuKhoa + N'%'
+      AND  (@TuKhoa  IS NULL OR tl.TieuDe COLLATE Latin1_General_100_CI_AI LIKE N'%' + @TuKhoa + N'%'
+                             OR tl.TacGia COLLATE Latin1_General_100_CI_AI LIKE N'%' + @TuKhoa + N'%'
+                             OR tl.NhaXuatBan COLLATE Latin1_General_100_CI_AI LIKE N'%' + @TuKhoa + N'%'
                              OR tl.MaISBN     LIKE '%'  + @TuKhoa + '%')
       AND  (@MaLoai  IS NULL OR tl.MaLoai  = @MaLoai)
       AND  (@MaChuDe IS NULL OR tl.MaChuDe = @MaChuDe)
@@ -1332,8 +1335,8 @@ BEGIN
 
     SELECT @TongSo = COUNT(*)
     FROM   tblTaiLieu AS tl
-    WHERE  (@TuKhoa  IS NULL OR tl.TieuDe LIKE N'%' + @TuKhoa + N'%'
-                             OR tl.TacGia LIKE N'%' + @TuKhoa + N'%'
+    WHERE  (@TuKhoa  IS NULL OR tl.TieuDe COLLATE Latin1_General_100_CI_AI LIKE N'%' + @TuKhoa + N'%'
+                             OR tl.TacGia COLLATE Latin1_General_100_CI_AI LIKE N'%' + @TuKhoa + N'%'
                              OR tl.MaISBN LIKE '%'  + @TuKhoa + '%')
       AND  (@MaLoai  IS NULL OR tl.MaLoai  = @MaLoai)
       AND  (@MaChuDe IS NULL OR tl.MaChuDe = @MaChuDe);
@@ -1349,8 +1352,8 @@ BEGIN
     FROM   tblTaiLieu AS tl
            INNER JOIN tblLoaiTaiLieu AS lt ON lt.MaLoai = tl.MaLoai
            LEFT  JOIN tblChuDe       AS cd ON cd.MaChuDe = tl.MaChuDe
-    WHERE  (@TuKhoa  IS NULL OR tl.TieuDe LIKE N'%' + @TuKhoa + N'%'
-                             OR tl.TacGia LIKE N'%' + @TuKhoa + N'%'
+    WHERE  (@TuKhoa  IS NULL OR tl.TieuDe COLLATE Latin1_General_100_CI_AI LIKE N'%' + @TuKhoa + N'%'
+                             OR tl.TacGia COLLATE Latin1_General_100_CI_AI LIKE N'%' + @TuKhoa + N'%'
                              OR tl.MaISBN LIKE '%'  + @TuKhoa + '%')
       AND  (@MaLoai  IS NULL OR tl.MaLoai  = @MaLoai)
       AND  (@MaChuDe IS NULL OR tl.MaChuDe = @MaChuDe)
@@ -1597,7 +1600,7 @@ BEGIN
     SELECT @TongSo = COUNT(*)
     FROM   vw_BanSaoDayDu AS v
     WHERE  (@TuKhoa IS NULL OR v.MaVach LIKE '%' + @TuKhoa + '%'
-                            OR v.TieuDe LIKE N'%' + @TuKhoa + N'%')
+                            OR v.TieuDe COLLATE Latin1_General_100_CI_AI LIKE N'%' + @TuKhoa + N'%')
       AND  (@MaChiNhanh IS NULL OR v.MaChiNhanhHienTai = @MaChiNhanh)
       AND  (@TrangThai  IS NULL OR v.TrangThai = @TrangThai);
 
@@ -1611,7 +1614,7 @@ BEGIN
            ISNULL(v.TinhTrang, N'') AS TinhTrang
     FROM   vw_BanSaoDayDu AS v
     WHERE  (@TuKhoa IS NULL OR v.MaVach LIKE '%' + @TuKhoa + '%'
-                            OR v.TieuDe LIKE N'%' + @TuKhoa + N'%')
+                            OR v.TieuDe COLLATE Latin1_General_100_CI_AI LIKE N'%' + @TuKhoa + N'%')
       AND  (@MaChiNhanh IS NULL OR v.MaChiNhanhHienTai = @MaChiNhanh)
       AND  (@TrangThai  IS NULL OR v.TrangThai = @TrangThai)
     ORDER BY v.MaVach
@@ -1867,7 +1870,7 @@ BEGIN
     /* --- (1) The phai con hieu luc --- */
     IF dbo.fn_TheConHieuLuc(@MaThe) = 0
     BEGIN
-        SET @ThongBao = N'Thẻ đọc giả không còn hiệu lực (hết hạn hoặc đang bị khoá).';
+        SET @ThongBao = N'Thẻ độc giả không còn hiệu lực (hết hạn hoặc đang bị khoá).';
         SELECT 0; RETURN;
     END
 
@@ -1877,7 +1880,7 @@ BEGIN
                  INNER JOIN tblUser AS u ON u.UserID = td.UserID
         WHERE  td.MaThe = @MaThe AND u.KichHoat = 1)
     BEGIN
-        SET @ThongBao = N'Tài khoản của đọc giả này đang bị khoá.';
+        SET @ThongBao = N'Tài khoản của độc giả này đang bị khoá.';
         SELECT 0; RETURN;
     END
 
@@ -1892,7 +1895,7 @@ BEGIN
     /* --- (4) Khong duoc con sach qua han --- */
     IF EXISTS (SELECT 1 FROM vw_SachQuaHan WHERE MaThe = @MaThe)
     BEGIN
-        SET @ThongBao = N'Đọc giả đang có tài liệu quá hạn, phải trả trước khi mượn tiếp.';
+        SET @ThongBao = N'Độc giả đang có tài liệu quá hạn, phải trả trước khi mượn tiếp.';
         SELECT 0; RETURN;
     END
 
@@ -1969,6 +1972,43 @@ BEGIN
 
     BEGIN TRY
         BEGIN TRANSACTION;
+
+        /* KHOA roi KIEM LAI (5) va (7) NGAY TRONG transaction.
+           Hai kiem tra do duoc lam truoc BEGIN TRANSACTION nen chi la ban doc
+           "lac quan": hai thu thu cung cho muon mot ban sao, hoac mot doc gia
+           muon o hai quay cung luc, deu thay "con sach / chua day han muc" va
+           cung qua. UPDLOCK + HOLDLOCK buoc nguoi den sau phai doi nguoi den
+           truoc xong, roi doc lai thay ban sao da cho muon hoac han muc da day.
+           Luon khoa the doc gia truoc roi moi khoa cac ban sao, de giam nguy
+           co deadlock giua hai giao dich chong len nhau. */
+        DECLARE @khoaThe INT =
+            (SELECT MaThe FROM tblTheDocGia WITH (UPDLOCK, HOLDLOCK)
+              WHERE MaThe = @MaThe);
+        DECLARE @khoaBanSao INT =
+            (SELECT COUNT(*) FROM tblBanSao WITH (UPDLOCK, HOLDLOCK)
+              WHERE MaBanSao IN (SELECT MaBanSao FROM @bs));
+
+        SET @maSai = NULL;
+
+        SELECT TOP 1 @maSai = v.MaVach
+        FROM   @bs AS b
+               INNER JOIN dbo.fn_ViTriBanSao() AS v ON v.MaBanSao = b.MaBanSao
+        WHERE  v.ChoMuonDuoc = 0 OR v.MaChiNhanhHienTai <> @ChiNhanhMuon;
+
+        IF @maSai IS NOT NULL
+        BEGIN
+            ROLLBACK TRANSACTION;
+            SET @ThongBao = N'Bản sao ' + @maSai
+                + N' vừa được người khác mượn hoặc không còn trên kệ tại chi nhánh này.';
+            SELECT 0; RETURN;
+        END
+
+        IF dbo.fn_SoSachDangMuon(@MaThe) + @soQuyen > @hanMuc
+        BEGIN
+            ROLLBACK TRANSACTION;
+            SET @ThongBao = N'Vượt hạn mức mượn: có thao tác mượn khác vừa được ghi nhận. Vui lòng tải lại.';
+            SELECT 0; RETURN;
+        END
 
         /* So phieu sinh theo ngay + so thu tu trong ngay, de doc ra la biet
            phieu lap hom nao.
@@ -2119,6 +2159,24 @@ BEGIN
     BEGIN TRY
         BEGIN TRANSACTION;
 
+        /* Doc lai trang thai dong chi tiet TRONG transaction, co khoa -
+           tranh TOCTOU: bien @tt o tren doc truoc BEGIN TRANSACTION, nen hai
+           thu thu cung nhan tra mot dong (hoac dong vua duoc bao mat / nhan
+           tra o quay khac) deu cung thay trang thai cu va cung qua duoc kiem
+           tra dau ham. UPDLOCK + HOLDLOCK buoc nguoi den sau phai doi nguoi
+           den truoc commit/rollback xong roi moi doc lai. */
+        DECLARE @ttLai TINYINT;
+        SELECT @ttLai = TrangThai
+        FROM   tblChiTietMuon WITH (UPDLOCK, HOLDLOCK)
+        WHERE  MaChiTiet = @MaChiTiet;
+
+        IF @ttLai IS NULL OR @ttLai <> 1
+        BEGIN
+            ROLLBACK TRANSACTION;
+            SET @ThongBao = N'Dòng mượn vừa được cập nhật (đã nhận trả hoặc báo mất trước đó). Vui lòng tải lại trang.';
+            SELECT 0; RETURN;
+        END
+
         /* (1) Dong dong chi tiet - GHI RO TRA O DAU.
            Rang buoc CK_tblCTM_DaTra bat buoc ca NgayTra va ChiNhanhTra: thieu
            chi nhanh nhan tra thi mat dung cai thong tin ma de tai nay xoay
@@ -2187,10 +2245,18 @@ CREATE PROCEDURE sp_PhieuMuon_GetById
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT MaPhieu, SoPhieu, MaThe, ChiNhanhMuon, NgayMuon, NgayHenTra,
-           TrangThai, ISNULL(GhiChu, N'') AS GhiChu,
-           SoThe, TenDocGia, UserID, TenChiNhanhMuon, SoQuyen, SoChuaTra
-    FROM   vw_PhieuMuonDayDu WHERE MaPhieu = @MaPhieu;
+    /* NguoiLap = thu thu lap phieu (0 khi doc gia tu dang ky tren web).
+       UserID trong khung nhin la tai khoan CUA DOC GIA - khong dung no de
+       in ten nguoi ky ben thu thu. */
+    SELECT p.MaPhieu, p.SoPhieu, p.MaThe, p.ChiNhanhMuon, p.NgayMuon, p.NgayHenTra,
+           p.TrangThai, ISNULL(p.GhiChu, N'') AS GhiChu,
+           p.SoThe, p.TenDocGia, p.UserID, p.TenChiNhanhMuon, p.SoQuyen, p.SoChuaTra,
+           ISNULL(pm.NguoiLap, 0)  AS NguoiLap,
+           ISNULL(nl.HoTen, N'')   AS TenNguoiLap
+    FROM   vw_PhieuMuonDayDu AS p
+           INNER JOIN tblPhieuMuon AS pm ON pm.MaPhieu = p.MaPhieu
+           LEFT  JOIN tblUser      AS nl ON nl.UserID = pm.NguoiLap
+    WHERE  p.MaPhieu = @MaPhieu;
 END
 GO
 
@@ -2249,7 +2315,7 @@ BEGIN
     FROM   vw_PhieuMuonDayDu AS p
     WHERE  (@TuKhoa IS NULL OR p.SoPhieu   LIKE '%' + @TuKhoa + '%'
                             OR p.SoThe     LIKE '%' + @TuKhoa + '%'
-                            OR p.TenDocGia LIKE N'%' + @TuKhoa + N'%')
+                            OR p.TenDocGia COLLATE Latin1_General_100_CI_AI LIKE N'%' + @TuKhoa + N'%')
       AND  (@MaChiNhanh IS NULL OR p.ChiNhanhMuon = @MaChiNhanh)
       AND  (@TrangThai  IS NULL OR p.TrangThai = @TrangThai)
       AND  (@ChiQuaHan = 0 OR EXISTS
@@ -2264,7 +2330,7 @@ BEGIN
     FROM   vw_PhieuMuonDayDu AS p
     WHERE  (@TuKhoa IS NULL OR p.SoPhieu   LIKE '%' + @TuKhoa + '%'
                             OR p.SoThe     LIKE '%' + @TuKhoa + '%'
-                            OR p.TenDocGia LIKE N'%' + @TuKhoa + N'%')
+                            OR p.TenDocGia COLLATE Latin1_General_100_CI_AI LIKE N'%' + @TuKhoa + N'%')
       AND  (@MaChiNhanh IS NULL OR p.ChiNhanhMuon = @MaChiNhanh)
       AND  (@TrangThai  IS NULL OR p.TrangThai = @TrangThai)
       AND  (@ChiQuaHan = 0 OR EXISTS
@@ -2396,7 +2462,7 @@ BEGIN
          @ChiNhanhMuon = @ChiNhanhLay,
          @DanhSachBanSao = @DanhSachBanSao,
          @NguoiLap = NULL,
-         @GhiChu = N'Đọc giả đăng ký trên web',
+         @GhiChu = N'Độc giả đăng ký trên web',
          @ThongBao = @tb OUTPUT,
          @MaMoi = @maMoi OUTPUT;
 
@@ -2464,7 +2530,7 @@ BEGIN
     /* --- (2) The phai con hieu luc --- */
     IF dbo.fn_TheConHieuLuc(@maThe) = 0
     BEGIN
-        SET @ThongBao = N'Thẻ đọc giả không còn hiệu lực, không gia hạn được.';
+        SET @ThongBao = N'Thẻ độc giả không còn hiệu lực, không gia hạn được.';
         SELECT 0; RETURN;
     END
 
@@ -2496,6 +2562,24 @@ BEGIN
 
     BEGIN TRY
         BEGIN TRANSACTION;
+
+        /* Doc lai dong chi tiet TRONG transaction, co khoa. Cac bien @tt va
+           @soLan o tren doc truoc BEGIN TRANSACTION: bam "Gia han" hai lan
+           lien tiep (hoac hai quay cung luc) se cung thay so lan cu, cung qua
+           kiem tra (3) va gia han vuot so lan toi da, hoac gia han mot dong da
+           duoc tra. */
+        DECLARE @ttLai TINYINT, @soLanLai INT;
+
+        SELECT @ttLai = TrangThai, @soLanLai = SoLanGiaHan
+        FROM   tblChiTietMuon WITH (UPDLOCK, HOLDLOCK)
+        WHERE  MaChiTiet = @MaChiTiet;
+
+        IF @ttLai IS NULL OR @ttLai <> 1 OR @soLanLai <> @soLan
+        BEGIN
+            ROLLBACK TRANSACTION;
+            SET @ThongBao = N'Dòng mượn vừa được cập nhật (gia hạn hoặc trả sách). Vui lòng tải lại trang.';
+            SELECT 0; RETURN;
+        END
 
         INSERT INTO tblGiaHan (MaChiTiet, HenTraCu, HenTraMoi, NguoiGiaHan)
         VALUES (@MaChiTiet, @henTra, @henMoi, @NguoiGiaHan);
@@ -2537,7 +2621,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
     SELECT gh.MaGiaHan, gh.MaChiTiet, gh.NgayGiaHan, gh.HenTraCu, gh.HenTraMoi,
-           ISNULL(u.HoTen, N'(đọc giả tự gia hạn)') AS NguoiGiaHanTen
+           ISNULL(u.HoTen, N'(độc giả tự gia hạn)') AS NguoiGiaHanTen
     FROM   tblGiaHan AS gh
            LEFT JOIN tblUser AS u ON u.UserID = gh.NguoiGiaHan
     WHERE  gh.MaChiTiet = @MaChiTiet
@@ -2562,7 +2646,7 @@ BEGIN
 
     IF dbo.fn_TheConHieuLuc(@MaThe) = 0
     BEGIN
-        SET @ThongBao = N'Thẻ đọc giả không còn hiệu lực.';
+        SET @ThongBao = N'Thẻ độc giả không còn hiệu lực.';
         SELECT 0; RETURN;
     END
 
@@ -2621,17 +2705,34 @@ BEGIN
 END
 GO
 
+/* Doc mot luot dat truoc theo ma - dung de kiem quyen (chu the, chi nhanh
+   den lay) truoc khi cho phep huy hoac cac thao tac ghi khac tren luot nay. */
+CREATE PROCEDURE sp_DatTruoc_GetById
+    @MaDatTruoc INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT MaDatTruoc, MaTaiLieu, MaThe, ChiNhanhLay, NgayDat,
+           NgayHetHieuLuc, TrangThai, ISNULL(MaPhieu, 0) AS MaPhieu
+    FROM   tblDatTruoc
+    WHERE  MaDatTruoc = @MaDatTruoc;
+END
+GO
+
 CREATE PROCEDURE sp_DatTruoc_Huy
     @MaDatTruoc INT,
     @MaThe      INT = NULL,   -- khac NULL: doc gia tu huy, phai la cua chinh minh
+    @ChiNhanhThuThu INT = NULL,  -- thu thu huy ho (MaThe = NULL): chi nhanh cua
+                                 -- thu thu do. NULL = khong gioi han (admin
+                                 -- dieu phoi, duoc di qua moi chi nhanh).
     @ThongBao   NVARCHAR(300) OUTPUT
 AS
 BEGIN
     SET NOCOUNT ON;
     SET @ThongBao = N'';
 
-    DECLARE @cuaThe INT, @tt TINYINT;
-    SELECT @cuaThe = MaThe, @tt = TrangThai
+    DECLARE @cuaThe INT, @tt TINYINT, @chiNhanhLay INT;
+    SELECT @cuaThe = MaThe, @tt = TrangThai, @chiNhanhLay = ChiNhanhLay
     FROM   tblDatTruoc WHERE MaDatTruoc = @MaDatTruoc;
 
     IF @cuaThe IS NULL
@@ -2649,6 +2750,17 @@ BEGIN
     IF @MaThe IS NOT NULL AND @cuaThe <> @MaThe
     BEGIN
         SET @ThongBao = N'Lượt đặt trước này không phải của bạn.';
+        SELECT 0; RETURN;
+    END
+
+    /* KIEM PHAM VI CHI NHANH khi THU THU huy ho (@MaThe = NULL). He thong
+       phan tan: thu thu chi duoc huy luot dat truoc TAI CHI NHANH DEN LAY cua
+       chinh minh, khong duoc huy ho chi nhanh khac. Thieu kiem tra nay la IDOR
+       xuyen chi nhanh - dung ma tren dia chi la huy duoc luot cua chi nhanh
+       bat ky. @ChiNhanhThuThu = NULL nghia la admin, duoc di qua moi chi nhanh. */
+    IF @MaThe IS NULL AND @ChiNhanhThuThu IS NOT NULL AND @chiNhanhLay <> @ChiNhanhThuThu
+    BEGIN
+        SET @ThongBao = N'Bạn chỉ huỷ được lượt đặt trước tại chi nhánh của mình.';
         SELECT 0; RETURN;
     END
 
@@ -2720,15 +2832,26 @@ BEGIN
 
     SELECT  dt.MaDatTruoc, dt.MaTaiLieu, dt.MaThe, dt.ChiNhanhLay,
             dt.NgayDat, dt.NgayHetHieuLuc, dt.TrangThai,
-            tl.TieuDe, td.SoThe, u.HoTen AS TenDocGia,
+            tl.TieuDe, ISNULL(tl.TacGia, N'') AS TacGia,
+            ISNULL(tl.AnhBia, '') AS AnhBia,
+            td.SoThe, u.HoTen AS TenDocGia,
             u.Email, u.DienThoai,
             cn.TenChiNhanh AS TenChiNhanhLay,
+            /* Vi tri trong hang doi - cung dinh nghia voi sp_DatTruoc_GetTheoThe.
+               Luot da xong / da huy / het han thi khong con xep hang: 0. */
+            CASE WHEN dt.TrangThai IN (1, 2) THEN ISNULL(x.ViTri, 0) ELSE 0 END AS ViTri,
             ISNULL(y.SoTrenKe, 0) AS SoTrenKeChiNhanhLay
     FROM    tblDatTruoc AS dt
             INNER JOIN tblTaiLieu   AS tl ON tl.MaTaiLieu = dt.MaTaiLieu
             INNER JOIN tblTheDocGia AS td ON td.MaThe = dt.MaThe
             INNER JOIN tblUser      AS u  ON u.UserID = td.UserID
             INNER JOIN tblChiNhanh  AS cn ON cn.MaChiNhanh = dt.ChiNhanhLay
+            OUTER APPLY (
+                SELECT COUNT(*) + 1 AS ViTri FROM tblDatTruoc AS d2
+                WHERE  d2.MaTaiLieu = dt.MaTaiLieu
+                  AND  d2.TrangThai IN (1, 2)
+                  AND  d2.MaDatTruoc < dt.MaDatTruoc
+            ) AS x
             OUTER APPLY (
                 SELECT COUNT(*) AS SoTrenKe FROM dbo.fn_ViTriBanSao() AS v
                 WHERE  v.MaTaiLieu = dt.MaTaiLieu
@@ -2957,6 +3080,27 @@ BEGIN
     BEGIN TRY
         BEGIN TRANSACTION;
 
+        /* Khoa dong ban sao roi KIEM LAI (2) va (5) TRONG transaction. Hai
+           kiem tra do duoc lam truoc BEGIN TRANSACTION: hai thu thu cung tao
+           lenh cho mot cuon se cung qua (ra hai lenh dang mo - dung dieu (5)
+           dinh ngan), hoac lenh duoc tao ngay luc cuon sach vua duoc cho
+           muon. Khoa tblBanSao la cung khoa ma sp_PhieuMuon_LapPhieu lay nen
+           muon va dieu chuyen cung mot cuon cung duoc xep hang cho nhau. */
+        DECLARE @khoaBS INT =
+            (SELECT MaBanSao FROM tblBanSao WITH (UPDLOCK, HOLDLOCK)
+              WHERE MaBanSao = @MaBanSao);
+
+        IF ISNULL((SELECT v.ChoMuonDuoc FROM dbo.fn_ViTriBanSao() AS v
+                    WHERE v.MaBanSao = @MaBanSao), 0) = 0
+           OR EXISTS (SELECT 1 FROM tblLuanChuyen
+                       WHERE MaBanSao = @MaBanSao AND TrangThai IN (1, 2))
+        BEGIN
+            ROLLBACK TRANSACTION;
+            SET @ThongBao = N'Bản sao ' + @maVach
+                + N' vừa được mượn hoặc đã có lệnh luân chuyển đang mở. Vui lòng tải lại.';
+            SELECT 0; RETURN;
+        END
+
         /* KHONG ghi su kien o day. Su kien "gui luan chuyen" (loai 4) chi
            duoc ghi khi ai do bam "Gui di" - truoc luc do cuon sach van dang
            tren ke va van cho muon duoc. Ghi su kien ngay luc tao lenh se lam
@@ -3026,6 +3170,32 @@ BEGIN
 
     BEGIN TRY
         BEGIN TRANSACTION;
+
+        /* Khoa dong luan chuyen roi KIEM LAI trang thai VA vi tri ban sao
+           TRONG transaction - tranh TOCTOU: cac bien @tt / kiem tra ChoMuonDuoc
+           o tren doc truoc BEGIN TRANSACTION, nen hai thao tac "Gui di" dong
+           thoi cho cung mot lenh (hoac cuon sach vua duoc cho muon giua luc
+           kiem tra va ghi) deu cung thay dieu kien hop le va cung qua. */
+        DECLARE @ttLai TINYINT;
+        SELECT @ttLai = TrangThai
+        FROM   tblLuanChuyen WITH (UPDLOCK, HOLDLOCK)
+        WHERE  MaLuanChuyen = @MaLuanChuyen;
+
+        IF @ttLai IS NULL OR @ttLai <> 1
+        BEGIN
+            ROLLBACK TRANSACTION;
+            SET @ThongBao = N'Lệnh luân chuyển vừa được cập nhật. Vui lòng tải lại trang.';
+            SELECT 0; RETURN;
+        END
+
+        IF NOT EXISTS (SELECT 1 FROM dbo.fn_ViTriBanSao()
+                       WHERE MaBanSao = @maBanSao
+                         AND MaChiNhanhHienTai = @tuCN AND ChoMuonDuoc = 1)
+        BEGIN
+            ROLLBACK TRANSACTION;
+            SET @ThongBao = N'Bản sao không còn trên kệ tại chi nhánh gửi, chưa gửi đi được.';
+            SELECT 0; RETURN;
+        END
 
         UPDATE tblLuanChuyen
         SET    TrangThai = 2, NgayGui = GETDATE()
@@ -3267,7 +3437,17 @@ END
 GO
 
 /* --------------------------------------------------------------- THONG KE */
+/* @MaChiNhanh = NULL: toan he thong (quan tri, trang chu, bao cao).
+   Co gia tri: chi so lieu cua chi nhanh do (bang dieu khien cua thu thu).
+     - Ban sao dem theo NOI DANG GIU (fn_ViTriBanSao.MaChiNhanhHienTai), de
+       "tren ke + dang muon + luan chuyen + khac" cong lai dung tong so.
+     - Phieu, qua han, phi: theo chi nhanh LAP PHIEU.
+     - The: theo chi nhanh CAP THE. Dat truoc: theo chi nhanh LAY SACH.
+     - Luan chuyen: chi nhanh la DAU GUI hoac DAU NHAN.
+     - Dau tai lieu: so dau co ban sao dang o chi nhanh.
+     - So chi nhanh luon la toan mang (thong tin chung). */
 CREATE PROCEDURE sp_ThongKe_TongQuan
+    @MaChiNhanh INT = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -3277,18 +3457,38 @@ BEGIN
        so, khien man hinh thong ke phai viet "?? 0" o khap noi. */
     SELECT
         ISNULL((SELECT COUNT(*) FROM tblChiNhanh WHERE KichHoat = 1), 0) AS SoChiNhanh,
-        ISNULL((SELECT COUNT(*) FROM tblTaiLieu  WHERE KichHoat = 1), 0) AS SoTaiLieu,
-        ISNULL((SELECT COUNT(*) FROM tblBanSao), 0)                      AS SoBanSao,
-        ISNULL((SELECT COUNT(*) FROM dbo.fn_ViTriBanSao() WHERE ChoMuonDuoc = 1), 0) AS SoTrenKe,
-        ISNULL((SELECT COUNT(*) FROM dbo.fn_ViTriBanSao() WHERE TrangThai = 2), 0)   AS SoDangMuon,
-        ISNULL((SELECT COUNT(*) FROM dbo.fn_ViTriBanSao() WHERE TrangThai = 3), 0)   AS SoDangLuanChuyen,
-        ISNULL((SELECT COUNT(*) FROM tblTheDocGia WHERE TrangThai = 1), 0) AS SoTheDangDung,
-        ISNULL((SELECT COUNT(*) FROM tblUser WHERE VaiTro = N'ThuThu' AND KichHoat = 1), 0) AS SoThuThu,
-        ISNULL((SELECT COUNT(*) FROM tblPhieuMuon WHERE TrangThai = 2), 0) AS SoPhieuDangMuon,
-        ISNULL((SELECT COUNT(*) FROM vw_SachQuaHan), 0)                    AS SoQuaHan,
-        ISNULL((SELECT COUNT(*) FROM tblDatTruoc WHERE TrangThai IN (1,2)), 0)  AS SoDatTruoc,
-        ISNULL((SELECT COUNT(*) FROM tblLuanChuyen WHERE TrangThai IN (1,2)), 0) AS SoLuanChuyenDangChay,
-        ISNULL((SELECT SUM(SoTien) FROM tblPhiTre WHERE DaThu = 0), 0) AS PhiChuaThu;
+        ISNULL(CASE WHEN @MaChiNhanh IS NULL
+             THEN (SELECT COUNT(*) FROM tblTaiLieu WHERE KichHoat = 1)
+             ELSE (SELECT COUNT(DISTINCT v.MaTaiLieu) FROM dbo.fn_ViTriBanSao() AS v
+                   WHERE v.MaChiNhanhHienTai = @MaChiNhanh)
+        END, 0) AS SoTaiLieu,
+        ISNULL((SELECT COUNT(*) FROM dbo.fn_ViTriBanSao() AS v
+                WHERE @MaChiNhanh IS NULL OR v.MaChiNhanhHienTai = @MaChiNhanh), 0) AS SoBanSao,
+        ISNULL((SELECT COUNT(*) FROM dbo.fn_ViTriBanSao() AS v WHERE v.ChoMuonDuoc = 1
+                  AND (@MaChiNhanh IS NULL OR v.MaChiNhanhHienTai = @MaChiNhanh)), 0) AS SoTrenKe,
+        ISNULL((SELECT COUNT(*) FROM dbo.fn_ViTriBanSao() AS v WHERE v.TrangThai = 2
+                  AND (@MaChiNhanh IS NULL OR v.MaChiNhanhHienTai = @MaChiNhanh)), 0) AS SoDangMuon,
+        ISNULL((SELECT COUNT(*) FROM dbo.fn_ViTriBanSao() AS v WHERE v.TrangThai = 3
+                  AND (@MaChiNhanh IS NULL OR v.MaChiNhanhHienTai = @MaChiNhanh)), 0) AS SoDangLuanChuyen,
+        ISNULL((SELECT COUNT(*) FROM tblTheDocGia WHERE TrangThai = 1
+                  AND (@MaChiNhanh IS NULL OR MaChiNhanhCap = @MaChiNhanh)), 0) AS SoTheDangDung,
+        ISNULL((SELECT COUNT(*) FROM tblUser WHERE VaiTro = N'ThuThu' AND KichHoat = 1
+                  AND (@MaChiNhanh IS NULL OR MaChiNhanh = @MaChiNhanh)), 0) AS SoThuThu,
+        ISNULL((SELECT COUNT(*) FROM tblPhieuMuon WHERE TrangThai = 2
+                  AND (@MaChiNhanh IS NULL OR ChiNhanhMuon = @MaChiNhanh)), 0) AS SoPhieuDangMuon,
+        ISNULL((SELECT COUNT(*) FROM vw_SachQuaHan
+                WHERE @MaChiNhanh IS NULL OR ChiNhanhMuon = @MaChiNhanh), 0) AS SoQuaHan,
+        ISNULL((SELECT COUNT(*) FROM tblDatTruoc WHERE TrangThai IN (1,2)
+                  AND (@MaChiNhanh IS NULL OR ChiNhanhLay = @MaChiNhanh)), 0) AS SoDatTruoc,
+        ISNULL((SELECT COUNT(*) FROM tblLuanChuyen WHERE TrangThai IN (1,2)
+                  AND (@MaChiNhanh IS NULL OR ChiNhanhTu = @MaChiNhanh
+                                           OR ChiNhanhDen = @MaChiNhanh)), 0) AS SoLuanChuyenDangChay,
+        ISNULL((SELECT SUM(pt.SoTien)
+                FROM   tblPhiTre AS pt
+                       INNER JOIN tblChiTietMuon AS ct ON ct.MaChiTiet = pt.MaChiTiet
+                       INNER JOIN tblPhieuMuon   AS pm ON pm.MaPhieu = ct.MaPhieu
+                WHERE  pt.DaThu = 0
+                  AND  (@MaChiNhanh IS NULL OR pm.ChiNhanhMuon = @MaChiNhanh)), 0) AS PhiChuaThu;
 END
 GO
 

@@ -52,10 +52,18 @@
                 var toiDa = parseInt(o.getAttribute("maxlength"), 10);
                 if (!toiDa || toiDa < 1) return;
 
+                // Chi hien khi gan toi han (con <=20 ky tu hoac <=20%),
+                // khong hien lien tuc ngay tu dau de form do nhin hon.
                 function ve() {
                     var con = toiDa - o.value.length;
-                    dich.textContent = "Còn " + con + " ký tự";
-                    dich.style.color = con < 20 ? "#b02a2a" : "";
+                    var nguong = Math.min(20, Math.ceil(toiDa * 0.2));
+                    if (con <= nguong) {
+                        dich.textContent = "Còn " + con + " ký tự";
+                        dich.style.color = con < 20 ? "#b02a2a" : "";
+                    } else {
+                        dich.textContent = "";
+                        dich.style.color = "";
+                    }
                 }
 
                 o.addEventListener("input", ve);
@@ -77,7 +85,7 @@
             (function (o) {
                 var nhom = o.getAttribute("data-chon-tatca");
                 o.addEventListener("change", function () {
-                    var con = document.querySelectorAll("[data-nhom='" + nhom + "']");
+                    var con = oTrongNhom(nhom);
                     for (var j = 0; j < con.length; j++) {
                         if (con[j].offsetParent !== null) con[j].checked = o.checked;
                     }
@@ -86,19 +94,25 @@
             })(dau[i]);
         }
 
-        var con = document.querySelectorAll("[data-nhom]");
+        /* asp:CheckBox dat data-nhom len <span> boc ngoai: lay ca input ben trong */
+        var con = document.querySelectorAll("input[data-nhom], [data-nhom] input[type='checkbox']");
         for (var k = 0; k < con.length; k++) {
             con[k].addEventListener("change", function () {
-                capNhatSoChon(this.getAttribute("data-nhom"));
+                var goc = this.closest("[data-nhom]");
+                if (goc) capNhatSoChon(goc.getAttribute("data-nhom"));
             });
         }
+    }
+
+    function oTrongNhom(nhom) {
+        return document.querySelectorAll("input[data-nhom='" + nhom + "'], [data-nhom='" + nhom + "'] input[type='checkbox']");
     }
 
     function capNhatSoChon(nhom) {
         var dich = document.querySelector("[data-so-chon='" + nhom + "']");
         if (!dich) return;
 
-        var con = document.querySelectorAll("[data-nhom='" + nhom + "']");
+        var con = oTrongNhom(nhom);
         var so = 0;
         for (var i = 0; i < con.length; i++) {
             if (con[i].checked) so++;
@@ -120,8 +134,11 @@
     function ganChanBamKep() {
         var nut = document.querySelectorAll("[data-mot-lan]");
         for (var i = 0; i < nut.length; i++) {
-            nut[i].addEventListener("click", function () {
+            nut[i].addEventListener("click", function (e) {
                 var o = this;
+
+                // Confirm bi Huy hoac handler inline da chan click: khong khoa nut.
+                if (e.defaultPrevented) return;
 
                 // Validation cua Web Forms dat Page_IsValid sau khi chay.
                 if (typeof window.Page_IsValid !== "undefined"
@@ -184,4 +201,33 @@
         ganChanBamKep();
         danhDauMenu();
     });
+})();
+
+/* Nut hien/an mat khau (Dang nhap/Dang ky/Doi mat khau). Web Forms dung
+   <input type="password">, doi thuoc tinh type la du - khong dung tao o
+   thu hai vi se lam hong postback va lo mat khau trong ViewState. CSS
+   (site.css) lo het viec an/hien icon Eye/EyeOff qua [aria-pressed]. */
+(function () {
+    'use strict';
+    function ganHienAnMatKhau() {
+        var ds = document.querySelectorAll('[data-hien-matkhau]');
+        for (var i = 0; i < ds.length; i++) {
+            (function (nut) {
+                nut.addEventListener('click', function () {
+                    var o = document.getElementById(nut.getAttribute('data-hien-matkhau'));
+                    if (!o) return;
+                    var dangAn = o.type === 'password';
+                    o.type = dangAn ? 'text' : 'password';
+                    nut.setAttribute('aria-pressed', dangAn ? 'true' : 'false');
+                    nut.setAttribute('aria-label', dangAn ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+                    o.focus();
+                });
+            })(ds[i]);
+        }
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', ganHienAnMatKhau);
+    } else {
+        ganHienAnMatKhau();
+    }
 })();

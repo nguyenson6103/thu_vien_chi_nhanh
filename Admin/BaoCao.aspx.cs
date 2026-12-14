@@ -1,5 +1,6 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Web.UI.WebControls;
 using WebApp.BLL;
 using WebApp.Helpers;
@@ -91,8 +92,17 @@ namespace WebApp.Admin
 
         private void NapChiNhanh()
         {
-            gvChiNhanh.DataSource = ThongKeBLL.TheoChiNhanh();
+            List<ThongKeChiNhanhModel> ds = ThongKeBLL.TheoChiNhanh();
+            gvChiNhanh.DataSource = ds;
             gvChiNhanh.DataBind();
+
+            // Bieu do: cung danh sach vua nap, khong truy van them.
+            JsonChiNhanh = Json(ds.Select(c => new
+            {
+                ma = c.MaSo, ten = c.TenChiNhanh,
+                trenKe = c.SoTrenKe, dangMuon = c.SoDangMuon,
+                phieu = c.SoPhieu, quaHan = c.SoQuaHan, traHo = c.SoNhanTraHo
+            }));
         }
 
         private void NapLuong()
@@ -100,6 +110,16 @@ namespace WebApp.Admin
             List<ThongKeLuanChuyenModel> ds = ThongKeBLL.LuanChuyen();
             gvLuong.DataSource = ds;
             gvLuong.DataBind();
+
+            // SoLan = hoan tat (3) + dang chay (1,2) + da huy (4): phan con lai
+            // sau hai cot kia chinh la so lenh da huy (sp_ThongKe_LuanChuyen).
+            JsonLuong = Json(ds.Select(l => new
+            {
+                tu = l.TuMaSo, den = l.DenMaSo,
+                tuTen = l.TuTen, denTen = l.DenTen,
+                hoanTat = l.SoHoanTat, dangChay = l.SoDangChay,
+                daHuy = Math.Max(0, l.SoLan - l.SoHoanTat - l.SoDangChay)
+            }));
             pnlKhongLuong.Visible = ds.Count == 0;
         }
 
@@ -151,6 +171,8 @@ namespace WebApp.Admin
             List<SachMuonNhieuModel> ds = ThongKeBLL.SachMuonNhieu(SO_SACH_TOP);
             gvMuonNhieu.DataSource = ds;
             gvMuonNhieu.DataBind();
+
+            JsonMuonNhieu = Json(ds.Select(t => new { ten = t.TieuDe, luot = t.SoLanMuon }));
             pnlKhongMuon.Visible = ds.Count == 0;
         }
 
@@ -181,6 +203,19 @@ namespace WebApp.Admin
             // o phan tong quan. Nap lai mot bang thoi se de lai mot con so cu
             // ngay tren dau trang.
             NapCa();
+        }
+
+        // ------------------------------------------------------ du lieu bieu do
+
+        /// <summary>Du lieu bieu do ECharts (JSON), lay tu chinh cac danh sach da nap cho bang.</summary>
+        protected string JsonChiNhanh = "[]";
+        protected string JsonLuong = "[]";
+        protected string JsonMuonNhieu = "[]";
+
+        /// <summary>JSON an toan de dat trong the script.</summary>
+        private static string Json(object o)
+        {
+            return JsonHelper.Chuoi(o).Replace("</", "<\\/");
         }
 
         /// <summary>Do lech, kem dau - de biet bo dem dang dem thua hay thieu.</summary>

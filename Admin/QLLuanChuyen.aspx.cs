@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Web.UI.WebControls;
 using WebApp.BLL;
@@ -175,6 +175,50 @@ namespace WebApp.Admin
                 duong += "cn=" + ddlChiNhanh.SelectedValue + "&";
 
             ltPhanTrang.Text = PhanTrang.Sinh(trang, tongSo, CO_TRANG, duong);
+
+            NapTrinhBay(loc, ds);
+        }
+
+        // ---------------- CHI LA TRINH BAY ----------------
+        // Ba o KPI va dang xem "theo trang thai". Khong ghi gi, khong them
+        // truy van moi: KPI goi lai chinh LuanChuyenBLL.GetPaged (lay 1 dong,
+        // chi can tongSo) theo chi nhanh dang loc; bang Kanban dung lai
+        // danh sach cua trang dang xem.
+
+        protected int SoChoGui, SoDangDi, SoDaNhan;
+        protected int KbChoGui, KbDangDi, KbDaNhan;
+        private int? _locKpi;
+
+        private void NapTrinhBay(int? loc, List<LuanChuyenModel> ds)
+        {
+            _locKpi = loc;
+            SoChoGui = DemTheoTrangThai(loc, LuanChuyenBLL.ChoGui);
+            SoDangDi = DemTheoTrangThai(loc, LuanChuyenBLL.DangDi);
+            SoDaNhan = DemTheoTrangThai(loc, LuanChuyenBLL.DaNhan);
+
+            List<LuanChuyenModel> cho = ds.FindAll(x => x.TrangThai == LuanChuyenBLL.ChoGui);
+            List<LuanChuyenModel> di = ds.FindAll(x => x.TrangThai == LuanChuyenBLL.DangDi);
+            List<LuanChuyenModel> nhan = ds.FindAll(x => x.TrangThai == LuanChuyenBLL.DaNhan);
+            KbChoGui = cho.Count; KbDangDi = di.Count; KbDaNhan = nhan.Count;
+
+            rptKbChoGui.DataSource = cho; rptKbChoGui.DataBind();
+            rptKbDangDi.DataSource = di; rptKbDangDi.DataBind();
+            rptKbDaNhan.DataSource = nhan; rptKbDaNhan.DataBind();
+        }
+
+        private static int DemTheoTrangThai(int? loc, byte trangThai)
+        {
+            int tong;
+            LuanChuyenBLL.GetPaged(loc, trangThai, 1, 1, out tong);
+            return tong;
+        }
+
+        /// <summary>Duong cua o KPI: loc theo trang thai, giu chi nhanh dang loc (chi quan tri vien).</summary>
+        protected string DuongKpi(int trangThai)
+        {
+            string d = "QLLuanChuyen.aspx?tt=" + trangThai;
+            if (AuthGuard.IsAdmin && _locKpi.HasValue) d += "&cn=" + _locKpi.Value;
+            return d;
         }
 
         private static int? SoHoacNull(string s)

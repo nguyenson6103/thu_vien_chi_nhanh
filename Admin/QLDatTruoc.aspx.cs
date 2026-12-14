@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Web.UI.WebControls;
 using WebApp.BLL;
@@ -103,6 +103,59 @@ namespace WebApp.Admin
             string duong = "QLDatTruoc.aspx?tt=" + ddlTrangThai.SelectedValue
                 + "&cn=" + ddlChiNhanh.SelectedValue + "&";
             ltPhanTrang.Text = PhanTrang.Sinh(trang, tongSo, CO_TRANG, duong);
+
+            NapTrinhBay();
+        }
+
+        // ---------------- CHI LA TRINH BAY ----------------
+        // KPI va khu "moi den lay" goi lai chinh DatTruocBLL.GetPaged theo
+        // chi nhanh dang loc - khong them truy van, khong ghi gi.
+
+        protected int SoDangCho, SoCoSach, SoThanhPhieu;
+
+        private void NapTrinhBay()
+        {
+            int? loc = LocChiNhanh();
+            SoDangCho = Dem(loc, 1);
+            SoThanhPhieu = Dem(loc, 3);
+
+            int tong;
+            List<DatTruocModel> san = DatTruocBLL.GetPaged(loc, 2, 1, CO_TRANG, out tong);
+            SoCoSach = tong;
+
+            phSanSang.Visible = ddlTrangThai.SelectedValue == "0" && san.Count > 0;
+            rptSanSang.DataSource = san;
+            rptSanSang.DataBind();
+        }
+
+        private static int Dem(int? loc, byte trangThai)
+        {
+            int tong;
+            DatTruocBLL.GetPaged(loc, trangThai, 1, 1, out tong);
+            return tong;
+        }
+
+        /// <summary>Duong cua o KPI: loc theo trang thai, giu chi nhanh dang loc.</summary>
+        protected string DuongKpi(int trangThai)
+        {
+            return "QLDatTruoc.aspx?tt=" + trangThai + "&cn=" + ddlChiNhanh.SelectedValue;
+        }
+
+        /// <summary>Thu tu trong hang doi; 0 nghia la du lieu khong co con so nay.</summary>
+        protected string ThuTu(object viTri)
+        {
+            int n = viTri == null || viTri == DBNull.Value ? 0 : Convert.ToInt32(viTri);
+            return n > 0 ? n.ToString() : "—";
+        }
+
+        protected string LienHe(object dienThoai, object email)
+        {
+            string dt = dienThoai == null || dienThoai == DBNull.Value ? "" : Convert.ToString(dienThoai).Trim();
+            string em = email == null || email == DBNull.Value ? "" : Convert.ToString(email).Trim();
+            var phan = new List<string>();
+            if (dt.Length > 0) phan.Add("<span class=\"mono\">" + Server.HtmlEncode(dt) + "</span>");
+            if (em.Length > 0) phan.Add("<span>" + Server.HtmlEncode(em) + "</span>");
+            return string.Join(" ", phan);
         }
 
         protected void Loc_Changed(object sender, EventArgs e)

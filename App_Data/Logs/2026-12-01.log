@@ -1,0 +1,58 @@
+﻿[2026-12-01 16:52:27] LOI GET /Default.aspx IP=::1
+    System.Web.HttpUnhandledException (0x80004005): Exception of type 'System.Web.HttpUnhandledException' was thrown. ---> System.ArgumentException: The relative virtual path 'Static/images/bia-an-toan-thong-tin.jpg' is not allowed here.
+       at System.Web.VirtualPath.Create(String virtualPath, VirtualPathOptions options)
+       at System.Web.VirtualPathUtility.ToAbsolute(String virtualPath)
+       at WebApp.Helpers.HienThi.Duong(String tuongDoi) in D:\Ehou\IT15\15.IT15.055.N6.D6\Nhom06_IT15_ThuVienChiNhanh\SourceCode\ThuVienChiNhanh\Code\Helpers\HienThi.cs:line 367
+       at ASP.default_aspx.__DataBind__control4(Object sender, EventArgs e)
+       at System.Web.UI.Control.OnDataBinding(EventArgs e)
+       at System.Web.UI.Control.DataBind(Boolean raiseOnDataBinding)
+       at System.Web.UI.Control.DataBindChildren()
+       at System.Web.UI.Control.DataBind(Boolean raiseOnDataBinding)
+       at System.Web.UI.WebControls.Repeater.CreateItem(Int32 itemIndex, ListItemType itemType, Boolean dataBind, Object dataItem)
+       at System.Web.UI.WebControls.Repeater.AddDataItemsIntoItemsArray(IEnumerable dataSource, Boolean useDataSource)
+       at System.Web.UI.WebControls.Repeater.PostGetDataAction(IEnumerable dataSource)
+       at System.Web.UI.WebControls.Repeater.OnDataBinding(EventArgs e)
+       at WebApp._Default.NapTaiLieuMoi() in D:\Ehou\IT15\15.IT15.055.N6.D6\Nhom06_IT15_ThuVienChiNhanh\SourceCode\ThuVienChiNhanh\Default.aspx.cs:line 65
+       at WebApp._Default.Nap() in D:\Ehou\IT15\15.IT15.055.N6.D6\Nhom06_IT15_ThuVienChiNhanh\SourceCode\ThuVienChiNhanh\Default.aspx.cs:line 28
+       at WebApp._Default.Page_Load(Object sender, EventArgs e) in D:\Ehou\IT15\15.IT15.055.N6.D6\Nhom06_IT15_ThuVienChiNhanh\SourceCode\ThuVienChiNhanh\Default.aspx.cs:line 22
+       at System.Web.UI.Control.OnLoad(EventArgs e)
+       at System.Web.UI.Control.LoadRecursive()
+       at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+       at System.Web.UI.Page.HandleError(Exception e)
+       at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+       at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+       at System.Web.UI.Page.ProcessRequest()
+       at System.Web.UI.Page.ProcessRequest(HttpContext context)
+       at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+       at System.Web.HttpApplication.ExecuteStepImpl(IExecutionStep step)
+       at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+----
+[2026-12-01 16:52:30] LOI GET /Default.aspx IP=::1
+    System.Web.HttpUnhandledException (0x80004005): Exception of type 'System.Web.HttpUnhandledException' was thrown. ---> System.ArgumentException: The relative virtual path 'Static/images/bia-an-toan-thong-tin.jpg' is not allowed here.
+       at System.Web.VirtualPath.Create(String virtualPath, VirtualPathOptions options)
+       at System.Web.VirtualPathUtility.ToAbsolute(String virtualPath)
+       at WebApp.Helpers.HienThi.Duong(String tuongDoi) in D:\Ehou\IT15\15.IT15.055.N6.D6\Nhom06_IT15_ThuVienChiNhanh\SourceCode\ThuVienChiNhanh\Code\Helpers\HienThi.cs:line 367
+       at ASP.default_aspx.__DataBind__control4(Object sender, EventArgs e)
+       at System.Web.UI.Control.OnDataBinding(EventArgs e)
+       at System.Web.UI.Control.DataBind(Boolean raiseOnDataBinding)
+       at System.Web.UI.Control.DataBindChildren()
+       at System.Web.UI.Control.DataBind(Boolean raiseOnDataBinding)
+       at System.Web.UI.WebControls.Repeater.CreateItem(Int32 itemIndex, ListItemType itemType, Boolean dataBind, Object dataItem)
+       at System.Web.UI.WebControls.Repeater.AddDataItemsIntoItemsArray(IEnumerable dataSource, Boolean useDataSource)
+       at System.Web.UI.WebControls.Repeater.PostGetDataAction(IEnumerable dataSource)
+       at System.Web.UI.WebControls.Repeater.OnDataBinding(EventArgs e)
+       at WebApp._Default.NapTaiLieuMoi() in D:\Ehou\IT15\15.IT15.055.N6.D6\Nhom06_IT15_ThuVienChiNhanh\SourceCode\ThuVienChiNhanh\Default.aspx.cs:line 65
+       at WebApp._Default.Nap() in D:\Ehou\IT15\15.IT15.055.N6.D6\Nhom06_IT15_ThuVienChiNhanh\SourceCode\ThuVienChiNhanh\Default.aspx.cs:line 28
+       at WebApp._Default.Page_Load(Object sender, EventArgs e) in D:\Ehou\IT15\15.IT15.055.N6.D6\Nhom06_IT15_ThuVienChiNhanh\SourceCode\ThuVienChiNhanh\Default.aspx.cs:line 22
+       at System.Web.UI.Control.OnLoad(EventArgs e)
+       at System.Web.UI.Control.LoadRecursive()
+       at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+       at System.Web.UI.Page.HandleError(Exception e)
+       at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+       at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+       at System.Web.UI.Page.ProcessRequest()
+       at System.Web.UI.Page.ProcessRequest(HttpContext context)
+       at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+       at System.Web.HttpApplication.ExecuteStepImpl(IExecutionStep step)
+       at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+----

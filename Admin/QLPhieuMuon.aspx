@@ -1,15 +1,21 @@
-<%@ Page Language="C#" MasterPageFile="~/MasterPages/Admin.master" AutoEventWireup="true" CodeBehind="QLPhieuMuon.aspx.cs" Inherits="WebApp.Admin.QLPhieuMuon" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/MasterPages/Admin.master" AutoEventWireup="true" CodeBehind="QLPhieuMuon.aspx.cs" Inherits="WebApp.Admin.QLPhieuMuon" %>
 
 <asp:Content ID="cTieuDe" ContentPlaceHolderID="TieuDeTrang" runat="server">Phiếu mượn</asp:Content>
 
 <asp:Content ID="cMain" ContentPlaceHolderID="MainContent" runat="server">
+<div class="pg-phieumuon">
 
-<div class="the">
-    <div class="the-dau">
-        <h1 class="mb0">Phiếu mượn</h1>
-        <span class="mo nho"><asp:Literal ID="ltTongSo" runat="server" /></span>
+<div class="adm-head">
+    <div>
+        <h1>Phiếu mượn</h1>
+        <p>Tra cứu phiếu của mọi chi nhánh — phiếu lập ở nơi này có thể được trả ở nơi khác.</p>
     </div>
+    <div class="hang-nut">
+        <a class="btn btn-primary" href="<%= ResolveUrl("~/Admin/LapPhieu.aspx") %>"><i class="ph ph-plus-circle" aria-hidden="true"></i>Lập phiếu mượn</a>
+    </div>
+</div>
 
+<section class="panel">
     <%-- ==============================================================
          O CHON CHI NHANH HIEN VOI CA THU THU, khong chi voi quan tri.
 
@@ -23,10 +29,11 @@
          huy phieu - deu bi chan theo pham vi chi nhanh trong
          PhieuMuonBLL, khong phai o day.
          ============================================================== --%>
-    <div class="o-hang">
-        <div class="o-nhom o-rong">
+    <div class="toolbar pm-loc" role="search">
+        <div class="o-nhom grow o-tim-icon">
             <asp:Label ID="lblTuKhoa" runat="server" AssociatedControlID="txtTuKhoa"
-                       CssClass="nhan-o">Số phiếu, số thẻ hoặc tên đọc giả</asp:Label>
+                       CssClass="nhan-o">Số phiếu, số thẻ hoặc tên độc giả</asp:Label>
+            <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
             <asp:TextBox ID="txtTuKhoa" runat="server" CssClass="o-nhap"
                          MaxLength="100" placeholder="Ví dụ PM20260911-0001" />
         </div>
@@ -49,35 +56,35 @@
             </asp:DropDownList>
         </div>
 
-        <div class="o-nhom khong-gian">
-            <asp:CheckBox ID="chkQuaHan" runat="server" Text="Chỉ phiếu quá hạn" />
+        <div class="pm-qh">
+            <asp:CheckBox ID="chkQuaHan" runat="server" Text="Chỉ phiếu quá hạn" CssClass="o-tich" />
         </div>
 
-        <div class="o-nhom khong-gian">
+        <div class="hang-nut">
             <asp:Button ID="btnTim" runat="server" CssClass="btn btn-primary"
                         Text="Tìm" OnClick="btnTim_Click" CausesValidation="false" />
         </div>
     </div>
-</div>
 
-<div class="the">
+    <div class="pm-tong"><asp:Literal ID="ltTongSo" runat="server" /></div>
+
     <div class="bang-cuon">
-        <asp:GridView ID="gvPhieu" runat="server" CssClass="bang"
+        <asp:GridView ID="gvPhieu" runat="server" CssClass="bang pm-bang"
                       AutoGenerateColumns="false" GridLines="None"
                       UseAccessibleHeader="true">
             <Columns>
                 <asp:TemplateField HeaderText="Số phiếu">
                     <ItemTemplate>
-                        <asp:HyperLink ID="lnkPhieu" runat="server" CssClass="ma-vach dam"
+                        <asp:HyperLink ID="lnkPhieu" runat="server" CssClass="ma-vach dam pm-so"
                                        NavigateUrl='<%# "~/Admin/ChiTietPhieu.aspx?id=" + Eval("MaPhieu") %>'
                                        Text='<%# Server.HtmlEncode(Convert.ToString(Eval("SoPhieu"))) %>' />
                         <div class="nho mo"><%# HienThi.Ngay(Eval("NgayMuon")) %></div>
                     </ItemTemplate>
                 </asp:TemplateField>
 
-                <asp:TemplateField HeaderText="Đọc giả">
+                <asp:TemplateField HeaderText="Độc giả">
                     <ItemTemplate>
-                        <%# Server.HtmlEncode(Convert.ToString(Eval("TenDocGia"))) %>
+                        <span class="dam"><%# Server.HtmlEncode(Convert.ToString(Eval("TenDocGia"))) %></span>
                         <div class="nho mo ma-vach"><%# Server.HtmlEncode(Convert.ToString(Eval("SoThe"))) %></div>
                     </ItemTemplate>
                 </asp:TemplateField>
@@ -88,15 +95,15 @@
 
                 <asp:TemplateField HeaderText="Hẹn trả">
                     <ItemTemplate>
-                        <%# HienThi.Ngay(Eval("NgayHenTra")) %>
+                        <span class="pm-ngay"><%# HienThi.Ngay(Eval("NgayHenTra")) %></span>
                         <div><%# NhanQuaHan(Eval("CoQuaHan")) %></div>
                     </ItemTemplate>
                 </asp:TemplateField>
 
-                <asp:TemplateField HeaderText="Quyển" HeaderStyle-CssClass="giua"
-                                   ItemStyle-CssClass="giua">
+                <asp:TemplateField HeaderText="Quyển" HeaderStyle-CssClass="phai"
+                                   ItemStyle-CssClass="phai">
                     <ItemTemplate>
-                        <%# Eval("SoQuyen") %>
+                        <span class="pm-so-quyen"><%# Eval("SoQuyen") %></span>
                         <div class="nho mo">còn <%# Eval("SoChuaTra") %></div>
                     </ItemTemplate>
                 </asp:TemplateField>
@@ -105,9 +112,9 @@
                     <ItemTemplate><%# HienThi.NhanTrangThaiPhieu(Eval("TrangThai")) %></ItemTemplate>
                 </asp:TemplateField>
 
-                <asp:TemplateField>
+                <asp:TemplateField HeaderStyle-CssClass="td-acts" ItemStyle-CssClass="td-acts">
                     <ItemTemplate>
-                        <asp:HyperLink ID="lnkXem" runat="server" CssClass="btn btn-nho"
+                        <asp:HyperLink ID="lnkXem" runat="server" CssClass="act"
                                        NavigateUrl='<%# "~/Admin/ChiTietPhieu.aspx?id=" + Eval("MaPhieu") %>'
                                        Text="Xem" />
                     </ItemTemplate>
@@ -116,11 +123,23 @@
         </asp:GridView>
     </div>
 
-    <asp:Panel ID="pnlTrong" runat="server" Visible="false" CssClass="trong">
+    <asp:Panel ID="pnlTrong" runat="server" Visible="false" CssClass="trong pm-trong">
+        <strong>Không tìm thấy phiếu</strong>
         Không có phiếu mượn nào khớp điều kiện lọc.
     </asp:Panel>
 
-    <asp:Literal ID="ltPhanTrang" runat="server" />
-</div>
+    <div class="panel-foot pm-foot"><nav class="phan-trang" aria-label="Phân trang"><asp:Literal ID="ltPhanTrang" runat="server" /></nav></div>
+</section>
 
+</div>
+</asp:Content>
+
+<asp:Content ID="cCuoi" ContentPlaceHolderID="CuoiTrang" runat="server">
+<script>
+    /* Enter trong o tu khoa bam dung nut Tim (ui.js doc data-enter). */
+    (function () {
+        var o = document.getElementById('<%= txtTuKhoa.ClientID %>');
+        if (o) o.setAttribute('data-enter', '<%= btnTim.ClientID %>');
+    })();
+</script>
 </asp:Content>

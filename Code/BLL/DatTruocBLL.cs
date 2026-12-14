@@ -42,7 +42,7 @@ namespace WebApp.BLL
         {
             if (maThe <= 0 || maThe != AuthGuard.CurrentMaThe)
             {
-                thongBao = "Bạn cần đăng nhập bằng tài khoản có thẻ đọc giả.";
+                thongBao = "Bạn cần đăng nhập bằng tài khoản có thẻ độc giả.";
                 return 0;
             }
 
@@ -66,20 +66,37 @@ namespace WebApp.BLL
         ///
         /// Doc gia tu huy thi truyen maThe cua chinh minh - thu tuc se kiem
         /// luot do co phai cua the do khong. Thu thu huy ho thi truyen null,
-        /// nhung phai la thu thu cua chi nhanh den lay.
+        /// nhung phai la thu thu CUA DUNG CHI NHANH DEN LAY cua luot dat truoc
+        /// do - giong pattern da lam dung o PhieuMuonBLL.Huy: doc ban ghi
+        /// truoc, roi kiem AuthGuard.LaThuThuCuaChiNhanh(...) thay vi chi hoi
+        /// vai tro chung chung IsThuThuTroLen. Thieu buoc doc + kiem chi nhanh
+        /// nay la IDOR xuyen chi nhanh: thu thu Da Nang huy duoc luot dat
+        /// truoc dang cho lay o Ha Noi.
         /// </summary>
         public static int Huy(int maDatTruoc, bool docGiaTuHuy, out string thongBao)
         {
             if (docGiaTuHuy)
-                return DatTruocDAL.Huy(maDatTruoc, AuthGuard.CurrentMaThe, out thongBao);
+                return DatTruocDAL.Huy(maDatTruoc, AuthGuard.CurrentMaThe, null, out thongBao);
 
-            if (!AuthGuard.IsThuThuTroLen)
+            DatTruocModel dt = DatTruocDAL.GetById(maDatTruoc);
+            if (dt == null)
+            {
+                thongBao = "Không tìm thấy lượt đặt trước.";
+                return 0;
+            }
+
+            if (!AuthGuard.IsAdmin && !AuthGuard.LaThuThuCuaChiNhanh(dt.ChiNhanhLay))
             {
                 thongBao = "Bạn không có quyền huỷ lượt đặt trước này.";
                 return 0;
             }
 
-            return DatTruocDAL.Huy(maDatTruoc, null, out thongBao);
+            // Admin di qua moi chi nhanh (truyen null = khong gioi han o thu
+            // tuc). Thu thu thi truyen dung chi nhanh cua minh de thu tuc tu
+            // kiem lai, phong khi tang goi nay bi bo qua hoac sua sai sau nay.
+            int? chiNhanhThuThu = AuthGuard.IsAdmin ? (int?)null : AuthGuard.CurrentChiNhanhId;
+
+            return DatTruocDAL.Huy(maDatTruoc, null, chiNhanhThuThu, out thongBao);
         }
 
         /// <summary>

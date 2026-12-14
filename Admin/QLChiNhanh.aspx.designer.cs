@@ -100,5 +100,8 @@ namespace WebApp.Admin
 
         /// <summary>Control btnXoa.</summary>
         protected global::System.Web.UI.WebControls.LinkButton btnXoa;
+
+        /// <summary>Control rptTongQuan.</summary>
+        protected global::System.Web.UI.WebControls.Repeater rptTongQuan;
     }
 }

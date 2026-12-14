@@ -24,6 +24,24 @@ namespace WebApp.Helpers
     /// </summary>
     public class BasePage : Page
     {
+        /// <summary>
+        /// Chan moi su kien postback khi AuthGuard da chuyen huong yeu cau nay.
+        ///
+        /// Page_Load goi RequireLogin/RequireRole va return khi bi tu choi,
+        /// nhung ASP.NET van chay tiep RaisePostBackEvent sau Page_Load - nghia
+        /// la handler cua nut (xoa, duyet, xuat CSV, doi vai tro...) van chay
+        /// voi mot POST nguoi dung chua dang nhap / khong du quyen gui toi.
+        /// Chan tap trung o day de moi trang ke thua BasePage deu duoc bao ve,
+        /// khong phai nho them kiem tra vao tung handler.
+        /// </summary>
+        protected override void RaisePostBackEvent(IPostBackEventHandler sourceControl,
+                                                   string eventArgument)
+        {
+            if (AuthGuard.DaChuyenHuong) return;
+
+            base.RaisePostBackEvent(sourceControl, eventArgument);
+        }
+
         protected override void OnInit(EventArgs e)
         {
             KhoiPhucPhienTuVe();
@@ -80,7 +98,7 @@ namespace WebApp.Helpers
             {
                 // Khong dung duoc phien thi coi nhu chua dang nhap, khong lam
                 // vo trang. Trang can quyen se tu chuyen ve man hinh dang nhap.
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
             }
         }
     }

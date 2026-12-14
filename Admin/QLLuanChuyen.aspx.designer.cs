@@ -94,5 +94,14 @@ namespace WebApp.Admin
 
         /// <summary>Control ltPhanTrang.</summary>
         protected global::System.Web.UI.WebControls.Literal ltPhanTrang;
+
+        /// <summary>Control rptKbChoGui.</summary>
+        protected global::System.Web.UI.WebControls.Repeater rptKbChoGui;
+
+        /// <summary>Control rptKbDangDi.</summary>
+        protected global::System.Web.UI.WebControls.Repeater rptKbDangDi;
+
+        /// <summary>Control rptKbDaNhan.</summary>
+        protected global::System.Web.UI.WebControls.Repeater rptKbDaNhan;
     }
 }

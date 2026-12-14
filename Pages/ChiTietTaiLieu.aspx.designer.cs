@@ -100,5 +100,20 @@ namespace WebApp.Pages
 
         /// <summary>Control rptBanSao.</summary>
         protected global::System.Web.UI.WebControls.Repeater rptBanSao;
+
+        /// <summary>Control ltSoBanSao.</summary>
+        protected global::System.Web.UI.WebControls.Literal ltSoBanSao;
+
+        /// <summary>Control ltSoTrenKe.</summary>
+        protected global::System.Web.UI.WebControls.Literal ltSoTrenKe;
+
+        /// <summary>Control ltSoDangMuon.</summary>
+        protected global::System.Web.UI.WebControls.Literal ltSoDangMuon;
+
+        /// <summary>Control ltSoLuanChuyen.</summary>
+        protected global::System.Web.UI.WebControls.Literal ltSoLuanChuyen;
+
+        /// <summary>Control pnlChuaCoBanSao.</summary>
+        protected global::System.Web.UI.WebControls.Panel pnlChuaCoBanSao;
     }
 }

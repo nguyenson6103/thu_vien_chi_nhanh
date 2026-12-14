@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Web.UI.WebControls;
 using WebApp.BLL;
@@ -19,6 +19,48 @@ namespace WebApp.Admin
     /// </summary>
     public partial class LapPhieu : BasePage
     {
+        /// <summary>
+        /// Ten chi nhanh lam thu tuc, da HTML-encode - hien lai o khung tom
+        /// tat phieu. Chi la trinh bay. Giu qua ViewState vi KiemChiNhanh chi
+        /// chay o lan mo dau tien.
+        /// </summary>
+        protected string TenChiNhanhLam
+        {
+            get { return Convert.ToString(ViewState["tencn"] ?? "—"); }
+            set { ViewState["tencn"] = value; }
+        }
+
+        private Dictionary<int, LoaiTaiLieuModel> _loai;
+
+        /// <summary>
+        /// Han tra DU KIEN cua mot ban sao neu cho muon hom nay: hom nay cong
+        /// SoNgayMuon cua loai tai lieu - dung cong thuc ma
+        /// sp_PhieuMuon_LapPhieu dung de ghi han tung dong. CHI LA TRINH BAY;
+        /// han that do thu tuc ghi khi lap phieu.
+        /// </summary>
+        protected string HanTraDuKien(object maLoai)
+        {
+            if (_loai == null)
+            {
+                _loai = new Dictionary<int, LoaiTaiLieuModel>();
+                foreach (LoaiTaiLieuModel l in LoaiTaiLieuBLL.GetAll(false))
+                    _loai[l.MaLoai] = l;
+            }
+
+            int ma = maLoai == null || maLoai == DBNull.Value ? 0 : Convert.ToInt32(maLoai);
+            LoaiTaiLieuModel loai;
+            if (!_loai.TryGetValue(ma, out loai)) return "<span class=\"mo\">—</span>";
+
+            // Loai khong cho muon ve nha: khong co han tra de du kien.
+            if (!loai.ChoMuonVeNha) return "<span class=\"nhan nhan-xam\">Không cho mượn về nhà</span>";
+
+            int soNgay = loai.SoNgayMuon;
+            DateTime han = DateTime.Today.AddDays(soNgay);
+            return "<span data-han=\"" + han.ToString("yyyy-MM-dd") + "\">"
+                 + HienThi.Ngay(han) + "</span>"
+                 + "<div class=\"nho mo\">" + soNgay + " ngày</div>";
+        }
+
         private int MaTheDaTra
         {
             get { return ValidationHelper.SoNguyen(
@@ -81,6 +123,7 @@ namespace WebApp.Admin
             }
 
             ltChiNhanh.Text = Server.HtmlEncode(c.MaSo + " – " + c.TenChiNhanh);
+            TenChiNhanhLam = ltChiNhanh.Text;
             return true;
         }
 
@@ -98,6 +141,13 @@ namespace WebApp.Admin
         /// truoc chi de khong bat nguoi doc dung cho o quay mot cach vo ich.
         /// </summary>
         private void TraThe(string soThe)
+        {
+            TraThe(soThe, null);
+        }
+
+        /// <param name="giuChon">Ban sao da tich truoc khi tra lai (tim sach
+        /// lan nua, hoac lap phieu bi tu choi). null = tra the moi, bo chon.</param>
+        private void TraThe(string soThe, List<int> giuChon)
         {
             pnlOk.Visible = false;
             pnlLoi.Visible = false;
@@ -135,7 +185,7 @@ namespace WebApp.Admin
                 t.SoDangMuon + " / " + hanMuc + " quyển");
 
             CanhBaoTruoc(t, hanMuc);
-            NapTrenKe();
+            NapTrenKe(giuChon);
         }
 
         private void CanhBaoTruoc(TheDocGiaModel t, int hanMuc)
@@ -146,7 +196,7 @@ namespace WebApp.Admin
                 ly.Add("thẻ <strong>không còn hiệu lực</strong> (hết hạn hoặc đang bị khoá)");
 
             if (!t.TaiKhoanMo)
-                ly.Add("tài khoản của đọc giả <strong>đang bị khoá</strong>");
+                ly.Add("tài khoản của độc giả <strong>đang bị khoá</strong>");
 
             if (t.SoDangMuon >= hanMuc)
                 ly.Add("đã <strong>đủ hạn mức</strong> " + hanMuc + " quyển");
@@ -180,16 +230,63 @@ namespace WebApp.Admin
         /// chi nhanh dang lam thu tuc. Hai dieu kien nay chinh la dieu kien so
         /// 5 cua thu tuc lap phieu.
         /// </summary>
-        private void NapTrenKe()
+        private void NapTrenKe(List<int> giuChon)
         {
             int tongSo;
             List<BanSaoModel> ds = BanSaoBLL.GetPaged(
                 ValidationHelper.Trim(txtTuKhoa.Text), ChiNhanhLamViec, 1,
                 1, 60, out tongSo);
 
+            // Giu nhung cuon da tich: tim cuon tiep theo (quet nhieu ma vach
+            // lien tiep) khong duoc lam mat cac cuon da chon. Cuon da tich ma
+            // khong nam trong ket qua tim moi thi ghim len dau bang - van hien
+            // ra cho thu thu thay, dung y "chi lap phieu cho cuon nhin thay".
+            // Chi ghim cuon VAN con tren ke tai chi nhanh nay.
+            var chon = new HashSet<int>(giuChon ?? new List<int>());
+            if (chon.Count > 0)
+            {
+                var daCo = new HashSet<int>();
+                foreach (BanSaoModel b in ds) daCo.Add(b.MaBanSao);
+
+                var ghim = new List<BanSaoModel>();
+                foreach (int ma in chon)
+                {
+                    if (daCo.Contains(ma)) continue;
+                    BanSaoModel b = BanSaoBLL.GetById(ma);
+                    if (b != null && b.ChoMuonDuoc && b.MaChiNhanhHienTai == ChiNhanhLamViec)
+                        ghim.Add(b);
+                }
+                ds.InsertRange(0, ghim);
+            }
+
             gvTrenKe.DataSource = ds;
             gvTrenKe.DataBind();
             pnlKheTrong.Visible = ds.Count == 0;
+
+            if (chon.Count == 0) return;
+            foreach (GridViewRow r in gvTrenKe.Rows)
+            {
+                var chk = r.FindControl("chkChon") as CheckBox;
+                var hdn = r.FindControl("hdnMaBanSao") as HiddenField;
+                if (chk != null && hdn != null)
+                    chk.Checked = chon.Contains(ValidationHelper.SoNguyen(hdn.Value, 0));
+            }
+        }
+
+        /// <summary>Ma cac ban sao dang tich trong bang (theo du lieu vua gui len).</summary>
+        private List<int> DocDaChon()
+        {
+            var chon = new List<int>();
+            foreach (GridViewRow r in gvTrenKe.Rows)
+            {
+                var chk = r.FindControl("chkChon") as CheckBox;
+                var hdn = r.FindControl("hdnMaBanSao") as HiddenField;
+                if (chk == null || hdn == null || !chk.Checked) continue;
+
+                int ma = ValidationHelper.SoNguyen(hdn.Value, 0);
+                if (ma > 0) chon.Add(ma);
+            }
+            return chon;
         }
 
         protected void btnTimSach_Click(object sender, EventArgs e)
@@ -197,12 +294,12 @@ namespace WebApp.Admin
             if (MaTheDaTra <= 0)
             {
                 pnlLoi.Visible = true;
-                ltLoi.Text = "Hãy tra thẻ đọc giả trước.";
+                ltLoi.Text = "Hãy tra thẻ độc giả trước.";
                 return;
             }
 
             pnlThe.Visible = true;
-            TraThe(txtSoThe.Text);
+            TraThe(txtSoThe.Text, DocDaChon());
         }
 
         /// <summary>
@@ -225,28 +322,21 @@ namespace WebApp.Admin
             if (MaTheDaTra <= 0)
             {
                 pnlLoi.Visible = true;
-                ltLoi.Text = "Hãy tra thẻ đọc giả trước.";
+                ltLoi.Text = "Hãy tra thẻ độc giả trước.";
                 return;
             }
 
             // Doc cac o tich TU GridView, khong tu ViewState rieng: danh sach
             // dang hien la danh sach thu thu that su nhin thay.
-            var chon = new List<int>();
-            foreach (GridViewRow r in gvTrenKe.Rows)
-            {
-                var chk = r.FindControl("chkChon") as CheckBox;
-                var hdn = r.FindControl("hdnMaBanSao") as HiddenField;
-                if (chk == null || hdn == null || !chk.Checked) continue;
-
-                int ma = ValidationHelper.SoNguyen(hdn.Value, 0);
-                if (ma > 0) chon.Add(ma);
-            }
+            List<int> chon = DocDaChon();
 
             if (chon.Count == 0)
             {
                 pnlLoi.Visible = true;
+                TraThe(txtSoThe.Text, chon);
+                // TraThe an moi thong bao cu, nen dat loi SAU khi tra lai the.
+                pnlLoi.Visible = true;
                 ltLoi.Text = "Chưa chọn tài liệu nào.";
-                TraThe(txtSoThe.Text);
                 return;
             }
 
@@ -258,8 +348,10 @@ namespace WebApp.Admin
             if (ma_phieu <= 0)
             {
                 pnlLoi.Visible = true;
+                TraThe(txtSoThe.Text, chon);
+                // TraThe an moi thong bao cu; hien lai ly do tu choi.
+                pnlLoi.Visible = true;
                 ltLoi.Text = Server.HtmlEncode(thongBao);
-                TraThe(txtSoThe.Text);
                 return;
             }
 
