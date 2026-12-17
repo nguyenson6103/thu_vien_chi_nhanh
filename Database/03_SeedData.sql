@@ -234,45 +234,45 @@ DECLARE @hashDG NVARCHAR(64) = N'6812cbc0dc8ef90a092be274f9d0a9a0434b38a11a10493
 DECLARE @saltDG NVARCHAR(32) = N'c1d2e3f4a5b60718293a4b5c6d7e8f92';
 
 EXEC sp_User_DangKy
-    @Username = N'ngocanh', @PasswordHash = @hashDG, @PasswordSalt = @saltDG,
-    @HoTen = N'Đỗ Ngọc Anh', @Email = N'ngocanh@example.com',
+    @Username = N'lelan', @PasswordHash = @hashDG, @PasswordSalt = @saltDG,
+    @HoTen = N'Lê Thị Lan', @Email = N'lelan@gmail.com',
     @DienThoai = '0987000001', @DiaChi = N'Số 5 Kim Ngưu, Hai Bà Trưng, Hà Nội',
     @NgaySinh = '1998-04-12', @MaChiNhanhCap = @HN01, @ThongBao = @tb OUTPUT;
 
 EXEC sp_User_DangKy
-    @Username = N'baolong', @PasswordHash = @hashDG, @PasswordSalt = @saltDG,
-    @HoTen = N'Vũ Bảo Long', @Email = N'baolong@example.com',
+    @Username = N'hungphuong', @PasswordHash = @hashDG, @PasswordSalt = @saltDG,
+    @HoTen = N'Nguyễn Hùng Phương', @Email = N'hungphuong@gmail.com',
     @DienThoai = '0987000002', @DiaChi = N'Số 88 Xuân Thủy, Cầu Giấy, Hà Nội',
     @NgaySinh = '2001-09-30', @MaChiNhanhCap = @HN02, @ThongBao = @tb OUTPUT;
 
 EXEC sp_User_DangKy
-    @Username = N'thanhmai', @PasswordHash = @hashDG, @PasswordSalt = @saltDG,
-    @HoTen = N'Hoàng Thanh Mai', @Email = N'thanhmai@example.com',
+    @Username = N'minhphu', @PasswordHash = @hashDG, @PasswordSalt = @saltDG,
+    @HoTen = N'Nguyễn Minh Phú', @Email = N'minhphu@gmail.com',
     @DienThoai = '0987000003', @DiaChi = N'Số 21 Lê Duẩn, Hải Châu, Đà Nẵng',
     @NgaySinh = '1995-01-25', @MaChiNhanhCap = @DN01, @ThongBao = @tb OUTPUT;
 
 EXEC sp_User_DangKy
-    @Username = N'quochuy', @PasswordHash = @hashDG, @PasswordSalt = @saltDG,
-    @HoTen = N'Đặng Quốc Huy', @Email = N'quochuy@example.com',
+    @Username = N'tiennam', @PasswordHash = @hashDG, @PasswordSalt = @saltDG,
+    @HoTen = N'Nguyễn Tiến Nam', @Email = N'tiennam@gmail.com',
     @DienThoai = '0987000004', @DiaChi = N'Số 3 Võ Văn Tần, Quận 3, TP. HCM',
     @NgaySinh = '1993-07-08', @MaChiNhanhCap = @HCM1, @ThongBao = @tb OUTPUT;
 
 EXEC sp_User_DangKy
-    @Username = N'kimchi', @PasswordHash = @hashDG, @PasswordSalt = @saltDG,
-    @HoTen = N'Bùi Kim Chi', @Email = N'kimchi@example.com',
+    @Username = N'vietson', @PasswordHash = @hashDG, @PasswordSalt = @saltDG,
+    @HoTen = N'Nguyễn Việt Sơn', @Email = N'vietson@gmail.com',
     @DienThoai = '0987000005', @DiaChi = N'Số 17 Tây Sơn, Đống Đa, Hà Nội',
     @NgaySinh = '2003-11-02', @MaChiNhanhCap = @HN01, @ThongBao = @tb OUTPUT;
 
 /* Doc gia thu sau: THE BI KHOA - de thu duong tu choi cho muon. */
 EXEC sp_User_DangKy
-    @Username = N'vantruong', @PasswordHash = @hashDG, @PasswordSalt = @saltDG,
-    @HoTen = N'Lưu Văn Trường', @Email = N'vantruong@example.com',
+    @Username = N'vietanh', @PasswordHash = @hashDG, @PasswordSalt = @saltDG,
+    @HoTen = N'Nguyễn Việt Anh', @Email = N'vietanh@gmail.com',
     @DienThoai = '0987000006', @DiaChi = N'Số 9 Nguyễn Trãi, Thanh Xuân, Hà Nội',
     @NgaySinh = '1990-03-19', @MaChiNhanhCap = @HN02, @ThongBao = @tb OUTPUT;
 
-/* Thẻ của vantruong SE bi khoa, nhung viec khoa nam o CUOI muc 8.
+/* Thẻ của vietanh SE bi khoa, nhung viec khoa nam o CUOI muc 8.
 
-   Thu tu nay quan trong: khoa the o day thi buoc lap phieu cua vantruong
+   Thu tu nay quan trong: khoa the o day thi buoc lap phieu cua vietanh
    trong muc 8 bi tu choi ngay tu dieu kien (1) cua sp_PhieuMuon_LapPhieu -
    dung nhu thiet ke - va ca tinh huong "lam mat sach" khong dung duoc nua.
 
@@ -531,13 +531,13 @@ GO
    tinh huong khong chan tinh huong khac (vi du: the dang co sach qua han thi
    khong muon tiep duoc):
 
-     ngocanh   - dang muon 2 quyen, chua qua han
+     lelan   - dang muon 2 quyen, chua qua han
                  + mot phieu cu da tra o CHI NHANH KHAC -> luan chuyen DA NHAN
-     baolong   - mot phieu da tra tai DUNG chi nhanh muon
-     thanhmai  - muon o DN01, TRA O HN01 -> luan chuyen CHO GUI
-     quochuy   - dang muon va DA QUA HAN (chua tra)
-     kimchi    - dang muon, DA GIA HAN mot lan
-     vantruong - the bi khoa; co mot ban sao BAO MAT kem phi
+     hungphuong   - mot phieu da tra tai DUNG chi nhanh muon
+     minhphu  - muon o DN01, TRA O HN01 -> luan chuyen CHO GUI
+     tiennam   - dang muon va DA QUA HAN (chua tra)
+     vietson    - dang muon, DA GIA HAN mot lan
+     vietanh - the bi khoa; co mot ban sao BAO MAT kem phi
    ============================================================ */
 DECLARE @HN01 INT = (SELECT MaChiNhanh FROM tblChiNhanh WHERE MaSo = 'HN01');
 DECLARE @HN02 INT = (SELECT MaChiNhanh FROM tblChiNhanh WHERE MaSo = 'HN02');
@@ -549,12 +549,12 @@ DECLARE @ttHN02 INT = (SELECT UserID FROM tblUser WHERE Username = N'tt_hn02');
 DECLARE @ttDN01 INT = (SELECT UserID FROM tblUser WHERE Username = N'tt_dn01');
 DECLARE @ttHCM1 INT = (SELECT UserID FROM tblUser WHERE Username = N'tt_hcm1');
 
-DECLARE @the_ngocanh   INT = (SELECT td.MaThe FROM tblTheDocGia td JOIN tblUser u ON u.UserID = td.UserID WHERE u.Username = N'ngocanh');
-DECLARE @the_baolong   INT = (SELECT td.MaThe FROM tblTheDocGia td JOIN tblUser u ON u.UserID = td.UserID WHERE u.Username = N'baolong');
-DECLARE @the_thanhmai  INT = (SELECT td.MaThe FROM tblTheDocGia td JOIN tblUser u ON u.UserID = td.UserID WHERE u.Username = N'thanhmai');
-DECLARE @the_quochuy   INT = (SELECT td.MaThe FROM tblTheDocGia td JOIN tblUser u ON u.UserID = td.UserID WHERE u.Username = N'quochuy');
-DECLARE @the_kimchi    INT = (SELECT td.MaThe FROM tblTheDocGia td JOIN tblUser u ON u.UserID = td.UserID WHERE u.Username = N'kimchi');
-DECLARE @the_vantruong INT = (SELECT td.MaThe FROM tblTheDocGia td JOIN tblUser u ON u.UserID = td.UserID WHERE u.Username = N'vantruong');
+DECLARE @the_lelan   INT = (SELECT td.MaThe FROM tblTheDocGia td JOIN tblUser u ON u.UserID = td.UserID WHERE u.Username = N'lelan');
+DECLARE @the_hungphuong   INT = (SELECT td.MaThe FROM tblTheDocGia td JOIN tblUser u ON u.UserID = td.UserID WHERE u.Username = N'hungphuong');
+DECLARE @the_minhphu  INT = (SELECT td.MaThe FROM tblTheDocGia td JOIN tblUser u ON u.UserID = td.UserID WHERE u.Username = N'minhphu');
+DECLARE @the_tiennam   INT = (SELECT td.MaThe FROM tblTheDocGia td JOIN tblUser u ON u.UserID = td.UserID WHERE u.Username = N'tiennam');
+DECLARE @the_vietson    INT = (SELECT td.MaThe FROM tblTheDocGia td JOIN tblUser u ON u.UserID = td.UserID WHERE u.Username = N'vietson');
+DECLARE @the_vietanh INT = (SELECT td.MaThe FROM tblTheDocGia td JOIN tblUser u ON u.UserID = td.UserID WHERE u.Username = N'vietanh');
 
 DECLARE @tb NVARCHAR(300);
 DECLARE @maPhieu INT, @maCT INT;
@@ -575,14 +575,14 @@ DECLARE @bs_HCM1_3 INT = (SELECT MaBanSao FROM tblBanSao WHERE MaVach = 'HCM1.00
 DECLARE @bs_HCM1_6 INT = (SELECT MaBanSao FROM tblBanSao WHERE MaVach = 'HCM1.00006');
 
 /* ---------------------------------------------------------------------------
-   (A) ngocanh - phieu CU: muon o HN01, TRA O HCM1 -> luan chuyen DA NHAN
+   (A) lelan - phieu CU: muon o HN01, TRA O HCM1 -> luan chuyen DA NHAN
 
    Day la tinh huong day du nhat cua de bai: sach di tu HN01 sang HCM1 theo
    nguoi doc, roi duoc chuyen tra ve nha. Sau khi chay xong, ban sao
    HN01.00010 phai dang o HN01 (da ve nha).
    --------------------------------------------------------------------------- */
 EXEC sp_PhieuMuon_LapPhieu
-    @MaThe = @the_ngocanh, @ChiNhanhMuon = @HN01,
+    @MaThe = @the_lelan, @ChiNhanhMuon = @HN01,
     @DanhSachBanSao = @bs_HN01_10, @NguoiLap = @ttHN01,
     @GhiChu = N'Mượn tại Hà Nội, trả tại TP. Hồ Chí Minh', @ThongBao = @tb OUTPUT, @MaMoi = @maPhieu OUTPUT;
 
@@ -612,21 +612,21 @@ EXEC sp_LuanChuyen_NhanVe
     @MaLuanChuyen = @lc, @NguoiGhi = @ttHN01, @ThongBao = @tb OUTPUT;
 
 /* ---------------------------------------------------------------------------
-   (B) ngocanh - phieu HIEN TAI: dang muon 2 quyen tai HN01, chua qua han
+   (B) lelan - phieu HIEN TAI: dang muon 2 quyen tai HN01, chua qua han
    --------------------------------------------------------------------------- */
 DECLARE @ds NVARCHAR(100) = CAST(@bs_HN01_1 AS NVARCHAR(10)) + ',' + CAST(@bs_HN01_8 AS NVARCHAR(10));
 
 EXEC sp_PhieuMuon_LapPhieu
-    @MaThe = @the_ngocanh, @ChiNhanhMuon = @HN01,
+    @MaThe = @the_lelan, @ChiNhanhMuon = @HN01,
     @DanhSachBanSao = @ds, @NguoiLap = @ttHN01,
     @GhiChu = NULL, @ThongBao = @tb OUTPUT, @MaMoi = @maPhieu OUTPUT;
 UPDATE tblPhieuMuon SET NgayMuon = DATEADD(DAY, -4, GETDATE()) WHERE MaPhieu = @maPhieu;
 
 /* ---------------------------------------------------------------------------
-   (C) baolong - da tra tai DUNG chi nhanh muon (HN02)
+   (C) hungphuong - da tra tai DUNG chi nhanh muon (HN02)
    --------------------------------------------------------------------------- */
 EXEC sp_PhieuMuon_LapPhieu
-    @MaThe = @the_baolong, @ChiNhanhMuon = @HN02,
+    @MaThe = @the_hungphuong, @ChiNhanhMuon = @HN02,
     @DanhSachBanSao = @bs_HN02_6, @NguoiLap = @ttHN02,
     @GhiChu = NULL, @ThongBao = @tb OUTPUT, @MaMoi = @maPhieu OUTPUT;
 UPDATE tblPhieuMuon SET NgayMuon = DATEADD(DAY, -20, GETDATE()) WHERE MaPhieu = @maPhieu;
@@ -637,21 +637,21 @@ EXEC sp_PhieuMuon_NhanTra
     @MaChiTiet = @maCT, @ChiNhanhTra = @HN02, @NguoiNhanTra = @ttHN02,
     @GhiChu = NULL, @ThongBao = @tb OUTPUT;
 
-/* baolong dang muon them mot quyen tai HN02 */
+/* hungphuong dang muon them mot quyen tai HN02 */
 EXEC sp_PhieuMuon_LapPhieu
-    @MaThe = @the_baolong, @ChiNhanhMuon = @HN02,
+    @MaThe = @the_hungphuong, @ChiNhanhMuon = @HN02,
     @DanhSachBanSao = @bs_HN02_7, @NguoiLap = @ttHN02,
     @GhiChu = NULL, @ThongBao = @tb OUTPUT, @MaMoi = @maPhieu OUTPUT;
 UPDATE tblPhieuMuon SET NgayMuon = DATEADD(DAY, -2, GETDATE()) WHERE MaPhieu = @maPhieu;
 
 /* ---------------------------------------------------------------------------
-   (D) thanhmai - muon o DN01, TRA O HN01 -> luan chuyen CHO GUI
+   (D) minhphu - muon o DN01, TRA O HN01 -> luan chuyen CHO GUI
 
    De o trang thai "cho gui" de man hinh luan chuyen co viec de lam khi cham
    bai: bam "Gui di" roi bam "Nhan ve" la thay du mot vong.
    --------------------------------------------------------------------------- */
 EXEC sp_PhieuMuon_LapPhieu
-    @MaThe = @the_thanhmai, @ChiNhanhMuon = @DN01,
+    @MaThe = @the_minhphu, @ChiNhanhMuon = @DN01,
     @DanhSachBanSao = @bs_DN01_1, @NguoiLap = @ttDN01,
     @GhiChu = N'Mượn tại Đà Nẵng', @ThongBao = @tb OUTPUT, @MaMoi = @maPhieu OUTPUT;
 UPDATE tblPhieuMuon SET NgayMuon = DATEADD(DAY, -9, GETDATE()) WHERE MaPhieu = @maPhieu;
@@ -662,22 +662,22 @@ EXEC sp_PhieuMuon_NhanTra
     @MaChiTiet = @maCT, @ChiNhanhTra = @HN01, @NguoiNhanTra = @ttHN01,
     @GhiChu = N'Đọc giả chuyển công tác ra Hà Nội', @ThongBao = @tb OUTPUT;
 
-/* thanhmai dang muon mot quyen o DN01 */
+/* minhphu dang muon mot quyen o DN01 */
 EXEC sp_PhieuMuon_LapPhieu
-    @MaThe = @the_thanhmai, @ChiNhanhMuon = @DN01,
+    @MaThe = @the_minhphu, @ChiNhanhMuon = @DN01,
     @DanhSachBanSao = @bs_DN01_4, @NguoiLap = @ttDN01,
     @GhiChu = NULL, @ThongBao = @tb OUTPUT, @MaMoi = @maPhieu OUTPUT;
 UPDATE tblPhieuMuon SET NgayMuon = DATEADD(DAY, -3, GETDATE()) WHERE MaPhieu = @maPhieu;
 
 /* ---------------------------------------------------------------------------
-   (E) quochuy - DANG QUA HAN, chua tra
+   (E) tiennam - DANG QUA HAN, chua tra
 
    Lui ca ngay muon va ngay hen tra. Day la ngoai le duy nhat cua nguyen tac
    "nap qua stored procedure": ung dung luon ghi GETDATE() nen khong co cach
    nao tao tinh huong qua han ma khong lui ngay.
    --------------------------------------------------------------------------- */
 EXEC sp_PhieuMuon_LapPhieu
-    @MaThe = @the_quochuy, @ChiNhanhMuon = @HCM1,
+    @MaThe = @the_tiennam, @ChiNhanhMuon = @HCM1,
     @DanhSachBanSao = @bs_HCM1_3, @NguoiLap = @ttHCM1,
     @GhiChu = NULL, @ThongBao = @tb OUTPUT, @MaMoi = @maPhieu OUTPUT;
 
@@ -691,10 +691,10 @@ SET    NgayHenTra = DATEADD(DAY, -11, CAST(GETDATE() AS DATE))
 WHERE  MaPhieu = @maPhieu;
 
 /* ---------------------------------------------------------------------------
-   (F) kimchi - dang muon, DA GIA HAN mot lan
+   (F) vietson - dang muon, DA GIA HAN mot lan
    --------------------------------------------------------------------------- */
 EXEC sp_PhieuMuon_LapPhieu
-    @MaThe = @the_kimchi, @ChiNhanhMuon = @HN01,
+    @MaThe = @the_vietson, @ChiNhanhMuon = @HN01,
     @DanhSachBanSao = @bs_HN01_13, @NguoiLap = @ttHN01,
     @GhiChu = NULL, @ThongBao = @tb OUTPUT, @MaMoi = @maPhieu OUTPUT;
 UPDATE tblPhieuMuon SET NgayMuon = DATEADD(DAY, -12, GETDATE()) WHERE MaPhieu = @maPhieu;
@@ -708,14 +708,14 @@ IF NOT EXISTS (SELECT 1 FROM tblGiaHan WHERE MaChiTiet = @maCT)
     RAISERROR (N'Nap du lieu gia han that bai: %s', 16, 1, @tb);
 
 /* ---------------------------------------------------------------------------
-   (G) vantruong - da tra mot quyen, va LAM MAT mot quyen (co phi)
+   (G) vietanh - da tra mot quyen, va LAM MAT mot quyen (co phi)
    --------------------------------------------------------------------------- */
 EXEC sp_PhieuMuon_LapPhieu
-    @MaThe = @the_vantruong, @ChiNhanhMuon = @HN02,
+    @MaThe = @the_vietanh, @ChiNhanhMuon = @HN02,
     @DanhSachBanSao = @bs_HN02_3, @NguoiLap = @ttHN02,
     @GhiChu = NULL, @ThongBao = @tb OUTPUT, @MaMoi = @maPhieu OUTPUT;
 
-/* The vantruong bi khoa SAU khi muon - nen phieu nay lap duoc, va do dung
+/* The vietanh bi khoa SAU khi muon - nen phieu nay lap duoc, va do dung
    la thu tu that: khoa the vi lam mat sach thi viec muon phai xay ra truoc. */
 UPDATE tblPhieuMuon SET NgayMuon = DATEADD(DAY, -60, GETDATE()) WHERE MaPhieu = @maPhieu;
 
@@ -745,13 +745,13 @@ UPDATE tblPhieuMuon SET TrangThai = 3 WHERE MaPhieu = @maPhieu;
 /* GIO MOI khoa the - sau khi da muon va da lam mat. Xem chu thich o muc 3. */
 UPDATE tblTheDocGia
 SET    TrangThai = 2, GhiChu = N'Tạm khoá do làm mất tài liệu chưa đền'
-WHERE  MaThe = @the_vantruong;
+WHERE  MaThe = @the_vietanh;
 
 /* ---------------------------------------------------------------------------
    (H) Mot phieu CHO LAY - doc gia dang ky tren web, chua den nhan
    --------------------------------------------------------------------------- */
 EXEC sp_PhieuMuon_DangKyMuon
-    @MaThe = @the_kimchi, @ChiNhanhLay = @HN01,
+    @MaThe = @the_vietson, @ChiNhanhLay = @HN01,
     @DanhSachBanSao = @bs_HN01_11, @ThongBao = @tb OUTPUT;
 
 /* ---------------------------------------------------------------------------
@@ -765,19 +765,19 @@ DECLARE @tl_soDo INT = (SELECT MaTaiLieu FROM tblTaiLieu WHERE TieuDe = N'Số �
 DECLARE @tl_giaKim INT = (SELECT MaTaiLieu FROM tblTaiLieu WHERE TieuDe = N'Nhà giả kim');
 
 EXEC sp_DatTruoc_Insert
-    @MaTaiLieu = @tl_mang, @MaThe = @the_ngocanh, @ChiNhanhLay = @HN01,
+    @MaTaiLieu = @tl_mang, @MaThe = @the_lelan, @ChiNhanhLay = @HN01,
     @ThongBao = @tb OUTPUT;
 
 EXEC sp_DatTruoc_Insert
-    @MaTaiLieu = @tl_mang, @MaThe = @the_kimchi, @ChiNhanhLay = @HN02,
+    @MaTaiLieu = @tl_mang, @MaThe = @the_vietson, @ChiNhanhLay = @HN02,
     @ThongBao = @tb OUTPUT;
 
 EXEC sp_DatTruoc_Insert
-    @MaTaiLieu = @tl_soDo, @MaThe = @the_baolong, @ChiNhanhLay = @HN01,
+    @MaTaiLieu = @tl_soDo, @MaThe = @the_hungphuong, @ChiNhanhLay = @HN01,
     @ThongBao = @tb OUTPUT;
 
 EXEC sp_DatTruoc_Insert
-    @MaTaiLieu = @tl_giaKim, @MaThe = @the_thanhmai, @ChiNhanhLay = @DN01,
+    @MaTaiLieu = @tl_giaKim, @MaThe = @the_minhphu, @ChiNhanhLay = @DN01,
     @ThongBao = @tb OUTPUT;
 
 /* Cap nhat luot nao DA CO SACH tai chi nhanh nguoi doc chon. */
@@ -787,7 +787,7 @@ EXEC sp_DatTruoc_CapNhatSanSang
 /* ---------------------------------------------------------------------------
    (J) Mot lenh luan chuyen DANG TREN DUONG - do thu thu tu tao, khong sinh
        tu viec nhan tra. Tinh huong: HN02 dieu mot ban "Mang may tinh" ra
-       HN01 de dap ung luot dat truoc cua ngocanh.
+       HN01 de dap ung luot dat truoc cua lelan.
    --------------------------------------------------------------------------- */
 DECLARE @bs_HN02_4 INT = (SELECT MaBanSao FROM tblBanSao WHERE MaVach = 'HN02.00004');
 
